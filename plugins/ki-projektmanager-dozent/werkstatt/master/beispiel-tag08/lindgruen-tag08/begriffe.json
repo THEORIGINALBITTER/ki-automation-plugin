@@ -1,0 +1,117 @@
+{
+  "LINDGRUEN_TEAM": {
+    "erklaerung": "Eine Umgebungsvariable: eine Einstellung, die ein Programm beim Start mitbekommt. Die .mcp.json jedes Team-Ordners setzt sie (hier auf qm). Der MCP-Server liest sie und zeigt nur die Werkzeuge dieses Teams.",
+    "stellen": [
+      {
+        "rolle": "Gesetzt in",
+        "datei": "teams/qm/.mcp.json",
+        "suche": "LINDGRUEN_TEAM"
+      },
+      {
+        "rolle": "Gelesen in",
+        "datei": "teams/mcp/lindgruen_mcp.py",
+        "suche": "environ.get(\"LINDGRUEN_TEAM\""
+      }
+    ]
+  },
+  "mcpServers": {
+    "erklaerung": "Die Liste der MCP-Server, die Claude Code in diesem Ordner startet. Jeder Eintrag hat einen Namen (hier lindgruen), den Startbefehl und Einstellungen.",
+    "stellen": [
+      {
+        "rolle": "Steht in",
+        "datei": "teams/qm/.mcp.json",
+        "suche": "mcpServers"
+      }
+    ]
+  },
+  "env": {
+    "erklaerung": "Die Umgebungsvariablen, die der Server beim Start bekommt – hier, welches Team ihn startet.",
+    "stellen": [
+      {
+        "rolle": "Steht in",
+        "datei": "teams/qm/.mcp.json",
+        "suche": "\"env\""
+      }
+    ]
+  },
+  "allow": {
+    "erklaerung": "Stufe „Immer erlauben“: Werkzeuge, die ohne Rückfrage laufen – bei uns nur Lese-Werkzeuge.",
+    "stellen": [
+      {
+        "rolle": "Steht in",
+        "datei": "teams/qm/.claude/settings.json",
+        "suche": "\"allow\""
+      }
+    ]
+  },
+  "deny": {
+    "erklaerung": "Stufe „Blockiert“: gesperrte Werkzeuge – auch wenn jemand im Chat darum bittet. Hier: Senden, Veröffentlichen, Terminal und Web.",
+    "stellen": [
+      {
+        "rolle": "Steht in",
+        "datei": "teams/qm/.claude/settings.json",
+        "suche": "\"deny\""
+      }
+    ]
+  },
+  "tools": {
+    "erklaerung": "Die Werkzeugliste im Steckbrief eines Agenten: WELCHE Werkzeuge er überhaupt hat. Was hier nicht steht, kann er nicht benutzen. Die Stufe (erlauben, fragen, blockiert) steht nicht hier, sondern in settings.json.",
+    "stellen": [
+      {
+        "rolle": "Prüf-Agent",
+        "datei": ".claude/agents/pruef-agent.md",
+        "suche": "tools:"
+      },
+      {
+        "rolle": "QM-Agent",
+        "datei": "teams/qm/.claude/agents/qm-agent.md",
+        "suche": "tools:"
+      }
+    ]
+  },
+  "description": {
+    "erklaerung": "Die Beschreibung im Steckbrief. Danach entscheidet Claude, welcher Agent welche Arbeit bekommt – sie sagt, wofür er zuständig ist und was er nicht tut.",
+    "stellen": [
+      {
+        "rolle": "Prüf-Agent",
+        "datei": ".claude/agents/pruef-agent.md",
+        "suche": "description:"
+      }
+    ]
+  },
+  "maengel": {
+    "erklaerung": "Die Liste der Mängel in der Antwort des Prüf-Agenten. Ist sie nicht leer, steht ok auf false und der Entwurf geht zurück an den Antwort-Agenten.",
+    "stellen": [
+      {
+        "rolle": "Runde 1",
+        "datei": "pruefung/raddatz-runde1.json",
+        "suche": "maengel"
+      }
+    ]
+  },
+  "mcp__lindgruen__": {
+    "erklaerung": "So heißen MCP-Werkzeuge in Claude Code: mcp__<Server>__<Werkzeug>. mcp__lindgruen__reklamationen_lesen ist also das Werkzeug reklamationen_lesen vom Server lindgruen.",
+    "stellen": [
+      {
+        "rolle": "Erlaubt in",
+        "datei": "teams/qm/.claude/settings.json",
+        "suche": "mcp__lindgruen__reklamationen_lesen"
+      },
+      {
+        "rolle": "Im Steckbrief",
+        "datei": "teams/qm/.claude/agents/qm-agent.md",
+        "suche": "mcp__lindgruen__reklamationen_lesen"
+      }
+    ]
+  },
+  "ask": {
+    "erklaerung": "Stufe „Immer fragen“: Claude zeigt erst, was es tun will, du sagst Ja oder Nein – bei uns alle Werkzeuge, die schreiben. Was in keiner Liste steht, wird ebenfalls erfragt.",
+    "stellen": [
+      {
+        "rolle": "Steht in",
+        "datei": "teams/qm/.claude/settings.json",
+        "suche": "\"ask\""
+      }
+    ]
+  }
+}

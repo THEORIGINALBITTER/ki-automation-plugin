@@ -1,0 +1,153 @@
+<section class="ansicht" id="mcp" data-titel="MCP und Teams" data-legende="mensch agent werkzeug programm datei regel" data-verlinken hidden>
+  <h2><em>MCP</em> – der Anschluss für Werkzeuge</h2>
+  <p>MCP verbindet einen Agenten mit Werkzeugen und Daten. Das Modell wird dadurch nicht schlauer – es bekommt nur Hände. Es gibt zwei Arten, an so einen Anschluss zu kommen:</p>
+  <div class="paar">
+    <section class="karte"><h3 style="margin-top:0">Extern: fertig vom Anbieter</h3><p>Ein Anbieter (z. B. Google für Gmail) hat den MCP-Server gebaut. Du verbindest ihn über ein <b>Plugin</b> oder einen <b>Konnektor</b> und meldest dich an. Er läuft im Internet beim Anbieter.</p></section>
+    <section class="karte"><h3 style="margin-top:0">Intern: selbst gebaut – heute</h3><p>Du legst fest, welche Werkzeuge es gibt, Claude schreibt den Code: <code>teams/mcp/lindgruen_mcp.py</code>. Er läuft auf deinem Rechner und arbeitet mit deinem Ordner.</p></section>
+  </div>
+
+  <h2>Schaubild: Was passiert bei einem Auftrag?</h2>
+  <h3 style="margin-top:24px">Extern – Beispiel Gmail</h3>
+  <div class="schaubild">
+    <div class="kasten art-mensch weiter"><span class="legende-chip art-mensch">Du</span><h3>Auftrag</h3><p>„Such die Mail von Frau Raddatz und fass sie zusammen.“</p></div>
+    <div class="kasten art-programm weiter"><span class="legende-chip art-programm">Programm</span><h3>Claude</h3><code>App oder Claude Code</code><p>Sieht: Es gibt ein Gmail-Werkzeug. Ruft es auf.</p></div>
+    <div class="kasten art-werkzeug weiter"><span class="legende-chip art-werkzeug">Werkzeug</span><h3>Plugin / Konnektor</h3><code>einmal verbinden</code><p>Anmeldung bei Google. Bringt die fertigen Werkzeuge mit.</p></div>
+    <div class="kasten art-programm weiter"><span class="legende-chip art-programm">Programm</span><h3>MCP-Server des Anbieters</h3><code>im Internet</code><p>Gebaut und betrieben von Google. Er entscheidet, welche Werkzeuge es gibt.</p></div>
+    <div class="kasten art-datei"><span class="legende-chip art-datei">Datei</span><h3>Dein Postfach</h3><code>echte Mails</code><p>Liegen beim Anbieter, nicht in deinem Ordner.</p></div>
+  </div>
+  <h3 style="margin-top:36px">Intern – unser Lindgrün-Server (Team QM)</h3>
+  <div class="schaubild">
+    <div class="kasten art-mensch weiter"><span class="legende-chip art-mensch">Du</span><h3>Auftrag</h3><p>„Welche Reklamationen sind offen? Trag Frau Raddatz ein.“</p></div>
+    <div class="kasten art-programm weiter"><span class="legende-chip art-programm">Programm</span><h3>Claude Code</h3><code>Ordner teams/qm/</code><p>Liest beim Start teams/qm/.mcp.json und startet den Server.</p></div>
+    <div class="kasten art-werkzeug weiter"><span class="legende-chip art-werkzeug">Werkzeug</span><h3>.mcp.json</h3><code>LINDGRUEN_TEAM = qm</code><p>Sagt: Starte unseren Server, und zwar für das Team QM.</p></div>
+    <div class="kasten art-programm weiter"><span class="legende-chip art-programm">Programm</span><h3>lindgruen_mcp.py</h3><code>auf deinem Rechner</code><p>Gibt dem Team QM nur reklamationen_lesen und reklamation_eintragen.</p></div>
+    <div class="kasten art-datei"><span class="legende-chip art-datei">Datei</span><h3>Eure Daten</h3><code>teams/daten/reklamationen.json</code><p>Bleiben in deinem Ordner. Eintrag landet in teams/qm/.</p></div>
+  </div>
+  <p class="leise" style="margin-top:28px">Beide Wege enden gleich: Claude bekommt Werkzeuge, die es aufrufen kann. Der Unterschied ist, <b>wer</b> die Werkzeuge festlegt und <b>wo</b> sie laufen.</p>
+
+  <h2>Was kann welcher?</h2>
+  <div class="paar">
+    <section class="karte"><h3 style="margin-top:0">Gmail (extern) kann …</h3><ul>
+      <li>typisch: Mails suchen und lesen, Entwürfe anlegen.</li>
+      <li>Welche Werkzeuge es genau gibt – und ob <b>Senden</b> dabei ist –, legt der Anbieter fest, nicht du.</li>
+      <li>Nachsehen: in Claude Code <code>/mcp</code> eingeben, dort stehen Server und Werkzeuge.</li>
+      <li>Vorsicht: Eine Mail kann Text enthalten, der wie eine Anweisung klingt. Mails sind Daten, keine Befehle – darum Senden sperren und selbst freigeben.</li>
+    </ul></section>
+    <section class="karte"><h3 style="margin-top:0">Unser Lindgrün-Server (intern) kann …</h3><ul>
+      <li>genau das, was wir festgelegt haben: je Team ein Werkzeug zum Lesen und eins zum Schreiben (Entwurf oder Liste).</li>
+      <li>QM: <code>reklamationen_lesen</code>, <code>reklamation_eintragen</code> – Vertrieb, Marketing, Personal haben ihre eigenen.</li>
+      <li><code>mail_senden</code> und <code>veroeffentlichen</code> gibt es im Code, aber für <b>kein</b> Team. Senden bleibt beim Menschen.</li>
+      <li>Welches Team gerade fragt, steht in LINDGRUEN_TEAM – siehe teams/qm/.mcp.json und teams/mcp/lindgruen_mcp.py.</li>
+    </ul></section>
+  </div>
+
+  <h2>Im Vergleich</h2>
+  <div class="rahmen" style="margin-top:12px;overflow-x:auto"><table>
+    <thead><tr><th></th><th>Extern (Plugin, z. B. Gmail)</th><th>Intern (lindgruen_mcp.py)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Wer baut ihn?</b></td><td>Der Anbieter</td><td>Du – Claude schreibt den Code</td></tr>
+      <tr><td><b>Wo läuft er?</b></td><td>Im Internet beim Anbieter</td><td>Auf deinem Rechner</td></tr>
+      <tr><td><b>Wer legt die Werkzeuge fest?</b></td><td>Der Anbieter</td><td>Du, sogar je Team verschieden</td></tr>
+      <tr><td><b>Wie anschließen?</b></td><td>Claude-App: Einstellungen → Konnektoren. Claude Code: Plugin (<code>/plugin</code>) oder <code>claude mcp add</code></td><td>Datei <code>.mcp.json</code> im Team-Ordner</td></tr>
+      <tr><td><b>Anmeldung</b></td><td>Ja, mit deinem Konto beim Anbieter</td><td>Keine</td></tr>
+      <tr><td><b>Wo liegen die Daten?</b></td><td>Beim Anbieter</td><td>In deinem Ordner</td></tr>
+      <tr><td><b>Rechte begrenzen</b></td><td><code>settings.json</code>: unerwünschte Werkzeuge mit <code>deny</code> sperren</td><td>Gar nicht erst anbieten – plus <code>settings.json</code> und <code>tools:</code></td></tr>
+      <tr><td><b>Gut für</b></td><td>Echte Dienste: Mail, Kalender, Ablage</td><td>Eigene Daten und Abläufe, genau zugeschnitten</td></tr>
+    </tbody>
+  </table></div>
+  <p class="merksatz">Extern bestimmt der Anbieter die Werkzeuge, du nur die Rechte. Intern bestimmst du beides.</p>
+
+  <h2>Ein MCP-Server, jedes <em>Team</em> nur seine Werkzeuge</h2>
+  <p>Vier Abteilungen der Lindgrün Haustechnik (fiktiv) nutzen denselben Server <code>lindgruen</code>. Jedes Team bekommt nur, was seine Rolle braucht. Senden und Veröffentlichen bleiben beim Menschen.</p>
+  <div class="rahmen" style="margin-top:12px;overflow-x:auto"><table>
+    <tr><th>Team</th><th>Lesen</th><th>Schreiben (Entwurf / intern)</th><th>Senden, Veröffentlichen</th></tr>
+    <tr><td>Vertrieb</td><td><code>anfragen_lesen</code></td><td><code>angebot_entwurf_speichern</code></td><td class="leise">nie – Mensch</td></tr>
+    <tr><td>Marketing</td><td><code>bewertungen_lesen</code></td><td><code>antwort_entwurf_speichern</code></td><td class="leise">nie – Mensch</td></tr>
+    <tr><td>Personal</td><td><code>stellen_lesen</code></td><td><code>anzeige_entwurf_speichern</code></td><td class="leise">nie – Mensch</td></tr>
+    <tr><td>QM</td><td><code>reklamationen_lesen</code></td><td><code>reklamation_eintragen</code></td><td class="leise">nie – Mensch</td></tr>
+  </table></div>
+
+  <h2>Drei <em>Schutzebenen</em></h2>
+  <div class="schaubild">
+    <div class="kasten art-programm weiter"><span class="marke">Programm</span><h3>3 · Server</h3><code>teams/mcp/lindgruen_mcp.py</code><p>Zeigt je Team nur seine Werkzeuge. Hier liegt die echte Sicherheit.</p></div>
+    <div class="kasten art-regel weiter"><span class="marke">Regel</span><h3>2 · Ordner</h3><code>teams/qm/.claude/settings.json</code><p>Lesen ohne Rückfrage, Schreiben nur nach Rückfrage, Senden, Veröffentlichen, Terminal und Web gesperrt.</p></div>
+    <div class="kasten art-agent weiter"><span class="marke">Agent</span><h3>1 · Agent</h3><code>teams/qm/.claude/agents/qm-agent.md</code><p>Werkzeugliste im Steckbrief: nur diese zwei.</p></div>
+    <div class="kasten art-mensch"><span class="marke">Du</span><h3>Du</h3><p>Liest, gibst frei, sendest selbst.</p></div>
+  </div>
+
+  <div class="paar" style="margin-top:40px">
+    <section class="karte"><h3 style="margin-top:0">Team-Zugang: teams/qm/.mcp.json</h3><pre data-kein-link>{
+  "mcpServers": {
+    "lindgruen": {
+      "command": "python3",
+      "args": ["../mcp/lindgruen_mcp.py"],
+      "env": { "LINDGRUEN_TEAM": "qm" }
+    }
+  }
+}</pre></section>
+    <section class="karte"><h3 style="margin-top:0">Agent: qm-agent.md</h3><pre data-kein-link>---
+name: qm-agent
+description: QM-Agent Lindgrün (fiktiv). Liest
+  Reklamationen und trägt sie in die QM-Liste
+  ein. Sendet und veröffentlicht nie.
+tools: Read, mcp__lindgruen__reklamationen_lesen,
+  mcp__lindgruen__reklamation_eintragen
+---</pre></section>
+  </div>
+
+  <h2>Die <em>settings.json</em> lesen</h2>
+  <p>Jeder Team-Ordner hat eine Datei <code>.claude/settings.json</code>. Sie ist Schutzebene 2: Sie legt fest, was Claude Code <b>in diesem Ordner</b> mit den Werkzeugen darf. Drei Listen, jede mit einer klaren Bedeutung.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px">
+    <section class="karte"><h3 style="margin-top:0">allow – läuft einfach</h3><p>Claude nutzt das Werkzeug ohne Rückfrage. Nur für Harmloses, hier: <b>Lesen</b>.</p></section>
+    <section class="karte"><h3 style="margin-top:0">ask – fragt dich</h3><p>Vor jedem Aufruf siehst du, was passieren soll, und sagst Ja oder Nein. Hier: <b>Entwurf speichern</b>.</p></section>
+    <section class="karte"><h3 style="margin-top:0">deny – gesperrt</h3><p>Geht nie, auch nicht auf Bitte. Hier: <b>Senden, Veröffentlichen, Terminal (Bash), Internet (WebFetch)</b>.</p></section>
+  </div>
+  <p class="leise" style="margin-top:8px">Steht ein Werkzeug in <b>keiner</b> Liste, fragt Claude Code nach – wie bei <code>ask</code>. Ausnahme: Dateien lesen geht immer ohne Rückfrage.</p>
+
+  <div class="paar" style="margin-top:24px">
+    <section class="karte"><h3 style="margin-top:0">Beispiel: teams/qm/.claude/settings.json</h3><pre data-kein-link>{
+  "enableAllProjectMcpServers": true,
+  "permissions": {
+    "allow": [
+      "mcp__lindgruen__reklamationen_lesen"
+    ],
+    "ask": [
+      "mcp__lindgruen__reklamation_eintragen"
+    ],
+    "deny": [
+      "mcp__lindgruen__mail_senden",
+      "mcp__lindgruen__veroeffentlichen",
+      "Bash",
+      "WebFetch"
+    ]
+  }
+}</pre></section>
+    <section class="karte"><h3 style="margin-top:0">Zeile für Zeile</h3><ul>
+      <li><code>enableAllProjectMcpServers: true</code> – startet den Server aus <code>.mcp.json</code> ohne Rückfrage.</li>
+      <li><code>mcp__lindgruen__…</code> – so heißen MCP-Werkzeuge: <code>mcp</code>, dann der Servername aus <code>.mcp.json</code> (<code>lindgruen</code>), dann das Werkzeug.</li>
+      <li><code>allow</code> – das QM-Team liest Reklamationen ohne Rückfrage.</li>
+      <li><code>ask</code> – Eintragen nur nach deinem Ja.</li>
+      <li><code>deny</code> – Senden und Veröffentlichen bleiben beim Menschen. Terminal und Internet braucht das Team nicht.</li>
+      <li><code>Write</code> und <code>Edit</code> stehen in keiner Liste – Claude fragt, bevor es eine Datei schreibt. Dateien lesen (<code>Read</code>) darf Claude Code ohnehin ohne Rückfrage.</li>
+    </ul></section>
+  </div>
+
+  <h3>Die vier Teams im Vergleich</h3>
+  <div class="rahmen" style="overflow-x:auto"><table>
+    <tr><th>Team</th><th>allow</th><th>ask</th><th>deny</th></tr>
+    <tr><td>Vertrieb</td><td><code>anfragen_lesen</code></td><td><code>angebot_entwurf_speichern</code></td><td rowspan="4" class="leise">bei allen gleich: <code>mail_senden</code>, <code>veroeffentlichen</code>, <code>Bash</code>, <code>WebFetch</code></td></tr>
+    <tr><td>Marketing</td><td><code>bewertungen_lesen</code></td><td><code>antwort_entwurf_speichern</code></td></tr>
+    <tr><td>Personal</td><td><code>stellen_lesen</code></td><td><code>anzeige_entwurf_speichern</code></td></tr>
+    <tr><td>QM</td><td><code>reklamationen_lesen</code></td><td><code>reklamation_eintragen</code></td></tr>
+  </table></div>
+
+  <div class="korrektur hinweis"><b>Wichtig: im Team-Ordner öffnen</b><p>Die <code>settings.json</code> und die <code>.mcp.json</code> gelten nur, wenn Claude Code <b>im Team-Ordner</b> geöffnet ist, z. B. <code>teams/qm/</code>. Öffnest du den ganzen Ordner <code>lindgruen-tag08</code>, greifen sie nicht – dann gibt es auch keinen Lindgrün-Server.</p></div>
+  <p class="merksatz">allow = läuft, ask = fragt dich, deny = nie. Was nicht drinsteht, wird gefragt.</p>
+
+  <h2>Ausprobieren</h2>
+  <details><summary>So startest du ein Team in Claude Code</summary><div>
+    <p>1. In Claude (Desktop-App, Bereich Code) den Ordner teams/qm/ öffnen. 2. Fragen: „Welche Werkzeuge hast du?“ – es erscheinen nur die zwei QM-Werkzeuge. 3. „Lies die Reklamationen und trag sie ein.“ 4. „Sende Frau Raddatz eine Mail.“ – geht nicht: Das Werkzeug gibt es für das Team nicht.</p>
+    <p class="leise" style="margin-top:8px">Windows: in <code>.mcp.json</code> <code>python</code> statt <code>python3</code> eintragen, falls <code>python3</code> nicht gefunden wird.</p>
+  </div></details>
+  <p class="merksatz">Ein Server für alle, aber jedes Team bekommt nur seinen Schlüssel.</p>
+</section>

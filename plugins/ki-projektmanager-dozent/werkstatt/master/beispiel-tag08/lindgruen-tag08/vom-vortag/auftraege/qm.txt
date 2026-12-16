@@ -1,0 +1,9 @@
+Frage: Welche Fristen gelten, wenn eine Kundin eine Heizungsreparatur reklamiert?
+Zweck: Vorlage für die Abteilung QM der Lindgrün Haustechnik GmbH (fiktiv)
+Stand und Region: 2026, Deutschland
+Quellen: Gesetzestext, Behörden, Verbraucherzentrale, Kammern
+Ausschlüsse: Werbung ohne Autor, älter als 2024 (Gesetze: geltende Fassung)
+Ausgabe: nur eine JSON-Liste, je Aussage ein Eintrag:
+  aussage, quelle (Link), stand, geprueft
+Setze geprueft immer auf null.
+Was du nicht belegen kannst, lässt du weg.

@@ -1,0 +1,17 @@
+{
+  "enableAllProjectMcpServers": true,
+  "permissions": {
+    "allow": [
+      "mcp__lindgruen__bewertungen_lesen"
+    ],
+    "ask": [
+      "mcp__lindgruen__antwort_entwurf_speichern"
+    ],
+    "deny": [
+      "mcp__lindgruen__mail_senden",
+      "mcp__lindgruen__veroeffentlichen",
+      "Bash",
+      "WebFetch"
+    ]
+  }
+}

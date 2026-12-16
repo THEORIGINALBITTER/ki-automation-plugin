@@ -1,0 +1,9 @@
+{
+  "kategorie": "Reklamation",
+  "kunde_name": "Ilse Raddatz",
+  "kundennummer": null,
+  "anliegen_kurz": "Küchenhahn tropft nach Monteurbesuch",
+  "zweites_anliegen": "Termin Heizungswartung",
+  "dringlichkeit": "normal",
+  "fehlende_angaben": ["kundennummer", "telefon"]
+}

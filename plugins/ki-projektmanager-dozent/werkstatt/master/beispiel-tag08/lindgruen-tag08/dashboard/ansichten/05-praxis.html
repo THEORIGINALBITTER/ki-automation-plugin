@@ -1,0 +1,156 @@
+<section class="ansicht" id="praxis" data-titel="Praxis" hidden>
+  <h2><em>Praxis</em>: zwei Arbeitsblätter</h2>
+  <p>Für jede Übung ein Arbeitsblatt: Ziel, Ausgangslage, Schritte in Claude Code und Felder zum Ausfüllen. Die Felder kannst du direkt hier beschreiben oder das Blatt ausdrucken.</p>
+  <div class="paar nur-bildschirm">
+    <section class="karte"><h3 style="margin-top:0">Arbeitsblatt 1 · Basis</h3><p>Macher und Prüfer · 45 Minuten · alle gemeinsam (Folie 28)</p>
+      <p style="margin-top:10px"><button type="button" onclick="praxisSpringen('ab-basis')">Zum Blatt</button> <button type="button" onclick="praxisDrucken('basis')">Drucken / als PDF</button></p>
+      <p class="leise" style="margin-top:8px">Als Datei: <a href="arbeitsblaetter/Tag08-Arbeitsblatt-1-Basis.pdf">Tag08-Arbeitsblatt-1-Basis.pdf</a></p></section>
+    <section class="karte"><h3 style="margin-top:0">Arbeitsblatt 2 · Plus</h3><p>Dein Abteilungs-Team · 145 Minuten · Gruppe mit 3–4 Personen (Folie 29)</p>
+      <p style="margin-top:10px"><button type="button" onclick="praxisSpringen('ab-plus')">Zum Blatt</button> <button type="button" onclick="praxisDrucken('plus')">Drucken / als PDF</button></p>
+      <p class="leise" style="margin-top:8px">Als Datei: <a href="arbeitsblaetter/Tag08-Arbeitsblatt-2-Plus.pdf">Tag08-Arbeitsblatt-2-Plus.pdf</a></p></section>
+  </div>
+
+  <article class="arbeitsblatt" id="ab-basis" data-verlinken>
+    <header class="ab-kopf"><span>Tag 08 · Multi-Agent-Systeme · Arbeitsblatt 1</span><span>Name: <span class="feld kurz" contenteditable="true"></span></span></header>
+    <h2>Basis · Macher und <em>Prüfer</em></h2>
+    <p class="leise">45 Minuten · gemeinsam: Die Lehrkraft teilt den Bildschirm, du machst jeden Schritt mit. Nach jedem Schritt: Daumen hoch in Teams.</p>
+
+    <h3>Ziel</h3>
+    <p>Zwei Agenten arbeiten als Macher und Prüfer zusammen. Der Prüfer findet einen Fehler, du gibst frei.</p>
+
+    <h3>Ausgangslage</h3>
+    <p>Die Kundenmail der Lindgrün Haustechnik GmbH (fiktiv) liegt in postfach/raddatz.txt:</p>
+    <pre data-kein-link>Betreff: Termin und Beschwerde
+Ihr Monteur war gestern da, seitdem tropft der Wasserhahn in der Küche stärker als vorher.
+Außerdem brauchen wir noch einen Termin für die jährliche Heizungswartung.
+Ilse Raddatz</pre>
+    <p>Dazu im Ordner: pruefliste.md (vier Stationen) und feldliste-uebergabe.md.</p>
+
+    <h3>Schritte in Claude Code</h3>
+    <ol class="ab-schritte">
+      <li><span>In Claude (Bereich Code) den Ordner <b>lindgruen-tag08</b> öffnen.</span><span class="haken">☐</span></li>
+      <li><span>Antwort-Agent anlegen: .claude/agents/antwort-agent.md – schreibt Entwürfe, <b>sendet nie</b>, <code>tools: Read</code>. Satz zum Kopieren im Ordnersystem unter „So legst du das an“.</span><span class="haken">☐</span></li>
+      <li><span>Prüf-Agent anlegen: .claude/agents/pruef-agent.md – prüft gegen pruefliste.md, antwortet nur mit JSON (<code>ok</code>, <code>maengel</code>), <b>ändert nichts</b>.</span><span class="haken">☐</span></li>
+      <li><span>Im Chat: „Lass den antwort-agent für den Fall raddatz einen Entwurf schreiben und bau absichtlich einen erfundenen Termin ein.“ → entwuerfe/raddatz-runde1.txt</span><span class="haken">☐</span></li>
+      <li><span>Im Chat: „Lass den pruef-agent diesen Entwurf prüfen.“ → pruefung/raddatz-runde1.json</span><span class="haken">☐</span></li>
+      <li><span>Mängel zurück an den Antwort-Agenten, Runde 2. Höchstens drei Runden.</span><span class="haken">☐</span></li>
+      <li><span>Du liest den letzten Entwurf und entscheidest: freigeben oder nicht. Gesendet wird nichts.</span><span class="haken">☐</span></li>
+    </ol>
+    <p class="leise">In OpenBot geht es genauso (Folie 28): zwei Agenten anlegen, Mail und Prüfliste in ihren Arbeitsbereich legen oder in den Chat kopieren.</p>
+
+    <h3>Mein Testlauf</h3>
+    <table class="ab-tabelle">
+      <tr><th style="width:9%">Runde</th><th>Was liefert der Macher?</th><th style="width:12%">Prüfer: ok?</th><th>Prüfer: maengel</th></tr>
+      <tr><td>1</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>2</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>3</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    </table>
+    <div class="ab-zeilen">
+      <p>Mein eingebauter Fehler: <span class="feld" contenteditable="true"></span></p>
+      <p>Vom Prüfer gefunden? &nbsp;☐ ja &nbsp;☐ nein</p>
+      <p>Meine Entscheidung: &nbsp;☐ freigegeben &nbsp;☐ nicht freigegeben – weil <span class="feld" contenteditable="true"></span></p>
+    </div>
+
+    <h3>Fertig, wenn …</h3>
+    <p>… der Prüfer deinen eingebauten Fehler findet und du freigibst (Folie 28).</p>
+  </article>
+
+  <article class="arbeitsblatt" id="ab-plus" data-verlinken>
+    <header class="ab-kopf"><span>Tag 08 · Multi-Agent-Systeme · Arbeitsblatt 2</span><span>Abteilung: <span class="feld kurz" contenteditable="true"></span></span></header>
+    <h2>Plus · Dein <em>Abteilungs-Team</em></h2>
+    <p class="leise">145 Minuten · Gruppenarbeit in deiner Abteilung (3–4 Personen, Gruppenraum in Teams)</p>
+
+    <h3>Ziel</h3>
+    <p>Ein Team aus drei Agenten für einen Ablauf eurer Abteilung. Ein Eingangs-Agent sortiert und übergibt JSON, ein Macher erledigt die Arbeit, ein Prüfer prüft. Ein Mensch gibt frei.</p>
+
+    <h3>Rollen in der Gruppe</h3>
+    <table class="ab-tabelle">
+      <tr><th style="width:38%">Rolle</th><th>Name</th></tr>
+      <tr><td>Teilt den Bildschirm</td><td contenteditable="true"></td></tr>
+      <tr><td>Schreibt den Steckbrief</td><td contenteditable="true"></td></tr>
+      <tr><td>Prüft wie der Mensch am Freigabepunkt</td><td contenteditable="true"></td></tr>
+    </table>
+
+    <h3>Ausgangslage</h3>
+    <p>Euer Macher-Prüfer-Paar vom Vormittag, die Feldliste eurer Abteilung von Montag (Tag 6), eure Skills aus Woche 1. Im Ordner: team-steckbrief/vorlage.md, protokoll/testlauf-vorlage.md und die Daten eurer Abteilung in teams/daten/.</p>
+    <p class="leise">Hinweis: Ein Werkzeug per MCP schließt ihr heute zum ersten Mal an – siehe Richtigstellung zu Folie 4.</p>
+
+    <h3>Schritte</h3>
+    <ol class="ab-schritte">
+      <li><span><b>Ablauf wählen:</b> Welcher Ablauf eurer Abteilung soll durch das Team laufen? Ein Satz unten eintragen.</span><span class="haken">☐</span></li>
+      <li><span><b>Team-Steckbrief:</b> drei Agenten mit Rolle, Beschreibung, Skills und Rechten – Tabelle unten, danach als team-steckbrief/&lt;abteilung&gt;.md speichern.</span><span class="haken">☐</span></li>
+      <li><span><b>Rechte festlegen:</b> je Werkzeug eine Stufe (erlauben, fragen, blockiert). Der Steckbrief-Generator in „Rollen und Rechte“ schreibt euch <code>tools:</code> und settings.json.</span><span class="haken">☐</span></li>
+      <li><span><b>Team-Ordner bauen</b> in teams/&lt;abteilung&gt;/: .mcp.json, .claude/settings.json, .claude/agents/&lt;abteilung&gt;-agent.md, CLAUDE.md. Test: „Welche Werkzeuge hast du?“</span><span class="haken">☐</span></li>
+      <li><span><b>Übergabe als JSON,</b> Prüfer mit Prüfliste, Freigabepunkt beim Menschen.</span><span class="haken">☐</span></li>
+      <li><span><b>Testlauf mit Protokoll</b> nach protokoll/testlauf-vorlage.md.</span><span class="haken">☐</span></li>
+    </ol>
+    <p class="nur-bildschirm" style="margin-top:10px"><button type="button" onclick="document.querySelector('[data-ziel=rollen]').click()">Zum Steckbrief-Generator</button></p>
+
+    <h3>Unser Ablauf</h3>
+    <div class="ab-zeilen"><p><span class="feld lang" contenteditable="true"></span></p></div>
+
+    <h3>Team-Steckbrief</h3>
+    <table class="ab-tabelle">
+      <tr><th style="width:22%">Feld</th><th>Eingangs-Agent</th><th>Macher</th><th>Prüf-Agent</th></tr>
+      <tr><td>Titel</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>Beschreibung<br><span class="leise">was, wann, was nie · max. 200 Zeichen</span></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>Skills<br><span class="leise">aus Woche 1</span></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>Werkzeuge<br><span class="leise">tools:</span></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>Rechte<br><span class="leise">erlauben / fragen / blockiert</span></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    </table>
+    <div class="ab-zeilen">
+      <p>Übergabe-JSON – Felder (von Tag 6): <span class="feld" contenteditable="true"></span></p>
+      <p>Prüfliste – was prüft der Prüfer? <span class="feld" contenteditable="true"></span></p>
+      <p>Freigabepunkt – wer gibt frei, bevor etwas rausgeht? <span class="feld" contenteditable="true"></span></p>
+    </div>
+
+    <h3>Testlauf</h3>
+    <table class="ab-tabelle">
+      <tr><th style="width:9%">Runde</th><th>Macher liefert</th><th style="width:12%">ok?</th><th>maengel</th><th>Was geändert?</th></tr>
+      <tr><td>1</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>2</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>3</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    </table>
+    <div class="ab-zeilen"><p>Freigabe durch: <span class="feld" contenteditable="true"></span> &nbsp; Entscheidung: ☐ freigegeben ☐ nicht freigegeben</p></div>
+
+    <h3>Fertig, wenn …</h3>
+    <p>… ein Testlauf mit Protokoll vorliegt (Folie 29). <b>Profi:</b> Gegenprüfung – ein zusätzlicher Prüfschritt, der Fehler findet, die euer erster Prüfer übersieht.</p>
+  </article>
+
+  <style>
+    .arbeitsblatt{background:var(--flaeche);border-radius:14px;padding:28px 32px;margin-top:40px}
+    .arbeitsblatt>h2{margin:10px 0 6px}.arbeitsblatt>h3{margin-top:26px}.arbeitsblatt>p+p{margin-top:8px}
+    .ab-kopf{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--leise);font-size:14px;border-bottom:1px solid var(--linie);padding-bottom:8px}
+    .ab-schritte{padding-left:1.3em;margin:8px 0 0}.ab-schritte li{margin:8px 0}.ab-schritte li>span:first-child{display:inline}
+    .ab-schritte .haken{float:right;font-size:18px;color:var(--leise);margin-left:12px}
+    .ab-tabelle{margin-top:8px;border:1px solid var(--linie)}.ab-tabelle th,.ab-tabelle td{border:1px solid var(--linie);padding:8px 10px;vertical-align:top}
+    .ab-tabelle td[contenteditable]{min-width:60px;height:46px;background:var(--bg)}
+    .feld{display:inline-block;min-width:16em;border-bottom:1px solid var(--ink);min-height:1.3em;vertical-align:bottom;padding:0 4px}
+    .feld.kurz{min-width:10em}.feld.lang{min-width:100%;display:block;min-height:2.6em}
+    .ab-zeilen p{margin-top:12px}
+    [contenteditable]:focus{outline:2px solid var(--akzent);outline-offset:-2px}
+    @media print{
+      @page{size:A4;margin:14mm}
+      body{background:#fff!important;color:#000}
+      #titel,#kopf-legende,.nur-bildschirm,.ansicht:not(#praxis){display:none!important}
+      #praxis{display:block!important;padding:0;max-width:none}
+      #praxis>h2,#praxis>p{display:none}
+      body.druck-basis #ab-plus,body.druck-plus #ab-basis{display:none}
+      .arbeitsblatt{background:#fff;padding:0;margin:0;border-radius:0}
+      .arbeitsblatt+.arbeitsblatt{break-before:page}
+      .ab-tabelle td[contenteditable]{background:#fff;height:52px}
+      .arbeitsblatt a,.arbeitsblatt .o-link{color:#000!important;text-decoration:none!important}
+      pre{background:#f3f3f3}
+    }
+  </style>
+  <script>
+    function praxisSpringen(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    function praxisDrucken(welches) {
+      document.body.classList.remove('druck-basis', 'druck-plus');
+      if (welches) document.body.classList.add('druck-' + welches);
+      window.print();
+      setTimeout(() => document.body.classList.remove('druck-basis', 'druck-plus'), 500);
+    }
+    (() => { const d = new URLSearchParams(location.search).get('druck'); if (d) document.body.classList.add('druck-' + d); })();
+  </script>
+</section>

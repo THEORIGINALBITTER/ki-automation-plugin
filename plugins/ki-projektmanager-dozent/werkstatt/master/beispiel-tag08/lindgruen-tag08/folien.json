@@ -1,0 +1,1095 @@
+[
+ {
+  "nr": 1,
+  "typ": "titel",
+  "daten": {
+   "titel": "Multi-Agent-*Systeme*",
+   "zeile": "Modul 1 · Tag 8",
+   "visualisierung": {
+    "form": "schwarm",
+    "muster": "titel",
+    "symbole": [
+     "openbot",
+     "claude",
+     "chatgpt",
+     "inbox",
+     "pen-line",
+     "shield-check",
+     "user-check"
+    ],
+    "kernlogo": true
+   }
+  }
+ },
+ {
+  "nr": 2,
+  "typ": "aufzaehlung",
+  "daten": {
+   "titel": "Agenda für *heute*",
+   "punkte": [
+    "Du begründest, wann ein Team aus Agenten besser ist als ein einzelner Agent.",
+    "Du schneidest Rollen: Titel, Beschreibung, Anweisungen, Skills und Rechte.",
+    "Du baust Macher und Prüfer mit fester Übergabe als JSON und Freigabepunkt.",
+    "Ergebnis: Team-Steckbrief deiner Abteilung und ein Testlauf mit Protokoll."
+   ],
+   "symbol": "ziel"
+  }
+ },
+ {
+  "nr": 3,
+  "typ": "zeitleiste",
+  "daten": {
+   "titel": "Tagesablauf",
+   "karten": [
+    {
+     "text": "Theorie: Warum mehrere Agenten?",
+     "titel": "09:20"
+    },
+    {
+     "text": "Theorie: Rollen schneiden, Steckbrief und Rechte.",
+     "titel": "09:50"
+    },
+    {
+     "text": "Pause, ab 10:35 Theorie: Übergabe und Prüfung.",
+     "titel": "10:25"
+    },
+    {
+     "text": "Basis: Macher und Prüfer, alle gemeinsam.",
+     "titel": "11:05"
+    },
+    {
+     "text": "Mittagspause bis 13:00.",
+     "titel": "12:00"
+    },
+    {
+     "text": "Gruppenarbeit je Abteilung, 14:15 Pause, 15:35 Abschluss.",
+     "titel": "13:00"
+    }
+   ]
+  }
+ },
+ {
+  "nr": 4,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Gestern hat dein Agent ein Werkzeug per *MCP* bekommen. Was macht MCP?",
+    "rolle": "pruefer",
+    "format": "quiz",
+    "richtig": [
+     0
+    ],
+    "optionen": [
+     "Es verbindet den Agenten mit Werkzeugen und Daten.",
+     "Es macht das Sprachmodell schlauer.",
+     "Es ersetzt den Prompt."
+    ],
+    "erklaerung": "MCP ist der Anschluss: Der Agent kann Werkzeuge aufrufen und Daten holen. Das Modell selbst bleibt gleich."
+   }
+  }
+ },
+ {
+  "nr": 5,
+  "typ": "aussage",
+  "daten": {
+   "text": "Warum mehrere *Agenten*",
+   "visualisierung": {
+    "form": "schwarm",
+    "muster": "titel",
+    "symbole": [
+     "openbot",
+     "inbox",
+     "pen-line",
+     "shield-check",
+     "user-check"
+    ],
+    "kernlogo": true
+   }
+  }
+ },
+ {
+  "nr": 6,
+  "typ": "vergleich",
+  "daten": {
+   "titel": "Alleskönner oder *Spezialisten*",
+   "zeilen": [
+    [
+     "Einer für alles",
+     "Meister macht Büro, Montage und Abnahme allein.",
+     "Ein Agent liest, schreibt, prüft und sendet."
+    ],
+    [
+     "Spezialisten",
+     "Büro nimmt an, Monteur baut, Meister nimmt ab.",
+     "Eingang sortiert, Antwort schreibt, Prüfer prüft."
+    ],
+    [
+     "Wer gibt frei?",
+     "Der Meister unterschreibt die Abnahme.",
+     "Du gibst frei, bevor etwas rausgeht."
+    ]
+   ],
+   "spalten": [
+    "Aufteilung",
+    "Handwerksbetrieb",
+    "KI-Agenten"
+   ]
+  }
+ },
+ {
+  "nr": 7,
+  "typ": "symbole",
+  "daten": {
+   "titel": "Vier *Gründe*",
+   "karten": [
+    {
+     "text": "Jeder Agent liest nur, was seine Rolle braucht. Sein Kontext bleibt frei.",
+     "titel": "Kontextfenster",
+     "symbol": "daten"
+    },
+    {
+     "text": "Der Eingangs-Agent darf lesen, das Senden bleibt beim Menschen.",
+     "titel": "Rechte",
+     "symbol": "schloss"
+    },
+    {
+     "text": "Ein frischer Prüfer findet Fehler, die der Macher übersieht.",
+     "titel": "Zweites Paar Augen",
+     "symbol": "checkliste"
+    },
+    {
+     "text": "Mehrere Agenten bearbeiten gleichzeitig verschiedene Mails.",
+     "titel": "Parallel",
+     "symbol": "team"
+    }
+   ]
+  }
+ },
+ {
+  "nr": 8,
+  "typ": "zwei_spalten",
+  "daten": {
+   "links": [
+    "Der Ablauf ist kurz und immer gleich.",
+    "Beispiel: Terminbestätigung mit festem Text.",
+    "Ein Skill oder ein fester Workflow erledigt das."
+   ],
+   "titel": "Wann *nicht*",
+   "rechts": [
+    "Viele Schritte mit eigenem Wissen je Schritt.",
+    "Unterschiedliche Rechte: lesen, schreiben, senden.",
+    "Fehler wären teuer, eine Prüfung ist Pflicht."
+   ],
+   "links_titel": "Ein Agent reicht",
+   "links_symbol": "person",
+   "rechts_titel": "Team lohnt sich",
+   "rechts_symbol": "team"
+  }
+ },
+ {
+  "nr": 9,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Lindgrün will jede Terminbestätigung mit festem Text verschicken. Was *reicht*?",
+    "rolle": "pruefer",
+    "format": "quiz",
+    "richtig": [
+     0
+    ],
+    "optionen": [
+     "Ein Agent oder ein fester Workflow",
+     "Ein Team aus Eingang, Antwort und Prüfer",
+     "Fünf Agenten, damit es schneller geht"
+    ],
+    "erklaerung": "Der Ablauf ist kurz und immer gleich. Ein Team brächte nur mehr Übergaben und Kosten."
+   }
+  }
+ },
+ {
+  "nr": 10,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Mitgekommen: Kannst du begründen, wann ein *Team* lohnt?",
+    "rolle": "erklaerer",
+    "format": "ampel",
+    "hinweis": "Oder per Reaktion in Teams: 👍 passt · ✋ zu schnell · 🚀 zu langsam"
+   }
+  }
+ },
+ {
+  "nr": 11,
+  "typ": "aussage",
+  "daten": {
+   "text": "Rollen *schneiden*",
+   "visualisierung": {
+    "form": "stern",
+    "mitte": "openbot",
+    "muster": "titel",
+    "symbole": [
+     "file-text",
+     "puzzle",
+     "wrench",
+     "lock"
+    ]
+   }
+  }
+ },
+ {
+  "nr": 12,
+  "typ": "visualisierung",
+  "daten": {
+   "titel": "Jeder Agent macht eine Sache, *du* gibst frei",
+   "beschreibung": "Eine Kundenmail läuft durch Eingangs-Agent, Antwort-Agent und Prüf-Agent; der Prüfer findet einen erfundenen Termin, am Ende gibt der Mensch frei.",
+   "visualisierung": {
+    "wege": [
+     {
+      "id": "w-mail",
+      "von": "mail",
+      "nach": "eingang"
+     },
+     {
+      "id": "w-json",
+      "von": "eingang",
+      "nach": "antwort"
+     },
+     {
+      "id": "w-pruef",
+      "von": "antwort",
+      "nach": "pruef"
+     },
+     {
+      "id": "w-zurueck",
+      "von": "pruef",
+      "nach": "antwort",
+      "bogen": -25,
+      "zurueck": true
+     },
+     {
+      "id": "w-du",
+      "von": "antwort",
+      "nach": "du"
+     }
+    ],
+    "unter": "Lindgrün-Kundenservice (Beispiel)",
+    "knoten": [
+     {
+      "x": 10,
+      "y": 50,
+      "id": "mail",
+      "name": "Kundenmail",
+      "symbol": "outlook",
+      "groesse": "klein"
+     },
+     {
+      "x": 32,
+      "y": 24,
+      "id": "eingang",
+      "name": "Eingangs-Agent",
+      "rolle": "Eingang",
+      "symbol": "inbox"
+     },
+     {
+      "x": 56,
+      "y": 52,
+      "id": "antwort",
+      "name": "Antwort-Agent",
+      "rolle": "Antwort",
+      "symbol": "pen-line",
+      "groesse": "gross"
+     },
+     {
+      "x": 84,
+      "y": 24,
+      "id": "pruef",
+      "name": "Prüf-Agent",
+      "rolle": "Prüfung",
+      "symbol": "shield-check"
+     },
+     {
+      "x": 84,
+      "y": 82,
+      "id": "du",
+      "name": "Du",
+      "symbol": "mensch",
+      "groesse": "mensch"
+     }
+    ],
+    "muster": "netz",
+    "schritte": [
+     {
+      "an": [
+       "mail"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Eine Kundenmail kommt an.",
+        "symbol": "outlook"
+       },
+       "inhalt": [
+        {
+         "an": "Kundenservice Lindgrün",
+         "typ": "mail",
+         "text": "Seit dem Monteurbesuch tropft der Küchenhahn stärker. Außerdem brauchen wir einen Termin für die Heizungswartung. Ilse Raddatz",
+         "betreff": "Termin und Beschwerde"
+        }
+       ]
+      }
+     },
+     {
+      "an": [
+       "eingang"
+      ],
+      "wege": [
+       "w-mail"
+      ],
+      "denkt": [
+       "eingang"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Der Eingangs-Agent sortiert und füllt die Feldliste.",
+        "symbol": "inbox"
+       },
+       "inhalt": [
+        {
+         "typ": "dokument",
+         "text": "kategorie: Reklamation\nzweites_anliegen: Wartungstermin\nkundennummer: ==null==\nfehlende_angaben: Kundennummer, Telefon",
+         "datei": "uebergabe.json",
+         "titel": "Übergabe"
+        }
+       ]
+      }
+     },
+     {
+      "an": [
+       "antwort"
+      ],
+      "wege": [
+       "w-json"
+      ],
+      "denkt": [
+       "antwort"
+      ],
+      "fertig": [
+       "eingang"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Der Antwort-Agent schreibt einen Entwurf.",
+        "symbol": "pen-line"
+       },
+       "inhalt": [
+        {
+         "typ": "dokument",
+         "text": "Guten Tag Frau Raddatz,\nes tut uns leid, dass der Hahn tropft. Unser Monteur kommt am ==Dienstag um 10 Uhr==.",
+         "datei": "Entwurf_Raddatz.txt",
+         "titel": "Entwurf Runde 1",
+         "tippen": true
+        }
+       ]
+      }
+     },
+     {
+      "an": [
+       "pruef"
+      ],
+      "wege": [
+       "w-pruef",
+       "w-zurueck"
+      ],
+      "denkt": [
+       "pruef"
+      ],
+      "fertig": [
+       "eingang"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Der Prüf-Agent findet einen erfundenen Termin.",
+        "symbol": "shield-check"
+       },
+       "inhalt": [
+        {
+         "typ": "dokument",
+         "text": "Guten Tag Frau Raddatz,\nes tut uns leid, dass der Hahn tropft. Unser Monteur kommt am ==Dienstag um 10 Uhr==.",
+         "datei": "Entwurf_Raddatz.txt",
+         "titel": "Entwurf Runde 1",
+         "kommentar": {
+          "von": "Prüf-Agent",
+          "text": "ok: false · Termin steht nicht in der Mail. Wartung fehlt.",
+          "symbol": "shield-check"
+         },
+         "markierung": "falsch"
+        }
+       ]
+      }
+     },
+     {
+      "an": [
+       "antwort"
+      ],
+      "fertig": [
+       "eingang"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Runde 2: Der Antwort-Agent bessert nach.",
+        "symbol": "pen-line"
+       },
+       "inhalt": [
+        {
+         "typ": "dokument",
+         "text": "Guten Tag Frau Raddatz,\nwir schauen uns den Hahn an und machen die Wartung gleich mit. ==Nennen Sie uns bitte zwei Wunschtermine.==",
+         "datei": "Entwurf_Raddatz.txt",
+         "titel": "Entwurf Runde 2",
+         "tippen": true,
+         "markierung": "richtig"
+        }
+       ]
+      }
+     },
+     {
+      "an": [
+       "pruef"
+      ],
+      "wege": [
+       "w-pruef"
+      ],
+      "fertig": [
+       "eingang",
+       "antwort"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Der Prüf-Agent meldet: keine Mängel.",
+        "symbol": "shield-check"
+       },
+       "inhalt": [
+        {
+         "art": "t",
+         "typ": "ergebnis",
+         "text": "Beide Anliegen beantwortet, nichts erfunden. Weiter an dich.",
+         "titel": "ok: true"
+        }
+       ]
+      }
+     },
+     {
+      "an": [
+       "du"
+      ],
+      "wege": [
+       "w-du"
+      ],
+      "fertig": [
+       "eingang",
+       "antwort",
+       "pruef"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Senden darf nur du.",
+        "symbol": "mensch"
+       },
+       "inhalt": [
+        {
+         "an": "Ilse Raddatz",
+         "typ": "mail",
+         "text": "Guten Tag Frau Raddatz,\nwir schauen uns den Hahn an und machen die Wartung gleich mit. Nennen Sie uns bitte zwei Wunschtermine.",
+         "knopf": {
+          "gold": true,
+          "text": "Senden (nur du)"
+         },
+         "betreff": "Ihr Küchenhahn und Ihre Wartung",
+         "entwurf": true
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "nr": 13,
+  "typ": "symbole",
+  "daten": {
+   "titel": "Steckbrief eines *Agenten*",
+   "karten": [
+    {
+     "text": "Kurz, was er ist: „Eingangs-Agent Kundenservice“.",
+     "titel": "Titel",
+     "symbol": "person"
+    },
+    {
+     "text": "Wofür er zuständig ist. Danach bekommt er Arbeit zugeteilt.",
+     "titel": "Beschreibung",
+     "symbol": "dokument"
+    },
+    {
+     "text": "Dauerhafte Regeln in der Anweisungsdatei AGENTS.md.",
+     "titel": "Anweisungen",
+     "symbol": "buch"
+    },
+    {
+     "text": "Deine Skills aus Woche 1 wiederverwenden, nicht neu bauen.",
+     "titel": "Skills",
+     "symbol": "baustein"
+    },
+    {
+     "text": "Nur die MCP-Verbindungen, die seine Rolle braucht.",
+     "titel": "Werkzeuge",
+     "symbol": "werkzeug"
+    },
+    {
+     "text": "So wenig wie nötig: lesen ja, senden nein.",
+     "titel": "Rechte",
+     "symbol": "schloss"
+    }
+   ]
+  }
+ },
+ {
+  "nr": 14,
+  "typ": "vergleich",
+  "daten": {
+   "titel": "Die *Beschreibung*",
+   "zeilen": [
+    [
+     "Eingang",
+     "Hilft beim Kundenservice.",
+     "Sortiert neue Kundenmails, gibt JSON nach Feldliste zurück."
+    ],
+    [
+     "Antwort",
+     "Schreibt Texte.",
+     "Schreibt Antwortentwürfe aus dem JSON. Sendet nie."
+    ],
+    [
+     "Prüfung",
+     "Kontrolliert alles.",
+     "Prüft Entwürfe gegen die Prüfliste. Ändert nichts."
+    ]
+   ],
+   "spalten": [
+    "Rolle",
+    "Vage",
+    "Treffend"
+   ]
+  }
+ },
+ {
+  "nr": 15,
+  "typ": "bildschirm",
+  "daten": {
+   "bild": "material:fb431c19-d302-4ae3-a9ff-909eb3a1a60a",
+   "titel": "Beschreibung *schärfen*",
+   "punkte": [
+    "Gib die Beschreibung deines Agenten in einen neuen Chat.",
+    "Frag: Was tut er, wann, was nie? Höchstens 200 Zeichen.",
+    "Gleiches Muster wie bei deinem Skill in Woche 1."
+   ],
+   "quelle": "claude.ai, eigenes Bildschirmfoto, 02.12.2026",
+   "adresse": "claude.ai"
+  }
+ },
+ {
+  "nr": 16,
+  "typ": "vergleich",
+  "daten": {
+   "titel": "Rechte je *Rolle*",
+   "zeilen": [
+    [
+     "Eingang",
+     "Postfach lesen, JSON schreiben",
+     "Antworten, senden, löschen"
+    ],
+    [
+     "Antwort",
+     "JSON lesen, Entwurf schreiben",
+     "Senden, Kundendaten ändern"
+    ],
+    [
+     "Prüfung",
+     "Entwurf und Prüfliste lesen",
+     "Entwurf ändern, senden"
+    ],
+    [
+     "Du",
+     "Lesen, freigeben, senden",
+     "Blind durchwinken"
+    ]
+   ],
+   "spalten": [
+    "Rolle",
+    "Darf",
+    "Darf nicht"
+   ]
+  }
+ },
+ {
+  "nr": 17,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Welche Zeile im Steckbrief des Prüf-Agenten ist *falsch*?",
+    "rolle": "checker",
+    "fehler": [
+     3
+    ],
+    "format": "fehler_finden",
+    "zeilen": [
+     "Titel: Prüf-Agent Kundenservice",
+     "Beschreibung: Prüft Antwortentwürfe gegen die Prüfliste.",
+     "Skills: deine Prüfregeln aus Woche 1",
+     "Rechte: Darf Mails direkt an Kunden senden."
+    ],
+    "erklaerung": "Ein Prüfer liest nur. Senden bleibt beim Menschen."
+   }
+  }
+ },
+ {
+  "nr": 18,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Mitgekommen: Kannst du einen Agenten-*Steckbrief* schreiben?",
+    "rolle": "erklaerer",
+    "format": "ampel",
+    "hinweis": "Oder per Reaktion in Teams: 👍 passt · ✋ zu schnell · 🚀 zu langsam"
+   }
+  }
+ },
+ {
+  "nr": 19,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Kurze Pause",
+    "format": "bewegung",
+    "sekunden": 600
+   }
+  }
+ },
+ {
+  "nr": 20,
+  "typ": "aussage",
+  "daten": {
+   "text": "Übergabe und *Prüfung*",
+   "visualisierung": {
+    "form": "kette",
+    "muster": "titel",
+    "symbole": [
+     "inbox",
+     "pen-line",
+     "shield-check",
+     "user-check"
+    ]
+   }
+  }
+ },
+ {
+  "nr": 21,
+  "typ": "code",
+  "daten": {
+   "code": "{\n  \"kategorie\": \"Reklamation\",\n  \"kunde_name\": \"Ilse Raddatz\",\n  \"kundennummer\": null,\n  \"anliegen_kurz\": \"Küchenhahn tropft nach Monteurbesuch\",\n  \"zweites_anliegen\": \"Termin Heizungswartung\",\n  \"dringlichkeit\": \"normal\",\n  \"fehlende_angaben\": [\"kundennummer\", \"telefon\"]\n}",
+   "titel": "Übergabe als *JSON*",
+   "sprache": "json"
+  }
+ },
+ {
+  "nr": 22,
+  "typ": "code",
+  "daten": {
+   "code": "{\n  \"ok\": false,\n  \"maengel\": [\n    \"Termin 'Dienstag 10 Uhr' steht nicht in der Mail.\",\n    \"Zweites Anliegen Wartung ist nicht beantwortet.\"\n  ]\n}",
+   "titel": "Antwort des *Prüfers*",
+   "sprache": "json"
+  }
+ },
+ {
+  "nr": 23,
+  "typ": "visualisierung",
+  "daten": {
+   "titel": "Der Prüfer lässt nur Geprüftes *durch*",
+   "beschreibung": "Zwei Entwürfe laufen durch die Prüfliste: Runde 1 fällt wegen eines erfundenen Termins durch, Runde 2 besteht und der Mensch gibt frei.",
+   "visualisierung": {
+    "unter": "Prüfliste des Prüf-Agenten (Beispiel Lindgrün)",
+    "muster": "stationen",
+    "stationen": [
+     {
+      "id": "anliegen",
+      "name": "Anliegen",
+      "frage": "Beide Anliegen beantwortet?",
+      "symbol": "list-checks"
+     },
+     {
+      "id": "fakten",
+      "name": "Fakten",
+      "frage": "Nichts erfunden?",
+      "symbol": "shield-check"
+     },
+     {
+      "id": "ton",
+      "name": "Ton",
+      "frage": "Sie-Form, höchstens 120 Wörter?",
+      "symbol": "message-square"
+     },
+     {
+      "id": "freigabe",
+      "name": "Freigabe",
+      "frage": "Hast du gelesen und freigegeben?",
+      "symbol": "user-check"
+     }
+    ],
+    "faelle": [
+     {
+      "name": "Entwurf Runde 1",
+      "symbol": "pen-line",
+      "anfrage": {
+       "kopf": {
+        "text": "Der Antwort-Agent liefert den ersten Entwurf.",
+        "symbol": "pen-line"
+       },
+       "inhalt": [
+        {
+         "typ": "dokument",
+         "text": "Guten Tag Frau Raddatz,\nes tut uns leid, dass der Hahn tropft. Unser Monteur kommt am ==Dienstag um 10 Uhr==.",
+         "datei": "Entwurf_Raddatz.txt",
+         "titel": "Entwurf Runde 1"
+        }
+       ]
+      },
+      "ergebnis": {
+       "kopf": {
+        "text": "Zurück an den Antwort-Agenten"
+       },
+       "inhalt": [
+        {
+         "art": "r",
+         "typ": "ergebnis",
+         "text": "Mängel: Wartung fehlt, Termin erfunden. Runde 2 von höchstens 3.",
+         "titel": "ok: false"
+        }
+       ]
+      },
+      "pruefungen": [
+       {
+        "ansicht": {
+         "kopf": {
+          "text": "Die Wartung fehlt in der Antwort.",
+          "symbol": "list-checks"
+         },
+         "inhalt": [
+          {
+           "typ": "liste",
+           "zeilen": [
+            {
+             "text": "Reklamation Küchenhahn",
+             "pille": {
+              "art": "t",
+              "text": "beantwortet"
+             }
+            },
+            {
+             "text": "Termin Heizungswartung",
+             "pille": {
+              "art": "r",
+              "text": "fehlt"
+             },
+             "markiert": "r"
+            }
+           ]
+          }
+         ]
+        },
+        "station": "anliegen",
+        "ergebnis": "auflage"
+       },
+       {
+        "ansicht": {
+         "kopf": {
+          "text": "Der Termin steht nirgends: erfunden.",
+          "symbol": "shield-check"
+         },
+         "inhalt": [
+          {
+           "typ": "dokument",
+           "text": "Guten Tag Frau Raddatz,\nes tut uns leid, dass der Hahn tropft. Unser Monteur kommt am ==Dienstag um 10 Uhr==.",
+           "datei": "Entwurf_Raddatz.txt",
+           "titel": "Entwurf Runde 1",
+           "kommentar": {
+            "von": "Prüf-Agent",
+            "text": "Termin erfunden. Wunschtermine erfragen.",
+            "symbol": "shield-check"
+           },
+           "markierung": "falsch"
+          }
+         ]
+        },
+        "station": "fakten",
+        "ergebnis": "stopp"
+       }
+      ]
+     },
+     {
+      "name": "Entwurf Runde 2",
+      "symbol": "pen-line",
+      "anfrage": {
+       "kopf": {
+        "text": "Der Antwort-Agent liefert Runde 2.",
+        "symbol": "pen-line"
+       },
+       "inhalt": [
+        {
+         "typ": "dokument",
+         "text": "Guten Tag Frau Raddatz,\nwir schauen uns den Hahn an und machen die Wartung gleich mit. Nennen Sie uns bitte zwei Wunschtermine.",
+         "datei": "Entwurf_Raddatz.txt",
+         "titel": "Entwurf Runde 2"
+        }
+       ]
+      },
+      "ergebnis": {
+       "kopf": {
+        "text": "Alle Punkte erfüllt"
+       },
+       "inhalt": [
+        {
+         "art": "t",
+         "typ": "ergebnis",
+         "text": "Geprüft, freigegeben, von dir gesendet.",
+         "titel": "ok: true"
+        }
+       ]
+      },
+      "pruefungen": [
+       {
+        "ansicht": {
+         "kopf": {
+          "text": "Beide Anliegen sind beantwortet.",
+          "symbol": "list-checks"
+         },
+         "inhalt": [
+          {
+           "typ": "liste",
+           "zeilen": [
+            {
+             "text": "Reklamation Küchenhahn",
+             "pille": {
+              "art": "t",
+              "text": "beantwortet"
+             }
+            },
+            {
+             "text": "Termin Heizungswartung",
+             "pille": {
+              "art": "t",
+              "text": "beantwortet"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        "station": "anliegen",
+        "ergebnis": "ok"
+       },
+       {
+        "ansicht": {
+         "kopf": {
+          "text": "Kein Termin, kein Preis erfunden.",
+          "symbol": "shield-check"
+         },
+         "inhalt": [
+          {
+           "typ": "notiz",
+           "text": "Wunschtermine werden erfragt, nicht erfunden.",
+           "titel": "Prüf-Agent"
+          }
+         ]
+        },
+        "station": "fakten",
+        "ergebnis": "ok"
+       },
+       {
+        "ansicht": {
+         "kopf": {
+          "text": "Sie-Form, kurz und freundlich.",
+          "symbol": "message-square"
+         },
+         "inhalt": [
+          {
+           "typ": "notiz",
+           "text": "Sie-Form, 25 Wörter, Gruß vom Kundenservice.",
+           "titel": "Prüf-Agent"
+          }
+         ]
+        },
+        "station": "ton",
+        "ergebnis": "ok"
+       },
+       {
+        "ansicht": {
+         "kopf": {
+          "text": "Du liest und sendest selbst.",
+          "symbol": "mensch"
+         },
+         "inhalt": [
+          {
+           "an": "Ilse Raddatz",
+           "typ": "mail",
+           "text": "Guten Tag Frau Raddatz,\nwir schauen uns den Hahn an und machen die Wartung gleich mit. Nennen Sie uns bitte zwei Wunschtermine.",
+           "knopf": {
+            "gold": true,
+            "text": "Senden (nur du)"
+           },
+           "betreff": "Ihr Küchenhahn und Ihre Wartung",
+           "entwurf": true
+          }
+         ]
+        },
+        "station": "freigabe",
+        "ergebnis": "ok"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "nr": 24,
+  "typ": "fluss",
+  "daten": {
+   "titel": "Höchstens drei *Runden*",
+   "karten": [
+    {
+     "text": "Der Antwort-Agent liefert den Entwurf.",
+     "titel": "Macher schreibt",
+     "symbol": "dokument"
+    },
+    {
+     "text": "Prüfliste, Antwort als JSON mit ok und maengel.",
+     "titel": "Prüfer prüft",
+     "symbol": "checkliste"
+    },
+    {
+     "text": "Mängel gehen zurück, höchstens drei Runden.",
+     "titel": "Zurück",
+     "symbol": "ablauf"
+    },
+    {
+     "text": "Bei ok oder nach Runde 3 entscheidet der Mensch.",
+     "titel": "Du entscheidest",
+     "symbol": "person"
+    }
+   ]
+  }
+ },
+ {
+  "nr": 25,
+  "typ": "symbole",
+  "daten": {
+   "titel": "Teamarbeit in *OpenBot*",
+   "karten": [
+    {
+     "text": "Ein Agent gibt Arbeit per Nachricht an einen Teammate ab.",
+     "titel": "Per Nachricht",
+     "symbol": "openbot"
+    },
+    {
+     "text": "Das Ergebnis kommt als Nachricht zurück, am besten als JSON.",
+     "titel": "Antwort kommt zurück",
+     "symbol": "mail"
+    },
+    {
+     "text": "Wer die Arbeit bekommt, entscheiden Titel und Beschreibung.",
+     "titel": "Zuteilung",
+     "symbol": "dokument"
+    },
+    {
+     "text": "Mehrere Agenten in einem Kanal: Es spricht, wer angesprochen ist.",
+     "titel": "Gruppen-Chat",
+     "symbol": "gespraech"
+    },
+    {
+     "text": "Senden, Löschen und Zahlen fragt der Agent vorher bei dir an.",
+     "titel": "Freigabe",
+     "symbol": "sicherheit"
+    }
+   ]
+  }
+ },
+ {
+  "nr": 26,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Bring die Übergabe in die richtige *Reihenfolge*.",
+    "rolle": "kartenmacher",
+    "format": "reihenfolge",
+    "schritte": [
+     "Kundenmail kommt an",
+     "Eingangs-Agent gibt JSON weiter",
+     "Antwort-Agent schreibt Entwurf",
+     "Prüf-Agent gibt ok und maengel zurück",
+     "Du gibst frei und sendest"
+    ]
+   }
+  }
+ },
+ {
+  "nr": 27,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Mitgekommen: Kannst du Übergabe und *Prüfung* aufbauen?",
+    "rolle": "erklaerer",
+    "format": "ampel",
+    "hinweis": "Oder per Reaktion in Teams: 👍 passt · ✋ zu schnell · 🚀 zu langsam"
+   }
+  }
+ },
+ {
+  "nr": 28,
+  "typ": "uebung",
+  "daten": {
+   "dauer": "45 Minuten",
+   "titel": "Basis · Macher und *Prüfer*",
+   "auftrag": [
+    "Leg in OpenBot zwei Agenten an: Antwort-Agent und Prüf-Agent.",
+    "Der Antwort-Agent schreibt eine Antwort auf die Lindgrün-Mail.",
+    "Der Prüf-Agent prüft mit der Prüfliste und gibt ok und maengel als JSON zurück.",
+    "Fertig, wenn der Prüfer deinen eingebauten Fehler findet und du freigibst."
+   ]
+  }
+ },
+ {
+  "nr": 29,
+  "typ": "uebung",
+  "daten": {
+   "dauer": "145 Minuten",
+   "titel": "Plus · Dein *Abteilungs-Team*",
+   "auftrag": [
+    "Gruppen je Abteilung: Vertrieb, Marketing, Personal, QM oder offene Variante.",
+    "Team-Steckbrief: drei Agenten mit Rolle, Beschreibung, Skills und Rechten.",
+    "Übergabe als JSON, Prüfer mit Prüfliste, Freigabepunkt beim Menschen.",
+    "Fertig, wenn ein Testlauf mit Protokoll vorliegt. Profi: Gegenprüfung."
+   ]
+  }
+ },
+ {
+  "nr": 30,
+  "typ": "zusammenfassung",
+  "daten": {
+   "titel": "Zusammenfassung",
+   "punkte": [
+    "Heute habe ich ein Team aus Agenten mit klaren Rollen gebaut.",
+    "Ich kann jetzt Arbeit per JSON übergeben und einen Prüfer einsetzen.",
+    "Morgen steuert ein Chef-Agent mein Team."
+   ],
+   "naechstes": "Morgen: Team-Orchestrierung und Schwärme. Bring deinen Team-Steckbrief mit."
+  }
+ }
+]

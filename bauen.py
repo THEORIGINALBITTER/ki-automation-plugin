@@ -168,10 +168,14 @@ def main():
     plugin_bauen("ki-akademie-vorlage", "akademie",
                  "Kurs KI-Projektmanager für die Akademie: Inhalte plus Tag-Vorlage und Team-MCP-Baustein für eigene Kurse.",
                  ["kurstag", "tag-vorlage"], version, True)
+    sys.path.insert(0, str(HIER))
+    import werkstatt
+    werkstatt.bauen(PLUGINS, version)
     print(f"Gebaut: Version {version} · Tage {', '.join(t['nr'] for t in tage)} · "
           f"Lösung frei: {', '.join(t['nr'] for t in tage if t['loesung']) or 'keine'}")
     print(f"  {PLUGINS / 'ki-projektmanager'}")
     print(f"  {PLUGINS / 'ki-akademie-vorlage'}")
+    print(f"  {PLUGINS / 'ki-projektmanager-dozent'}  (Werkstatt)")
     if "--github" in sys.argv:
         import subprocess
         git = ["git", "-C", str(HIER), "-c", f"user.name={KONTO}", "-c", f"user.email={KONTO}@users.noreply.github.com"]

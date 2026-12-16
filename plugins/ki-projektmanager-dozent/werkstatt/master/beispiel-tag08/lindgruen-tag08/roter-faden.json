@@ -1,0 +1,54 @@
+{
+  "vortag": "07",
+  "vortag_thema": "Recherche mit KI prüfen (Belege, null statt erfinden), Freigabe-Checkliste, KI-Bilder freigeben. MCP und Rechte kamen nur auf den Folien vor – ein Werkzeug angeschlossen hat gestern noch niemand.",
+  "heute": "Aus einzelnen Agenten wird ein Team: Eingang, Macher und Prüfer, jeder mit eigenen Rechten – und du gibst frei.",
+  "morgen": "Team-Orchestrierung und Schwärme: Ein Chef-Agent steuert dein Team. Bring deinen Team-Steckbrief mit.",
+  "kette": [
+    {
+      "tag": "05",
+      "baustein": "Schleife: Entwurf → Bewertung → Überarbeitung → Abnahme"
+    },
+    {
+      "tag": "06",
+      "baustein": "JSON mit Feldliste, was fehlt, ist null"
+    },
+    {
+      "tag": "07",
+      "baustein": "Recherche prüfen, Freigabe – MCP nur als Idee, noch nicht angeschlossen"
+    },
+    {
+      "tag": "08",
+      "baustein": "Team: Eingang, Macher, Prüfer – erstes Werkzeug per MCP, du gibst frei"
+    },
+    {
+      "tag": "09",
+      "baustein": "Chef-Agent steuert das Team"
+    }
+  ],
+  "bruecken": [
+    {
+      "datei": "vom-vortag/rechte-steckbrief.md",
+      "gestern": "Vorlage für Rechte je Werkzeug (lesen oder schreiben, wer gibt frei?) – gestern noch nicht ausgefüllt.",
+      "heute": "Heute füllst du sie zum ersten Mal mit Leben: Werkzeug per MCP anschließen (teams/<abteilung>/.mcp.json) und Rechte festlegen (teams/<abteilung>/.claude/settings.json)."
+    },
+    {
+      "datei": "vom-vortag/recherche.json",
+      "gestern": "JSON-Liste mit null und geprueft – nichts erfinden.",
+      "heute": "Übergabe-JSON zwischen den Agenten: uebergabe/raddatz.json, was fehlt, ist null."
+    },
+    {
+      "datei": "vom-vortag/freigabe-checkliste.md",
+      "gestern": "Freigabe erst, wenn eine zweite Person geprüft hat.",
+      "heute": "Der Prüf-Agent ist das zweite Paar Augen: pruefliste.md, ok und maengel. Freigeben tust du."
+    },
+    {
+      "datei": "vom-vortag/auftraege/qm.txt",
+      "gestern": "Recherche-Auftrag je Abteilung (Vertrieb, Marketing, Personal, QM).",
+      "heute": "Dieselben Abteilungen bekommen ein eigenes Team: team-steckbrief/ und teams/."
+    }
+  ],
+  "folien": [
+    2,
+    30
+  ]
+}

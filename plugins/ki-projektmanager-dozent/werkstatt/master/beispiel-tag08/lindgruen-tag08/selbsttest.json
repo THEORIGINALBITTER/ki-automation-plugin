@@ -1,0 +1,340 @@
+{
+  "fragen": [
+    {
+      "thema": "Team oder ein *Agent*?",
+      "frage": "Wann lohnt sich ein Team aus mehreren Agenten?",
+      "optionen": [
+        "Immer – mehr Agenten sind schneller.",
+        "Bei vielen Schritten, verschiedenen Rechten oder teuren Fehlern.",
+        "Nur wenn mehrere Menschen mitarbeiten."
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "So wenige Agenten wie möglich, so viele wie nötig. Ein kurzer, immer gleicher Ablauf braucht kein Team."
+    },
+    {
+      "thema": "Team oder ein *Agent*?",
+      "frage": "Warum prüft nicht derselbe Agent, der den Entwurf geschrieben hat?",
+      "optionen": [
+        "Weil ein Agent nur eine Datei lesen darf.",
+        "Weil ein eigener Prüfer mit eigener Prüfliste Fehler findet, die der Macher übersieht.",
+        "Weil das Sprachmodell sonst zu teuer wird."
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "Macher und Prüfer trennen: Der Prüfer schaut mit frischem Blick und eigener Prüfliste auf den Entwurf."
+    },
+    {
+      "thema": "Rollen und *Steckbrief*",
+      "frage": "Was kommt bei einer Rolle zuerst?",
+      "optionen": [
+        "Die Rechte – dann sieht man, was der Agent kann.",
+        "Die Aufgabe – die Rechte folgen daraus.",
+        "Der Name des Agenten."
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "Zuerst die Aufgabe: Wer macht was? Dann bekommt der Agent nur die Rechte, die er für diese Aufgabe braucht."
+    },
+    {
+      "thema": "Rollen und *Steckbrief*",
+      "frage": "Ein Team hat drei Agenten. Wie viele Agent-Dateien liegen in .claude/agents/?",
+      "optionen": [
+        "Eine – für das ganze Team.",
+        "Drei – je Agent ein eigener Steckbrief.",
+        "Keine – Agenten stehen in der CLAUDE.md."
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "Jeder Agent bekommt seinen eigenen Steckbrief als Datei, z. B. eingangs-agent.md, antwort-agent.md, pruef-agent.md.",
+      "datei": ".claude/agents/pruef-agent.md"
+    },
+    {
+      "thema": "Rollen und *Steckbrief*",
+      "frage": "Welches Feld im Steckbrief ist am wichtigsten, damit Claude den richtigen Agenten auswählt?",
+      "optionen": [
+        "Titel",
+        "Beschreibung (description)",
+        "Skills"
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "Claude liest name und description aller Agenten und sucht danach den passenden aus. Die Beschreibung sagt, was er tut, wann – und was nie."
+    },
+    {
+      "thema": "Rollen und *Steckbrief*",
+      "frage": "Welche Zeile in diesem Steckbrief des Antwort-Agenten ist falsch?",
+      "format": "fehler_finden",
+      "zeilen": [
+        "name: antwort-agent",
+        "description: Schreibt Antwortentwürfe aus dem Übergabe-JSON.",
+        "tools: Read",
+        "Wenn der Entwurf gut ist, sendet er die Mail selbst ab."
+      ],
+      "fehler": [
+        3
+      ],
+      "erklaerung": "Der Antwort-Agent sendet nie. Senden bleibt beim Menschen – nach seinem ausdrücklichen Ja.",
+      "datei": ".claude/agents/antwort-agent.md"
+    },
+    {
+      "thema": "Rechte in drei *Stufen*",
+      "frage": "Das QM-Team soll Reklamationen lesen dürfen, ohne jedes Mal gefragt zu werden. Wohin gehört mcp__lindgruen__reklamationen_lesen?",
+      "optionen": [
+        "allow",
+        "ask",
+        "deny"
+      ],
+      "richtig": [
+        0
+      ],
+      "erklaerung": "allow = immer erlauben. Lesen ist ungefährlich und gehört zur Aufgabe des Teams.",
+      "datei": "teams/qm/.claude/settings.json"
+    },
+    {
+      "thema": "Rechte in drei *Stufen*",
+      "frage": "Wohin gehört mcp__lindgruen__reklamation_eintragen?",
+      "optionen": [
+        "allow",
+        "ask",
+        "deny"
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "ask = immer fragen. Schreiben ändert Daten – deshalb nur nach Rückfrage.",
+      "datei": "teams/qm/.claude/settings.json"
+    },
+    {
+      "thema": "Rechte in drei *Stufen*",
+      "frage": "Wohin gehören mail_senden, veroeffentlichen und Bash?",
+      "optionen": [
+        "allow",
+        "ask",
+        "deny"
+      ],
+      "richtig": [
+        2
+      ],
+      "erklaerung": "deny = blockiert, auch wenn jemand im Chat darum bittet. Senden und Veröffentlichen hat kein Team."
+    },
+    {
+      "thema": "Rechte in drei *Stufen*",
+      "frage": "Was steht unter tools: im Agenten – und was in settings.json?",
+      "optionen": [
+        "tools: welche Werkzeuge der Agent hat · settings.json: welche Stufe (allow, ask, deny)",
+        "tools: die Stufe · settings.json: die Werkzeuge",
+        "Beides ist dasselbe, man braucht nur eins."
+      ],
+      "richtig": [
+        0
+      ],
+      "erklaerung": "tools: sagt, was es gibt. Die Stufe – ohne Rückfrage, mit Rückfrage oder blockiert – steht in .claude/settings.json."
+    },
+    {
+      "thema": "Rechte in drei *Stufen*",
+      "frage": "Gehört der Name eines Agenten (z. B. pruef-agent) in die Liste allow?",
+      "optionen": [
+        "Ja, sonst darf er nicht arbeiten.",
+        "Nein – in allow, ask und deny stehen Werkzeuge, nicht Agenten oder Skills."
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "Agenten und Skills haben ihren eigenen name:. In die Rechte-Listen kommen nur Werkzeugnamen wie mcp__lindgruen__reklamationen_lesen oder Bash."
+    },
+    {
+      "thema": "Übergabe und *Prüfung*",
+      "frage": "Frau Raddatz nennt keine Kundennummer. Was steht im Übergabe-JSON bei kundennummer?",
+      "optionen": [
+        "Eine passende Nummer, die der Agent sich ausdenkt",
+        "null",
+        "\"unbekannt, bitte nachfragen\""
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "Was fehlt, ist null. Nichts erfinden – sonst weiß der nächste Agent nicht, dass er nachfragen muss.",
+      "datei": "uebergabe/raddatz.json"
+    },
+    {
+      "thema": "Übergabe und *Prüfung*",
+      "frage": "Die Mail von Frau Raddatz hat zwei Anliegen. Wo landet das zweite?",
+      "optionen": [
+        "Es wird weggelassen.",
+        "Im Feld zweites_anliegen.",
+        "In einer zweiten Mail."
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "Die Feldliste hat dafür zweites_anliegen. So geht die Heizungswartung neben der Reklamation nicht verloren.",
+      "datei": "feldliste-uebergabe.md"
+    },
+    {
+      "thema": "Übergabe und *Prüfung*",
+      "frage": "Was gibt der Prüf-Agent zurück?",
+      "optionen": [
+        "Einen verbesserten Entwurf",
+        "JSON mit ok und maengel",
+        "Eine fertig gesendete Mail"
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "Der Prüfer ändert nichts, er meldet nur: { \"ok\": true, \"maengel\": [] } oder ok: false mit der Liste der Mängel.",
+      "datei": "pruefung/raddatz-runde1.json"
+    },
+    {
+      "thema": "Übergabe und *Prüfung*",
+      "frage": "Welche Station der Prüfliste prüft nicht der Agent?",
+      "optionen": [
+        "Anliegen",
+        "Fakten",
+        "Ton",
+        "Freigabe"
+      ],
+      "richtig": [
+        3
+      ],
+      "erklaerung": "Die Freigabe gehört dem Menschen: Du liest den Entwurf und entscheidest.",
+      "datei": "pruefliste.md"
+    },
+    {
+      "thema": "Übergabe und *Prüfung*",
+      "frage": "Der Prüfer meldet nach Runde 3 immer noch Mängel. Was passiert?",
+      "optionen": [
+        "Runde 4, 5, 6 – bis ok: true kommt.",
+        "Der Macher sendet trotzdem.",
+        "Schluss: Der Mensch entscheidet."
+      ],
+      "richtig": [
+        2
+      ],
+      "erklaerung": "Höchstens drei Runden. Bei ok: true oder nach Runde 3 entscheidet der Mensch."
+    },
+    {
+      "thema": "Skill, Agent und *Ordner*",
+      "frage": "Was ist .claude/skills/macher-pruefer/?",
+      "optionen": [
+        "Ein Agent, der Macher und Prüfer zugleich ist",
+        "Ein Skill: der Ablauf, der die Agenten der Reihe nach startet",
+        "Ein MCP-Server"
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "Der Skill ist das Rezept: Eingang → Macher → Prüfer → du gibst frei. Macher und Prüfer sind die Agenten antwort-agent und pruef-agent.",
+      "datei": ".claude/skills/macher-pruefer/SKILL.md"
+    },
+    {
+      "thema": "Skill, Agent und *Ordner*",
+      "frage": "Wie reden die Agenten miteinander?",
+      "optionen": [
+        "Frei im Chat, wie Menschen",
+        "Über Dateien: Übergabe-JSON, Entwurf, Prüfung",
+        "Gar nicht – jeder arbeitet für sich allein"
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "Jeder Schritt legt eine Datei ab, der nächste Agent liest sie: uebergabe/, entwuerfe/, pruefung/."
+    },
+    {
+      "thema": "Werkzeuge per *MCP*",
+      "frage": "Woran erkennt der Lindgrün-MCP-Server, welches Team gerade anfragt?",
+      "optionen": [
+        "Am Namen des Agenten",
+        "An der Umgebungsvariable LINDGRUEN_TEAM aus der .mcp.json des Team-Ordners",
+        "Er fragt im Chat nach"
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "teams/qm/.mcp.json setzt LINDGRUEN_TEAM = qm. Der Server liest das und gibt nur die Werkzeuge des QM-Teams heraus.",
+      "datei": "teams/qm/.mcp.json"
+    },
+    {
+      "thema": "Werkzeuge per *MCP*",
+      "frage": "Gmail per Plugin anschließen ist ein externer MCP. Was bestimmst du dabei selbst?",
+      "optionen": [
+        "Welche Werkzeuge der Server anbietet",
+        "Nur die Rechte: welche Werkzeuge erlaubt, gefragt oder blockiert sind",
+        "Gar nichts"
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "Extern bestimmt der Anbieter die Werkzeuge, du nur die Rechte. Intern – wie beim Lindgrün-Server – bestimmst du beides."
+    },
+    {
+      "thema": "Werkzeuge per *MCP*",
+      "frage": "An welchen drei Stellen wird begrenzt, welche Werkzeuge ein Team hat?",
+      "format": "reihenfolge",
+      "schritte": [
+        "Server: .mcp.json mit LINDGRUEN_TEAM",
+        "Ordner: .claude/settings.json mit allow, ask, deny",
+        "Agent: tools: in der Agent-Datei"
+      ],
+      "erklaerung": "Drei Stellen, drei Sicherungen."
+    },
+    {
+      "thema": "Werkzeuge per *MCP*",
+      "frage": "In der settings.json des QM-Teams steht reklamation_eintragen unter „ask“. Was passiert, wenn der Agent eintragen will?",
+      "optionen": [
+        "Es läuft sofort ohne Rückfrage",
+        "Claude Code fragt dich vorher und wartet auf dein Ja",
+        "Es ist gesperrt"
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "allow = läuft einfach, ask = fragt dich, deny = nie. Eintragen verändert Daten, darum fragt Claude vorher.",
+      "datei": "teams/qm/.claude/settings.json"
+    },
+    {
+      "thema": "Werkzeuge per *MCP*",
+      "frage": "Du öffnest in Claude Code den ganzen Ordner lindgruen-tag08 statt teams/qm/. Was gilt dann?",
+      "optionen": [
+        "Alles wie im Team QM",
+        "Die settings.json und .mcp.json des Teams greifen nicht – es gibt keinen Lindgrün-Server",
+        "Claude nimmt automatisch alle vier Teams"
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "Claude Code liest .claude/settings.json und .mcp.json aus dem Ordner, den du öffnest. Darum für die Plus-Übung immer den Team-Ordner öffnen.",
+      "datei": "teams/qm/.mcp.json"
+    },
+    {
+      "thema": "Schleifen und *du*",
+      "frage": "Welche Schleife ist die Prüfschleife von heute?",
+      "optionen": [
+        "Macher schreibt → Prüfer meldet Mängel → Macher bessert nach, höchstens dreimal",
+        "Alle zehn Minuten läuft derselbe Auftrag",
+        "Der Agent denkt nach, ruft ein Werkzeug auf, liest das Ergebnis"
+      ],
+      "richtig": [
+        0
+      ],
+      "erklaerung": "Die zweite Antwort ist die Zeit-Schleife, die dritte die Agenten-Schleife. Heute bauen wir die Prüfschleife – mit dem Menschen am Ende."
+    },
+    {
+      "thema": "Schleifen und *du*",
+      "frage": "Der Prüfer meldet ok: true. Darf die Mail jetzt automatisch raus?",
+      "optionen": [
+        "Ja, der Prüfer hat ja geprüft.",
+        "Nein – du liest, gibst frei und sendest selbst."
+      ],
+      "richtig": [
+        1
+      ],
+      "erklaerung": "Der Prüfer hilft, er ersetzt dich nicht. Gesendet wird nur nach deinem ausdrücklichen Ja."
+    }
+  ]
+}

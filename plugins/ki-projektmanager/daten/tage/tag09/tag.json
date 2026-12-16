@@ -18,5 +18,12 @@
   "Rundenzähler, Protokoll und *deine* Freigabe halten das Team im Rahmen.",
   "In Claude Code ist deine Sitzung der Chef, die Helfer sind Subagents aus .claude/agents/."
  ],
- "ausblick": "Freitag: Projekttag „Dein Agenten-Team“ mit Präsentation, Portfolio und Freitags-Check."
+ "ausblick": "Freitag: Projekttag „Dein Agenten-Team“ mit Präsentation, Portfolio und Freitags-Check.",
+ "freies_projekt": {
+  "ideen": [
+   "Schwarm für eure Abteilungsdaten: drei gleiche Helfer lesen teams/daten/anfragen.json, stellen.json oder reklamationen.json gleichzeitig, ein Chef führt zusammen.",
+   "Kette unter dem Chef: Der Chef gibt eine Mail aus postfach/ an das Team von Tag 08 (/macher-pruefer) und sammelt den Entwurf zur Freigabe ein.",
+   "Ein Chef für zwei Abteilungen: Vertrieb und QM arbeiten mit ihren eigenen MCP-Werkzeugen aus teams/, der Chef schreibt einen gemeinsamen Überblick."
+  ]
+ }
 }

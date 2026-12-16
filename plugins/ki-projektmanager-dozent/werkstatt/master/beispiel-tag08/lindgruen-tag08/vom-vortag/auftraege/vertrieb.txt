@@ -1,0 +1,9 @@
+Frage: Welche Förderung gibt es 2026 in Deutschland für den Tausch einer Ölheizung gegen eine Wärmepumpe?
+Zweck: Vorlage für die Abteilung Vertrieb der Lindgrün Haustechnik GmbH (fiktiv)
+Stand und Region: 2026, Deutschland
+Quellen: KfW, Bundesministerien, Verbände, Verbraucherzentrale
+Ausschlüsse: Werbung ohne Autor, älter als 2024 (Gesetze: geltende Fassung)
+Ausgabe: nur eine JSON-Liste, je Aussage ein Eintrag:
+  aussage, quelle (Link), stand, geprueft
+Setze geprueft immer auf null.
+Was du nicht belegen kannst, lässt du weg.

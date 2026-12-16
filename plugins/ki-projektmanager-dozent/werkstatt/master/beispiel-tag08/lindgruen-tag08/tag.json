@@ -1,0 +1,25 @@
+{
+  "nummer": "08",
+  "titel": "Multi-Agent-Systeme · Tag 08",
+  "untertitel": "1.8 Multi-Agent-Systeme · Lindgrün Haustechnik (fiktiv)",
+  "datum": "2026-12-16",
+  "datum_lang": "Mittwoch, 16. Dezember 2026",
+  "einheit_id": "506aa1fc-3c97-4854-ad15-3e6fbfcec22a",
+  "kurs_id": "{{KURS_ID}}",
+  "sprechernotizen": false,
+  "gelernt": [
+    "So wenige Agenten wie möglich, so viele wie nötig.",
+    "Eine Rolle: zuerst die *Aufgabe*, dann die Rechte.",
+    "Jeder Agent bekommt seinen eigenen Steckbrief – eine Datei in .claude/agents/.",
+    "Jeder Agent macht eine Sache, *du* gibst frei.",
+    "Übergabe als JSON: Was fehlt, ist null.",
+    "Der Prüfer meldet nur: ok und maengel. Höchstens drei Runden.",
+    "Der *Skill* ist der Ablauf, die Agenten sind die Rollen.",
+    "Rechte in drei Stufen: lesen erlauben, schreiben fragen, senden blockiert.",
+    "Per MCP bekommt jedes Team nur seine eigenen Werkzeuge."
+  ],
+  "ausblick": "Morgen: Team-Orchestrierung und Schwärme. Bring deinen Team-Steckbrief mit.",
+  "abschnitte": {
+    "Rollen schneiden": "Rollen festlegen"
+  }
+}

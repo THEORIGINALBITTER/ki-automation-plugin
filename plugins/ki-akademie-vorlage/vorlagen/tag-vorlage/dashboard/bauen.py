@@ -4,6 +4,7 @@ MASTER-VERSION – kommt aus <kursordner>/master/tag-vorlage.
 Aufruf im Projektordner: python3 dashboard/bauen.py
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -105,6 +106,143 @@ def lernpfad_pruefen(lp, baum):
                 raise ValueError(f"lernpfad.json: Station {i}: 'richtig' muss die Nummer einer Option sein (ab 0)")
 
 
+KURSSEITE = "https://theoriginalbitter.github.io/ki-automation-kurs/"
+STUDENT_REPO = "https://github.com/THEORIGINALBITTER/ki-automation-tag{nn}-student"
+MASTER_IDS = {"ueberblick", "lernpfad", "selbsttest", "gelernt", "folien", "ordner", "vortag"}
+
+
+def vortag_tab(heute_html):
+    """Tab „Vom Vortag“: Ansichten aus dashboard/vom-vortag/*.html (übernommen mit
+    master/vortag-uebernehmen.py --ansichten) als Abschnitte, dazu Link zum Vortag."""
+    ordner = PROJEKT / "dashboard" / "vom-vortag"
+    teile = sorted(ordner.glob("*.html")) if ordner.is_dir() else []
+    if not teile:
+        return ""
+    info = {}
+    if (PROJEKT / "vom-vortag" / "uebernommen.json").exists():
+        info = json.loads(lesen(PROJEKT / "vom-vortag" / "uebernommen.json"))
+    nn = info.get("vortag") or "?"
+    heute_ids = set(re.findall(r'<section class="ansicht"[^>]*\bid="([^"]+)"', heute_html)) | MASTER_IDS
+    html, knoepfe, legende = [], [], []
+    for d in teile:
+        text = lesen(d)
+        kopf = re.match(r'\s*<section class="ansicht"([^>]*)>', text)
+        if not kopf:
+            raise ValueError(f"dashboard/vom-vortag/{d.name}: muss mit <section class=\"ansicht\" …> beginnen")
+        attr = kopf.group(1)
+        sid = (re.search(r'\bid="([^"]+)"', attr) or [None, None])[1]
+        titel = (re.search(r'\bdata-titel="([^"]+)"', attr) or [None, d.stem])[1]
+        if not sid:
+            raise ValueError(f"dashboard/vom-vortag/{d.name}: Section braucht eine id")
+        if sid in heute_ids:
+            raise ValueError(f"dashboard/vom-vortag/{d.name}: id {sid!r} gibt es heute schon – im Vortags-Teil umbenennen")
+        if "data-in=" in attr:
+            raise ValueError(f"dashboard/vom-vortag/{d.name}: Einschübe (data-in) gehören nicht in den Vortag-Tab")
+        legende += (re.search(r'\bdata-legende="([^"]+)"', attr) or [None, ""])[1].split()
+        neu_attr = re.sub(r"\s+hidden\b", "", attr) + ("" if not knoepfe else " hidden")
+        html.append(f'<section class="vortag-teil"{neu_attr}>' + text[kopf.end():])
+        knoepfe.append(f'<button type="button" data-teil="{sid}" aria-pressed="{"false" if knoepfe else "true"}">{titel}</button>')
+    thema = info.get("vortag_titel") or ""
+    leg = " ".join(dict.fromkeys(a for a in legende if a))
+    return (f'<section class="ansicht" id="vortag" data-titel="Vom Vortag" data-legende="{leg}" hidden>\n'
+            f'  <h2>Vom <em>Vortag</em> · Tag {nn}</h2>\n'
+            + (f'  <p>{thema}</p>\n' if thema else "")
+            + f'  <p class="leise">Das kennst du von Tag {nn}. Die Dateien von gestern liegen aktiv in diesem Ordner – Pfade hier führen ins Ordnersystem von heute.</p>\n'
+            f'  <p class="vortag-links"><a href="{KURSSEITE}#tag{nn}" target="_blank" rel="noopener">Tag {nn} auf der Kursseite</a>'
+            f' · <a href="{STUDENT_REPO.format(nn=nn)}" target="_blank" rel="noopener">Startordner Tag {nn} auf GitHub</a></p>\n'
+            f'  <div class="filter vortag-nav" role="group" aria-label="Themen von Tag {nn}">{"".join(knoepfe)}</div>\n'
+            + "\n".join(html)
+            + '\n  <script>\n  (() => {\n    const nav = document.querySelector("#vortag .vortag-nav");\n'
+              '    for (const b of nav.querySelectorAll("button")) b.onclick = () => {\n'
+              '      for (const x of nav.querySelectorAll("button")) x.setAttribute("aria-pressed", x === b);\n'
+              '      for (const t of document.querySelectorAll("#vortag .vortag-teil")) t.hidden = t.id !== b.dataset.teil;\n'
+              '    };\n  })();\n  </script>\n</section>\n')
+
+
+def esc(t):
+    return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def freies_projekt(tag, ansichten):
+    """Arbeitsblatt „Freies Projekt“ für Profis – kommt aus dem Master in jeden Praxis-Tab.
+    Bausteine = Merksätze aus tag.json (gelernt), Vortag = übernommene Agenten/Skills.
+    Optional in tag.json: "freies_projekt": {"ideen": [...], "aus": true}."""
+    fp = tag.get("freies_projekt") or {}
+    if fp.get("aus"):
+        return ansichten
+    nn = str(tag.get("nummer", "")).zfill(2)
+    thema = tag.get("titel", "").split(" · Tag")[0]
+    bausteine = "".join(f'<li><span>{esc(g.replace("*", ""))}</span><span class="haken">☐</span></li>' for g in tag.get("gelernt", []))
+    vortag = sorted(p for p in VOM_VORTAG if p.startswith(".claude/agents/") or p.endswith("SKILL.md"))
+    vortag_html = ("<h3>Darauf kannst du aufbauen</h3><p>Liegt schon aktiv im Ordner: "
+                   + ", ".join(f"<code>{esc(p)}</code>" for p in vortag) + ".</p>") if vortag else ""
+    ideen = fp.get("ideen") or []
+    ideen_html = ("<h3>Ideen, wenn dir nichts einfällt</h3><ul>" + "".join(f"<li>{esc(i)}</li>" for i in ideen) + "</ul>") if ideen else ""
+    zeile = lambda titel, kl="": f'<p>{titel}: <span class="feld{(" " + kl) if kl else ""}" contenteditable="true"></span></p>'
+    blatt = f'''
+  <article class="arbeitsblatt" id="ab-frei" data-verlinken>
+    <header class="ab-kopf"><span>Tag {nn} · {esc(thema)} · Freies Projekt</span><span>Name: <span class="feld kurz" contenteditable="true"></span></span></header>
+    <h2>Profi · Freies <em>Projekt</em></h2>
+    <p class="leise">Für alle, die Basis und Plus sicher können und mehr wollen. Allein oder zu zweit.</p>
+    <h3>Ziel</h3>
+    <p>Du baust mit den Bausteinen von heute etwas Eigenes – für die Lindgrün Haustechnik GmbH (fiktiv) oder für eine Aufgabe aus deinem Arbeitsalltag. Du entscheidest, was es kann.</p>
+    <h3>Spielregeln</h3>
+    <ul>
+      <li>Nur erfundene Daten. Was fehlt, ist <code>null</code>.</li>
+      <li>Nichts wird gesendet oder veröffentlicht. Die Freigabe bleibt bei dir.</li>
+      <li>Eigener Ordner im Tagesordner, z. B. <code>projekt-frei/</code>. Bestehende Dateien nicht überschreiben.</li>
+    </ul>
+    {vortag_html}
+    {ideen_html}
+    <h3>Bausteine von heute – welche nutzt du? (mindestens zwei)</h3>
+    <ol class="ab-schritte">{bausteine}</ol>
+    <h3>Schritte</h3>
+    <ol class="ab-schritte">
+      <li><span><b>Idee</b> in einem Satz: Wer hat welches Problem, was soll danach anders sein?</span><span class="haken">☐</span></li>
+      <li><span><b>Plan:</b> Wer macht was (Agenten, Skills, Werkzeuge), wo hält es an, wo gibst du frei?</span><span class="haken">☐</span></li>
+      <li><span><b>Bauen</b> in Claude Code – klein anfangen, ein Schritt nach dem anderen.</span><span class="haken">☐</span></li>
+      <li><span><b>Testlauf</b> mit erfundenen Daten, Ergebnis und Fehler aufschreiben.</span><span class="haken">☐</span></li>
+      <li><span><b>Verbessern:</b> eine Sache ändern, noch einmal laufen lassen.</span><span class="haken">☐</span></li>
+    </ol>
+    <h3>Mein Projekt</h3>
+    <div class="ab-zeilen">
+      {zeile("Projektname")}
+      {zeile("Idee in einem Satz", "lang")}
+      {zeile("Wer macht was", "lang")}
+      {zeile("Hier gebe ich frei")}
+      {zeile("Ordner")}
+    </div>
+    <table class="ab-tabelle">
+      <tr><th style="width:26%">Testlauf</th><th>Was lief gut?</th><th>Was ging schief?</th><th>Was ändere ich?</th></tr>
+      <tr><td>1</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>2</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    </table>
+    <h3>Fertig, wenn …</h3>
+    <p>… ein Testlauf durchläuft, du weißt, wo du freigibst, und du in zwei Sätzen erklären kannst, was dein Projekt kann.</p>
+  </article>
+'''
+    karte = ('<section class="karte"><h3 style="margin-top:0">Profi · Freies Projekt</h3><p>Eigenes Vorhaben mit den Bausteinen von heute · allein oder zu zweit</p>'
+             '<p style="margin-top:10px"><button type="button" onclick="praxisSpringen(\'ab-frei\')">Zum Blatt</button> '
+             '<button type="button" onclick="freiDrucken()">Drucken / als PDF</button></p>'
+             + (f'<p class="leise" style="margin-top:8px">Als Datei: <a href="arbeitsblaetter/Tag{nn}-Arbeitsblatt-Frei.pdf">Tag{nn}-Arbeitsblatt-Frei.pdf</a></p>'
+                if (PROJEKT / "arbeitsblaetter" / f"Tag{nn}-Arbeitsblatt-Frei.pdf").exists() else "")
+             + '</section>')
+    skript = ('<script>function freiDrucken(){const k=[...document.body.classList].filter(c=>c.startsWith("druck-"));'
+              'document.body.classList.remove(...k);document.body.classList.add("druck-frei");window.print();'
+              'setTimeout(()=>document.body.classList.remove("druck-frei"),500);}</script>')
+    # ansichten ist hier nur die Datei des Praxis-Tabs.
+    # Karte ans Ende des Rasters oben, Blatt nach dem letzten Arbeitsblatt
+    raster = ansichten.find('class="raster')
+    if raster != -1:
+        zu = ansichten.index("</div>", raster)
+        ansichten = ansichten[:zu] + karte + ansichten[zu:]
+    else:
+        blatt = karte + blatt
+    letzte = ansichten.rfind("</article>")
+    pos = letzte + len("</article>") if letzte != -1 else ansichten.rfind("</section>")
+    return ansichten[:pos] + blatt + skript + ansichten[pos:]
+
+
 def bauen():
     tag = json.loads(lesen(PROJEKT / "tag.json"))
     folien = json.loads(lesen(PROJEKT / "folien.json"))
@@ -113,7 +251,14 @@ def bauen():
     if not tag.get("sprechernotizen", False):
         folien = [{k: v for k, v in f.items() if k != "notizen"} for f in folien]
 
-    ansichten = "\n".join(lesen(d) for d in sorted((PROJEKT / "dashboard" / "ansichten").glob("*.html")))
+    teile = [lesen(d) for d in sorted((PROJEKT / "dashboard" / "ansichten").glob("*.html"))]
+    praxis = [i for i, t in enumerate(teile) if re.search(r'<section class="ansicht"[^>]*\bid="praxis"', t)]
+    if praxis:
+        teile[praxis[0]] = freies_projekt(tag, teile[praxis[0]])
+    elif not (tag.get("freies_projekt") or {}).get("aus"):
+        print("Hinweis: Kein Praxis-Tab (id=\"praxis\") – Blatt „Freies Projekt“ fehlt.")
+    ansichten = "\n".join(teile)
+    ansichten += "\n" + vortag_tab(ansichten)
 
     baum, dateien = [], {}
     for d in sorted(PROJEKT.rglob("*")):

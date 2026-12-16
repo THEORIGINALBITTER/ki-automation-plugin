@@ -1,0 +1,12 @@
+{
+  "nummer": "{{NN}}",
+  "titel": "{{TITEL}} · Tag {{NN}}",
+  "untertitel": "{{EINHEIT}}",
+  "datum": "{{JJJJ-MM-TT}}",
+  "datum_lang": "{{Wochentag, TT. Monat JJJJ}}",
+  "einheit_id": "{{EINHEIT_ID}}",
+  "kurs_id": "{{KURS_ID}}",
+  "sprechernotizen": false,
+  "gelernt": ["{{Merksatz 1}}"],
+  "ausblick": "{{Ein Satz zum nächsten Tag}}"
+}

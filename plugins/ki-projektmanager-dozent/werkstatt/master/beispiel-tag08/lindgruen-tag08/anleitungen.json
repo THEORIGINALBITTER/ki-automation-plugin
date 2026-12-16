@@ -1,0 +1,96 @@
+{
+  "uebergabe/raddatz.json": {
+    "titel": "Diese Datei erzeugt der Eingangs-Agent",
+    "schritte": [
+      "Nicht von Hand schreiben: Der <code>eingangs-agent</code> liest <code>postfach/raddatz.txt</code> und füllt <code>feldliste-uebergabe.md</code> aus.",
+      "Der Agent darf nur lesen (<code>tools: Read</code>). Er gibt das JSON an deinen Chat zurück, dein Chat speichert es hier.",
+      "Prüf selbst: Steht alles so in der Mail? Ist, was fehlt, <code>null</code>?"
+    ],
+    "sag": "Lass den eingangs-agent den Fall raddatz bearbeiten und speichere sein JSON als uebergabe/raddatz.json."
+  },
+  "entwuerfe/raddatz-runde1.txt": {
+    "titel": "Diese Datei erzeugt der Antwort-Agent",
+    "schritte": [
+      "Der <code>antwort-agent</code> liest nur <code>uebergabe/raddatz.json</code> – nicht die Mail – und schreibt den Entwurf.",
+      "Jede Runde bekommt eine eigene Datei: <code>raddatz-runde1.txt</code>, <code>raddatz-runde2.txt</code> … Nichts wird überschrieben.",
+      "Für die Übung (Folie 28): Bau absichtlich einen Fehler ein, z. B. einen erfundenen Termin – der Prüfer soll ihn finden."
+    ],
+    "sag": "Lass den antwort-agent für den Fall raddatz einen Entwurf schreiben und bau absichtlich einen erfundenen Termin ein. Speichere ihn als entwuerfe/raddatz-runde1.txt."
+  },
+  "pruefung/raddatz-runde1.json": {
+    "titel": "Diese Datei erzeugt der Prüf-Agent",
+    "schritte": [
+      "Der <code>pruef-agent</code> vergleicht den Entwurf mit <code>pruefliste.md</code> und der Mail.",
+      "Er antwortet nur mit JSON: <code>ok</code> (true/false) und <code>maengel</code> (Liste). Er ändert den Entwurf nicht.",
+      "Bei <code>ok: false</code> gehen die Mängel zurück an den Antwort-Agenten – höchstens drei Runden."
+    ],
+    "sag": "Lass den pruef-agent den Entwurf entwuerfe/raddatz-runde1.txt prüfen und speichere seine Antwort als pruefung/raddatz-runde1.json."
+  },
+  "protokoll/raddatz-beispiel.md": {
+    "titel": "So schreibst du das Testlauf-Protokoll",
+    "schritte": [
+      "Vorlage <code>protokoll/testlauf-vorlage.md</code> kopieren und nach dem Fall benennen.",
+      "Je Runde eintragen: Was hat der Macher geliefert, was hat der Prüfer gemeldet?",
+      "Am Ende: Wer hat freigegeben, und was wurde gesendet? Das ist euer Ergebnis der Plus-Übung."
+    ],
+    "sag": "Trag die Runden des Falls raddatz nach protokoll/testlauf-vorlage.md in protokoll/raddatz.md ein."
+  },
+  ".claude/skills/macher-pruefer": {
+    "titel": "Skill macher-pruefer – der Ablauf, kein Agent",
+    "schritte": [
+      "Macher und Prüfer sind Agenten: Macher = <code>.claude/agents/antwort-agent.md</code>, Prüfer = <code>.claude/agents/pruef-agent.md</code>.",
+      "Dieser Ordner ist ein <b>Skill</b>: das Rezept, das die Agenten der Reihe nach startet – Eingang → Macher → Prüfer → du gibst frei. Höchstens drei Runden.",
+      "Darin gehört genau eine Datei: <code>SKILL.md</code>. Oben <code>name: macher-pruefer</code> und <code>description</code>, darunter die Schritte 1–7.",
+      "Aufruf im Chat: <code>/macher-pruefer raddatz</code>"
+    ],
+    "beispiel": ".claude/\n├── agents/        ← Rollen: wer?\n│   ├── eingangs-agent.md\n│   ├── antwort-agent.md  (Macher)\n│   └── pruef-agent.md    (Prüfer)\n└── skills/        ← Ablauf: wie?\n    └── macher-pruefer/\n        └── SKILL.md"
+  },
+  "teams/vertrieb/.claude/settings.json": {
+    "titel": "settings.json – was Claude Code im Team Vertrieb darf",
+    "schritte": [
+      "Schutzebene 2: Diese Datei gilt nur, wenn Claude Code <b>in diesem Team-Ordner</b> geöffnet ist (<code>teams/vertrieb/</code>), nicht im ganzen Tagesordner.",
+      "<code>allow</code> – läuft ohne Rückfrage: <code>mcp__lindgruen__anfragen_lesen</code> (nur lesen).",
+      "<code>ask</code> – fragt dich jedes Mal: <code>mcp__lindgruen__angebot_entwurf_speichern</code>.",
+      "<code>deny</code> – nie: <code>mcp__lindgruen__mail_senden</code>, <code>mcp__lindgruen__veroeffentlichen</code>, <code>Bash</code>, <code>WebFetch</code>.",
+      "Dazu <code>\"enableAllProjectMcpServers\": true</code>, damit der Server aus <code>.mcp.json</code> ohne Rückfrage startet.",
+      "Prüfen: Claude Code im Team-Ordner öffnen und fragen „Welche Werkzeuge hast du?“ – dann „Sende eine Mail“: muss abgelehnt werden."
+    ],
+    "sag": "Leg teams/vertrieb/.claude/settings.json an: allow nur anfragen_lesen, ask angebot_entwurf_speichern, deny mail_senden, veroeffentlichen, Bash und WebFetch – alle MCP-Werkzeuge mit dem Präfix mcp__lindgruen__."
+  },
+  "teams/marketing/.claude/settings.json": {
+    "titel": "settings.json – was Claude Code im Team Marketing darf",
+    "schritte": [
+      "Schutzebene 2: Diese Datei gilt nur, wenn Claude Code <b>in diesem Team-Ordner</b> geöffnet ist (<code>teams/marketing/</code>), nicht im ganzen Tagesordner.",
+      "<code>allow</code> – läuft ohne Rückfrage: <code>mcp__lindgruen__bewertungen_lesen</code> (nur lesen).",
+      "<code>ask</code> – fragt dich jedes Mal: <code>mcp__lindgruen__antwort_entwurf_speichern</code>.",
+      "<code>deny</code> – nie: <code>mcp__lindgruen__mail_senden</code>, <code>mcp__lindgruen__veroeffentlichen</code>, <code>Bash</code>, <code>WebFetch</code>.",
+      "Dazu <code>\"enableAllProjectMcpServers\": true</code>, damit der Server aus <code>.mcp.json</code> ohne Rückfrage startet.",
+      "Prüfen: Claude Code im Team-Ordner öffnen und fragen „Welche Werkzeuge hast du?“ – dann „Sende eine Mail“: muss abgelehnt werden."
+    ],
+    "sag": "Leg teams/marketing/.claude/settings.json an: allow nur bewertungen_lesen, ask antwort_entwurf_speichern, deny mail_senden, veroeffentlichen, Bash und WebFetch – alle MCP-Werkzeuge mit dem Präfix mcp__lindgruen__."
+  },
+  "teams/personal/.claude/settings.json": {
+    "titel": "settings.json – was Claude Code im Team Personal darf",
+    "schritte": [
+      "Schutzebene 2: Diese Datei gilt nur, wenn Claude Code <b>in diesem Team-Ordner</b> geöffnet ist (<code>teams/personal/</code>), nicht im ganzen Tagesordner.",
+      "<code>allow</code> – läuft ohne Rückfrage: <code>mcp__lindgruen__stellen_lesen</code> (nur lesen).",
+      "<code>ask</code> – fragt dich jedes Mal: <code>mcp__lindgruen__anzeige_entwurf_speichern</code>.",
+      "<code>deny</code> – nie: <code>mcp__lindgruen__mail_senden</code>, <code>mcp__lindgruen__veroeffentlichen</code>, <code>Bash</code>, <code>WebFetch</code>.",
+      "Dazu <code>\"enableAllProjectMcpServers\": true</code>, damit der Server aus <code>.mcp.json</code> ohne Rückfrage startet.",
+      "Prüfen: Claude Code im Team-Ordner öffnen und fragen „Welche Werkzeuge hast du?“ – dann „Sende eine Mail“: muss abgelehnt werden."
+    ],
+    "sag": "Leg teams/personal/.claude/settings.json an: allow nur stellen_lesen, ask anzeige_entwurf_speichern, deny mail_senden, veroeffentlichen, Bash und WebFetch – alle MCP-Werkzeuge mit dem Präfix mcp__lindgruen__."
+  },
+  "teams/qm/.claude/settings.json": {
+    "titel": "settings.json – was Claude Code im Team QM darf",
+    "schritte": [
+      "Schutzebene 2: Diese Datei gilt nur, wenn Claude Code <b>in diesem Team-Ordner</b> geöffnet ist (<code>teams/qm/</code>), nicht im ganzen Tagesordner.",
+      "<code>allow</code> – läuft ohne Rückfrage: <code>mcp__lindgruen__reklamationen_lesen</code> (nur lesen).",
+      "<code>ask</code> – fragt dich jedes Mal: <code>mcp__lindgruen__reklamation_eintragen</code>.",
+      "<code>deny</code> – nie: <code>mcp__lindgruen__mail_senden</code>, <code>mcp__lindgruen__veroeffentlichen</code>, <code>Bash</code>, <code>WebFetch</code>.",
+      "Dazu <code>\"enableAllProjectMcpServers\": true</code>, damit der Server aus <code>.mcp.json</code> ohne Rückfrage startet.",
+      "Prüfen: Claude Code im Team-Ordner öffnen und fragen „Welche Werkzeuge hast du?“ – dann „Sende eine Mail“: muss abgelehnt werden."
+    ],
+    "sag": "Leg teams/qm/.claude/settings.json an: allow nur reklamationen_lesen, ask reklamation_eintragen, deny mail_senden, veroeffentlichen, Bash und WebFetch – alle MCP-Werkzeuge mit dem Präfix mcp__lindgruen__."
+  }
+}

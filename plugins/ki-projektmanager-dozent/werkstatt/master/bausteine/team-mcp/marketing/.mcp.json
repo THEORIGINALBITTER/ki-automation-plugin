@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "lindgruen": {
+      "command": "python3",
+      "args": ["../mcp/lindgruen_mcp.py"],
+      "env": { "LINDGRUEN_TEAM": "marketing" }
+    }
+  }
+}

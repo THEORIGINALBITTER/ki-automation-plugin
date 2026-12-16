@@ -1,6 +1,6 @@
 {
   "name": "ki-projektmanager-windows",
-  "version": "0.1.202612162009",
+  "version": "0.1.202612162035",
   "description": "Wie ki-projektmanager, für Windows (startet Python mit py -3; Python von python.org).",
   "author": {
     "name": "Kurs KI-Projektmanager (Futureway KI Akademie)"

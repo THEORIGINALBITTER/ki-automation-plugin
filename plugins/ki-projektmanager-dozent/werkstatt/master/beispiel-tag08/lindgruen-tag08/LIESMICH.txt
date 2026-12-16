@@ -1,0 +1,34 @@
+Tag 8 - Multi-Agent-Systeme: Macher und Prüfer
+
+So startest du:
+
+1. ZIP zuerst entpacken.
+   Windows: Rechtsklick auf die ZIP, dann "Alle extrahieren".
+   Mac: Doppelklick auf die ZIP.
+2. Den Ordner "lindgruen-tag08" öffnen.
+3. Doppelklick auf index.html. Das Dashboard öffnet sich im Browser.
+
+Oben auf der Seite gibt es diese Ansichten:
+- Tag auf einen Blick: Agenda, Tagesablauf, Übungen
+- Folien: alle Folien des Tages
+- Team oder ein Agent?: wann ein Team lohnt und wann nicht
+- So arbeitet das Team: die Mail von Frau Raddatz Schritt für Schritt
+- Rollen und Rechte: Steckbrief, Beschreibung, Rechte je Rolle
+- Prüfschleife: Übergabe-JSON, Prüfer-JSON, höchstens drei Runden
+- vom-vortag/: eure Ergebnisse von gestern – heute baut ihr darauf auf
+- Lernpfad: in 6 Stationen verstehen, wie ein Multi-Agent-System funktioniert – hier anfangen!
+- Teams und Werkzeuge: ein MCP-Server, jedes Team nur seine Werkzeuge
+- Selbsttest: die Abfragen aus dem Unterricht
+- Heute gelernt
+- Ordnersystem: wo was liegt
+
+Für die Gruppenarbeit:
+- teams/<eure Abteilung> in Claude Code öffnen: euer Team mit eigenen Werkzeugen
+- team-steckbrief/<eure Abteilung>.md ausfüllen
+- protokoll/testlauf-vorlage.md für den Testlauf nutzen
+
+Dashboard neu bauen (nur nötig, wenn du Dateien änderst, braucht Python 3):
+Windows: Doppelklick auf start-windows.bat
+Mac:     Doppelklick auf start-mac.command
+
+Gesendet wird nichts. Alle Firmen, Personen und Daten sind erfunden.

@@ -1,0 +1,10 @@
+Frage: Welche Software nutzen Handwerksbetriebe für ein
+gemeinsames Service-Postfach bzw. Ticketsystem?
+Zweck: Vorlage für die Serviceleitung von Lindgrün (fiktiv)
+Stand und Region: 2026, Deutschland
+Quellen: Anbieter, Verbände, Fachpresse
+Ausschlüsse: Werbung ohne Autor, älter als 2024
+Ausgabe: nur eine JSON-Liste, je Aussage ein Eintrag:
+  aussage, quelle (Link), stand, geprueft
+Setze geprueft immer auf null.
+Was du nicht belegen kannst, lässt du weg.

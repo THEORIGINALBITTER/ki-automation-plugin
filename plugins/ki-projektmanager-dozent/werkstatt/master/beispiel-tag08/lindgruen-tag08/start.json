@@ -1,0 +1,20 @@
+{
+  "hinweis": "Startordner: Material, Regeln und die Ergebnisse von gestern liegen bereit. Agenten, Skill, Übergaben und die Team-Ordner baust du heute selbst – am Abend sieht dein Ordner aus wie die Lösung.",
+  "bauen": [
+    {"pfad": ".claude/agents/antwort-agent.md", "wann": "Basis-Übung (Folie 28)"},
+    {"pfad": ".claude/agents/pruef-agent.md", "wann": "Basis-Übung (Folie 28)"},
+    {"pfad": ".claude/agents/eingangs-agent.md", "wann": "Basis-Übung, Vorstufe (Folie 21: Übergabe als JSON)"},
+    {"pfad": ".claude/skills/", "wann": "Basis-Übung: Ablauf Macher → Prüfer als Skill"},
+    {"pfad": "uebergabe/", "wann": "Basis-Übung: Testlauf Raddatz"},
+    {"pfad": "entwuerfe/", "wann": "Basis-Übung: Testlauf Raddatz, eine Datei je Runde"},
+    {"pfad": "pruefung/", "wann": "Basis-Übung: Antwort des Prüf-Agenten je Runde"},
+    {"pfad": "team-steckbrief/vertrieb.md", "wann": "Plus-Übung (Folie 29), Gruppe Vertrieb"},
+    {"pfad": "team-steckbrief/marketing.md", "wann": "Plus-Übung (Folie 29), Gruppe Marketing"},
+    {"pfad": "team-steckbrief/personal.md", "wann": "Plus-Übung (Folie 29), Gruppe Personal"},
+    {"pfad": "team-steckbrief/qm.md", "wann": "Plus-Übung (Folie 29), Gruppe QM"},
+    {"pfad": "teams/vertrieb/", "wann": "Plus-Übung in Claude Code, Gruppe Vertrieb"},
+    {"pfad": "teams/marketing/", "wann": "Plus-Übung in Claude Code, Gruppe Marketing"},
+    {"pfad": "teams/personal/", "wann": "Plus-Übung in Claude Code, Gruppe Personal"},
+    {"pfad": "teams/qm/", "wann": "Plus-Übung in Claude Code, Gruppe QM"}
+  ]
+}

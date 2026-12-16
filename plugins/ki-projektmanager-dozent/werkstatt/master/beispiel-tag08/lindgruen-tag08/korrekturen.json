@@ -1,0 +1,14 @@
+{
+  "2": {
+    "art": "hinweis",
+    "text": "„Du schneidest Rollen“ heißt: Du legst Rollen fest – zuerst die Aufgabe jedes Agenten, dann die Rechte, die er dafür braucht."
+  },
+  "4": {
+    "text": "Stimmt so nicht: An Tag 7 hat kein Agent ein Werkzeug per MCP bekommen. MCP kam nur auf den Folien vor – in vom-vortag/ gibt es keine .mcp.json, und der rechte-steckbrief.md ist noch leer. Heute schließt du zum ersten Mal ein Werkzeug per MCP an: im Team-Ordner deiner Abteilung, z. B. teams/qm/.mcp.json.",
+    "richtig": "Die Antwort der Frage. MCP verbindet den Agenten mit Werkzeugen und Daten – das Modell selbst bleibt gleich."
+  },
+  "11": {
+    "art": "hinweis",
+    "text": "„Rollen schneiden“ heißt: Rollen festlegen. Eine Rolle besteht nicht nur aus Rechten. Zuerst kommt die Aufgabe, dann die Rechte. 1. Aufgabe: Wer macht was? Eingang sortiert, Macher schreibt, Prüfer prüft. 2. Rechte und Zugriffe: Sie folgen aus der Aufgabe. Ein Agent bekommt nur, was er für seine Aufgabe braucht. Der Prüfer liest nur, er ändert nichts."
+  }
+}

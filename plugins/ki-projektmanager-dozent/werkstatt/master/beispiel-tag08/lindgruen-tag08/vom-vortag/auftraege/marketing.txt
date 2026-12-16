@@ -1,0 +1,9 @@
+Frage: Auf welchen Bewertungsportalen suchen Kundinnen und Kunden 2026 nach Handwerksbetrieben?
+Zweck: Vorlage für die Abteilung Marketing der Lindgrün Haustechnik GmbH (fiktiv)
+Stand und Region: 2026, Deutschland
+Quellen: Studien, Umfragen mit Methode, Verbände, Portale selbst nur als Hinweis
+Ausschlüsse: Werbung ohne Autor, älter als 2024 (Gesetze: geltende Fassung)
+Ausgabe: nur eine JSON-Liste, je Aussage ein Eintrag:
+  aussage, quelle (Link), stand, geprueft
+Setze geprueft immer auf null.
+Was du nicht belegen kannst, lässt du weg.

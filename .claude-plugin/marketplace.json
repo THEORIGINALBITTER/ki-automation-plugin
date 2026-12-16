@@ -21,6 +21,11 @@
       "name": "ki-akademie-vorlage",
       "source": "./plugins/ki-akademie-vorlage",
       "description": "Für die Akademie: alles aus dem Teilnehmenden-Plugin plus Tag-Vorlage und Bausteine (z. B. Team-MCP) als Vorlage für eigene Kurse."
+    },
+    {
+      "name": "ki-projektmanager-dozent",
+      "source": "./plugins/ki-projektmanager-dozent",
+      "description": "Für Dozentinnen und Dozenten: derselbe Ablauf wie im Original – Tag anlegen aus AZAV OS, Lernpfad, Dashboard, Folien-PDF, Veröffentlichen auf das eigene GitHub, Tagesdoku. Einrichten mit /kurs-einrichten."
     }
   ]
 }

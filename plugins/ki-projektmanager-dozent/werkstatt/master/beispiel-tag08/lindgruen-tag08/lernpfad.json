@@ -1,0 +1,536 @@
+{
+  "titel": "Wie funktioniert ein *Multi-Agent-System*?",
+  "einleitung": "Erst der rote Faden von Tag 05 bis heute, dann sieben Stationen vom „Warum mehrere Agenten?“ bis zu „Du gibst frei“. Jede Station zeigt die echten Dateien aus diesem Ordner. Die nächste Station wird frei, wenn du den Check geschafft hast.",
+  "merksatz": "Jeder Agent macht eine Sache mit genau den Rechten, die er dafür braucht – und am Ende gibst du frei.",
+  "stationen": [
+    {
+      "titel": "Warum mehrere *Agenten*?",
+      "worum": [
+        "Ein einzelner Agent, der alles macht, liest, schreibt, prüft und sendet – und muss dafür alles wissen und alles dürfen.",
+        "In einem Multi-Agent-System teilen sich Spezialisten die Arbeit: Einer sortiert, einer schreibt, einer prüft.",
+        "Das lohnt sich bei vielen Schritten, unterschiedlichen Rechten und wenn Fehler teuer wären."
+      ],
+      "schaubild": [
+        {
+          "art": "datei",
+          "titel": "Kundenmail",
+          "datei": "postfach/raddatz.txt",
+          "text": "Hahn tropft, dazu Wartungstermin."
+        },
+        {
+          "art": "agent",
+          "titel": "Eingangs-Agent",
+          "datei": ".claude/agents/eingangs-agent.md",
+          "text": "Sortiert und füllt die Feldliste."
+        },
+        {
+          "art": "agent",
+          "titel": "Antwort-Agent",
+          "datei": ".claude/agents/antwort-agent.md",
+          "text": "Schreibt den Entwurf."
+        },
+        {
+          "art": "agent",
+          "titel": "Prüf-Agent",
+          "datei": ".claude/agents/pruef-agent.md",
+          "text": "Prüft, ändert nichts."
+        },
+        {
+          "art": "mensch",
+          "titel": "Du",
+          "text": "Gibst frei und sendest."
+        }
+      ],
+      "alltag": "Bei Lindgrün nimmt das Büro den Auftrag an, der Monteur baut ein, der Meister nimmt ab. Niemand käme auf die Idee, dass der Monteur nebenbei auch die Rechnung freigibt.",
+      "ohne": "Ein Alleskönner-Agent: voller Kontext, alle Rechte, niemand kontrolliert ihn. Fehler fallen erst beim Kunden auf.",
+      "mit": "Spezialisten mit kleinem Auftrag: freier Kontext, wenig Rechte, ein Prüfer sieht mit frischem Blick drauf.",
+      "folien": [
+        6,
+        7,
+        8
+      ],
+      "check": {
+        "frage": "Lindgrün will jede Terminbestätigung mit demselben festen Text verschicken. Was ist sinnvoll?",
+        "optionen": [
+          "Ein Team aus drei Agenten mit Prüfer",
+          "Ein Skill oder ein fester Ablauf reicht",
+          "Für jeden Kunden ein eigener Agent"
+        ],
+        "richtig": 1,
+        "erklaerung": "Der Ablauf ist kurz und immer gleich. Ein Team lohnt sich erst bei vielen Schritten, verschiedenen Rechten oder teuren Fehlern."
+      },
+      "vertiefung": [
+        {
+          "titel": "Vier Gründe für ein Team",
+          "karten": [
+            {
+              "titel": "Kontextfenster",
+              "text": "Jeder Agent liest nur, was seine Rolle braucht. Sein Kontext bleibt frei."
+            },
+            {
+              "titel": "Rechte",
+              "text": "Der Eingangs-Agent darf lesen, das Senden bleibt beim Menschen."
+            },
+            {
+              "titel": "Zweites Paar Augen",
+              "text": "Ein frischer Prüfer findet Fehler, die der Macher übersieht."
+            },
+            {
+              "titel": "Parallel",
+              "text": "Mehrere Agenten bearbeiten gleichzeitig verschiedene Mails."
+            }
+          ]
+        },
+        {
+          "titel": "Wann *nicht*?",
+          "karten": [
+            {
+              "titel": "Ein Agent reicht",
+              "text": "Der Ablauf ist kurz und immer gleich, z. B. eine Terminbestätigung mit festem Text. Ein Skill oder ein fester Workflow erledigt das."
+            },
+            {
+              "titel": "Team lohnt sich",
+              "text": "Viele Schritte mit eigenem Wissen je Schritt, unterschiedliche Rechte (lesen, schreiben, senden), teure Fehler – eine Prüfung ist Pflicht."
+            }
+          ],
+          "text": "So wenige Agenten wie möglich, so viele wie nötig. Im Zweifel mit einem Agenten anfangen."
+        }
+      ]
+    },
+    {
+      "titel": "Rollen *festlegen*: Aufgabe und Rechte",
+      "worum": [
+        "Eine Rolle besteht nicht nur aus Rechten. Zuerst kommt die Aufgabe, dann die Rechte.",
+        "1. Aufgabe: Wer macht was? Eingang sortiert, Macher schreibt, Prüfer prüft.",
+        "2. Rechte und Zugriffe: Sie folgen aus der Aufgabe. Ein Agent bekommt nur, was er für seine Aufgabe braucht. Der Prüfer liest nur, er ändert nichts.",
+        "Beides steht im Steckbrief: sechs Titel, Beschreibung, Anweisungen, Skills, Werkzeuge, Rechte.",
+        "Die Beschreibung ist am wichtigsten: Danach wird entschieden, welcher Agent welche Arbeit bekommt. Sie muss genau sagen, wofür er zuständig ist – und was er nicht tut."
+      ],
+      "schaubild": [
+        {
+          "art": "mensch",
+          "titel": "Dein Auftrag",
+          "text": "„Prüf den Entwurf für raddatz.“"
+        },
+        {
+          "art": "programm",
+          "titel": "Claude Code",
+          "code": "liest name + description aller Agenten",
+          "text": "Sucht den passenden Agenten aus."
+        },
+        {
+          "art": "agent",
+          "titel": "Steckbrief Prüf-Agent",
+          "datei": ".claude/agents/pruef-agent.md",
+          "text": "description: „Prüft Entwürfe … Ändert nichts.“"
+        },
+        {
+          "art": "regel",
+          "titel": "Steckbrief-Vorlage",
+          "datei": "team-steckbrief/vorlage.md",
+          "text": "Sechs Felder für jeden neuen Agenten."
+        }
+      ],
+      "alltag": "Wie eine Stellenbeschreibung: „Monteur Sanitär – baut ein und repariert, schreibt keine Rechnungen.“ Wer das liest, weiß sofort, wer wofür zuständig ist.",
+      "dateien": [
+        "team-steckbrief/beispiel-kundenservice.md",
+        "team-steckbrief/vorlage.md",
+        ".claude/agents/pruef-agent.md"
+      ],
+      "ohne": "Beschreibung „Hilft bei Mails“: Jeder Agent fühlt sich für alles zuständig, Aufgaben landen beim Falschen.",
+      "mit": "Beschreibung „Prüft Entwürfe gegen die Prüfliste. Ändert nichts.“: Klar, wann er dran ist und wo seine Grenze liegt.",
+      "folien": [
+        13,
+        14,
+        15
+      ],
+      "check": {
+        "frage": "Welche Beschreibung für den Prüf-Agenten passt zur Rolle?",
+        "optionen": [
+          "Hilft beim Kundenservice.",
+          "Prüft Entwürfe gegen die Prüfliste und meldet Mängel. Ändert nichts.",
+          "Prüft Entwürfe, verbessert sie und sendet sie ab."
+        ],
+        "richtig": 1,
+        "erklaerung": "Die Beschreibung sagt, was er tut und was nicht. Ein Prüfer, der selbst ändert und sendet, ist kein Prüfer mehr."
+      }
+    },
+    {
+      "titel": "Wie kommt der Agent an die *Dateien*?",
+      "worum": [
+        "Das Modell – Claude oder ChatGPT – sitzt im Internet und sieht deinen Rechner nicht. Es kann von sich aus keine Datei öffnen.",
+        "Dafür gibt es ein Programm auf deinem Rechner: OpenBot oder Claude Code. Es gibt dem Modell Werkzeuge wie „Datei lesen“ und „Datei schreiben“ – aber nur in einem Ordner, dem Arbeitsbereich.",
+        "Will der Agent die Prüfliste lesen, bittet das Modell das Programm darum. Das Programm liest die Datei auf deinem Rechner und schickt den Inhalt zurück. Diese Übergabe ist die Schnittstelle."
+      ],
+      "schaubild": [
+        {
+          "art": "mensch",
+          "titel": "Du",
+          "text": "Gibst den Auftrag im Chat."
+        },
+        {
+          "art": "modell",
+          "titel": "Modell",
+          "code": "Claude im Internet",
+          "text": "Denkt – sieht deinen Rechner nicht."
+        },
+        {
+          "art": "programm",
+          "titel": "Programm",
+          "code": "Claude Code / OpenBot",
+          "text": "Läuft auf deinem Rechner, prüft den Zugriff."
+        },
+        {
+          "art": "werkzeug",
+          "titel": "Werkzeug „Read“",
+          "code": "tools: Read",
+          "text": "Datei lesen – nur im Arbeitsbereich."
+        },
+        {
+          "art": "datei",
+          "titel": "Prüfliste",
+          "datei": "pruefliste.md",
+          "text": "Der Inhalt geht zurück ans Modell."
+        }
+      ],
+      "alltag": "Der Meister sitzt am Telefon und sieht die Baustelle nicht. Der Monteur vor Ort hat den Schlüssel zum Haus, schaut nach und berichtet. Der Meister denkt und entscheidet, der Monteur greift zu – aber nur in dem Haus, für das er den Schlüssel hat.",
+      "dateien": [
+        "pruefliste.md",
+        ".claude/agents/pruef-agent.md",
+        "CLAUDE.md"
+      ],
+      "ohne": "Im normalen Chat im Browser gibt es kein Programm auf deinem Rechner: Du kopierst Mail und Prüfliste von Hand in den Chat und das Ergebnis wieder zurück. Du bist der Bote.",
+      "mit": "Der Ordner lindgruen-tag08 ist der Arbeitsbereich. Der Prüf-Agent liest pruefliste.md und postfach/raddatz.txt selbst. Mehr als lesen darf er nicht (tools: Read).",
+      "folien": [
+        13,
+        25,
+        28
+      ],
+      "check": {
+        "frage": "Der Prüf-Agent soll pruefliste.md lesen. Wer öffnet die Datei wirklich?",
+        "optionen": [
+          "Das Modell im Internet greift direkt auf deinen Rechner zu",
+          "Das Programm auf deinem Rechner (OpenBot oder Claude Code) – im freigegebenen Ordner",
+          "Niemand – Agenten können grundsätzlich keine Dateien lesen"
+        ],
+        "richtig": 1,
+        "erklaerung": "Das Modell bittet, das Programm auf deinem Rechner liest – und nur im Ordner, den du freigegeben hast. Deshalb entscheidet der Zugriff im Programm, was ein Agent sehen darf."
+      },
+      "vertiefung": [
+        {
+          "titel": "Teamarbeit in *OpenBot* oder in *Claude Code*",
+          "text": "Folie 25 zeigt OpenBot. Dasselbe Prinzip geht direkt in Claude Code (Desktop-App, Bereich Code) – mit Dateien, die du öffnen und lesen kannst.",
+          "tabelle": {
+            "kopf": [
+              "",
+              "OpenBot (Folie 25)",
+              "Claude Code"
+            ],
+            "zeilen": [
+              [
+                "Arbeitsbereich",
+                "Jeder Agent hat einen eigenen Ordner. Zugriff je Agent: Nur Arbeitsbereich, Erst fragen oder Voller Zugriff – neue Agenten auf „Erst fragen“ stellen (Tag 7).",
+                "Der Ordner, den du öffnest, ist der Arbeitsbereich: hier lindgruen-tag08. Alle Agenten in .claude/agents/ arbeiten darin."
+              ],
+              [
+                "Per Nachricht",
+                "Ein Agent gibt Arbeit per Nachricht an einen Teammate ab.",
+                "Dein Chat startet einen Agenten mit einem Auftrag. Der Agent arbeitet in einem eigenen, frischen Kontextfenster."
+              ],
+              [
+                "Antwort kommt zurück",
+                "Das Ergebnis kommt als Nachricht zurück, am besten als JSON.",
+                "Das Ergebnis kommt in den Chat zurück, am besten als JSON – gespeichert in uebergabe/ und pruefung/."
+              ],
+              [
+                "Zuteilung",
+                "Titel und Beschreibung entscheiden.",
+                "name: und description: in der Agent-Datei entscheiden – oder du nennst den Agenten beim Namen."
+              ],
+              [
+                "Gruppen-Chat",
+                "Mehrere Agenten in einem Kanal.",
+                "Kein Kanal: Dein Chat ist der Chef und ruft die Agenten der Reihe nach auf. Den Ablauf hält der Skill macher-pruefer fest."
+              ],
+              [
+                "Freigabe",
+                "Senden, Löschen und Zahlen fragt der Agent vorher an.",
+                "Die Agenten haben nur tools: Read. Was erlaubt oder gesperrt ist, steht in .claude/settings.json. Gesendet wird nur nach deinem Ja."
+              ],
+              [
+                "Anweisungen",
+                "AGENTS.md (Folie 13)",
+                "CLAUDE.md im Ordner – gleiche Aufgabe. Eine vorhandene AGENTS.md bindest du mit der Zeile @AGENTS.md ein."
+              ],
+              [
+                "Material für Folie 28",
+                "Mail und Prüfliste in den Arbeitsbereich der Agenten legen – oder, wie an Tag 7, den Text in den Chat kopieren.",
+                "Nichts kopieren: Der Prüf-Agent liest postfach/raddatz.txt und pruefliste.md selbst."
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "titel": "Rechte und *Werkzeuge*: so wenig wie nötig",
+      "worum": [
+        "Jede Rolle bekommt nur die Rechte und Werkzeuge, die sie für ihre Aufgabe braucht: lesen ja, senden nein.",
+        "Bei Lindgrün hängen alle Abteilungen am selben MCP-Server – aber jedes Team sieht nur seine eigenen Werkzeuge. Abgesichert an drei Stellen: im Server, in den Ordner-Einstellungen und im Steckbrief des Agenten."
+      ],
+      "schaubild": [
+        {
+          "art": "agent",
+          "titel": "QM-Agent",
+          "datei": "teams/qm/.claude/agents/qm-agent.md",
+          "text": "tools: nur zwei QM-Werkzeuge."
+        },
+        {
+          "art": "regel",
+          "titel": "Ordner-Rechte",
+          "datei": "teams/qm/.claude/settings.json",
+          "text": "Erlaubt zwei Werkzeuge, sperrt Senden."
+        },
+        {
+          "art": "programm",
+          "titel": "MCP-Server lindgruen",
+          "datei": "teams/mcp/lindgruen_mcp.py",
+          "text": "Zeigt dem Team qm nur seine Werkzeuge."
+        },
+        {
+          "art": "werkzeug",
+          "titel": "reklamationen_lesen, reklamation_eintragen",
+          "code": "mail_senden: gibt es für kein Team"
+        },
+        {
+          "art": "datei",
+          "titel": "Reklamationen",
+          "datei": "teams/daten/reklamationen.json",
+          "text": "Übungsdaten (erfunden)."
+        }
+      ],
+      "alltag": "Wie ein Schlüsselbund: Der Monteur bekommt den Schlüssel zum Lager, nicht den zur Kasse. Alle Schlüssel passen zum selben Gebäude – aber jeder hat nur seine.",
+      "dateien": [
+        "teams/qm/.mcp.json",
+        "teams/qm/.claude/settings.json",
+        "teams/qm/.claude/agents/qm-agent.md",
+        "teams/LIESMICH.md"
+      ],
+      "ohne": "Jeder Agent darf alles: Ein Fehler oder eine untergeschobene Anweisung in einer Kundenmail kann sofort eine Mail nach außen schicken.",
+      "mit": "Der QM-Agent kann Reklamationen lesen und eintragen – mehr nicht. Ein Werkzeug zum Senden hat er gar nicht.",
+      "folien": [
+        16,
+        17
+      ],
+      "check": {
+        "frage": "Was darf der Antwort-Agent laut Rechtetabelle?",
+        "optionen": [
+          "Das Übergabe-JSON lesen und einen Entwurf schreiben",
+          "Den Entwurf direkt an den Kunden senden",
+          "Kundendaten im System ändern"
+        ],
+        "richtig": 0,
+        "erklaerung": "Er schreibt nur den Entwurf. Senden und Kundendaten ändern gehören nicht zu seiner Rolle."
+      }
+    },
+    {
+      "titel": "Übergabe als *JSON*",
+      "worum": [
+        "Agenten geben Arbeit nicht als losen Text weiter, sondern als JSON mit festen Feldern – genau wie die Feldliste von Tag 6.",
+        "Was in der Mail nicht steht, ist null. So sieht der nächste Agent sofort, was fehlt, statt es zu erraten."
+      ],
+      "schaubild": [
+        {
+          "art": "datei",
+          "titel": "Kundenmail",
+          "datei": "postfach/raddatz.txt"
+        },
+        {
+          "art": "agent",
+          "titel": "Eingangs-Agent",
+          "datei": ".claude/agents/eingangs-agent.md",
+          "text": "Liest die Mail, gibt nur JSON zurück."
+        },
+        {
+          "art": "regel",
+          "titel": "Feldliste",
+          "datei": "feldliste-uebergabe.md",
+          "text": "Feste Felder, was fehlt, ist null."
+        },
+        {
+          "art": "datei",
+          "titel": "Übergabe-JSON",
+          "datei": "uebergabe/raddatz.json",
+          "text": "Dein Chat speichert es."
+        },
+        {
+          "art": "agent",
+          "titel": "Antwort-Agent",
+          "datei": ".claude/agents/antwort-agent.md",
+          "text": "Liest nur das JSON, nicht die Mail."
+        }
+      ],
+      "alltag": "Wie ein Auftragszettel im Büro: Kunde, Anliegen, Dringlichkeit – und ein leeres Feld bleibt leer, statt dass jemand eine Telefonnummer dazudichtet.",
+      "dateien": [
+        "postfach/raddatz.txt",
+        "feldliste-uebergabe.md",
+        "uebergabe/raddatz.json"
+      ],
+      "ohne": "Freitext „Frau Raddatz hat ein Problem mit dem Hahn“: Das zweite Anliegen geht verloren, die Kundennummer wird vielleicht erfunden.",
+      "mit": "Feld zweites_anliegen = „Termin Heizungswartung“, kundennummer = null, fehlende_angaben listet, was nachgefragt werden muss.",
+      "folien": [
+        21
+      ],
+      "check": {
+        "frage": "In der Mail von Frau Raddatz steht keine Kundennummer. Was gehört ins Feld kundennummer?",
+        "optionen": [
+          "Eine passende Nummer schätzen",
+          "null – und „kundennummer“ in fehlende_angaben",
+          "Das Feld einfach weglassen"
+        ],
+        "richtig": 1,
+        "erklaerung": "Was fehlt, ist null. Nichts erfinden, nichts weglassen – sonst weiß der nächste Agent nicht, dass er nachfragen muss."
+      }
+    },
+    {
+      "titel": "Der *Prüfer*: Macher und Prüfer",
+      "worum": [
+        "Der Antwort-Agent (Macher) schreibt den Entwurf. Der Prüf-Agent prüft ihn gegen die Prüfliste und antwortet als JSON: ok und maengel.",
+        "Mängel gehen zurück an den Macher. Das wiederholt sich höchstens drei Runden – dann entscheidet der Mensch."
+      ],
+      "schaubild": [
+        {
+          "art": "skill",
+          "titel": "Skill macher-pruefer",
+          "datei": ".claude/skills/macher-pruefer/SKILL.md",
+          "text": "Legt die Reihenfolge fest, höchstens 3 Runden."
+        },
+        {
+          "art": "agent",
+          "titel": "Antwort-Agent",
+          "datei": ".claude/agents/antwort-agent.md",
+          "text": "Macher: schreibt den Entwurf."
+        },
+        {
+          "art": "datei",
+          "titel": "Entwurf Runde 1",
+          "datei": "entwuerfe/raddatz-runde1.txt",
+          "text": "Mit erfundenem Termin."
+        },
+        {
+          "art": "agent",
+          "titel": "Prüf-Agent + Prüfliste",
+          "datei": ".claude/agents/pruef-agent.md",
+          "text": "Prüft gegen pruefliste.md."
+        },
+        {
+          "art": "datei",
+          "titel": "Prüfer-JSON",
+          "datei": "pruefung/raddatz-runde1.json",
+          "text": "ok: false → Mängel zurück an den Macher."
+        }
+      ],
+      "alltag": "Wie Monteur und Meister bei der Abnahme: Der Meister baut nicht selbst um, er schreibt auf, was nicht passt. Der Monteur bessert nach.",
+      "dateien": [
+        "pruefliste.md",
+        "entwuerfe/raddatz-runde1.txt",
+        "pruefung/raddatz-runde1.json",
+        "entwuerfe/raddatz-runde2.txt",
+        "pruefung/raddatz-runde2.json"
+      ],
+      "ohne": "Runde 1 wäre so rausgegangen: mit einem Termin, der nie in der Mail stand, und ohne Antwort zur Heizungswartung.",
+      "mit": "Der Prüfer meldet beide Mängel, Runde 2 behebt sie, der Prüfer gibt ok: true.",
+      "folien": [
+        22,
+        23,
+        24
+      ],
+      "check": {
+        "frage": "Der Prüfer meldet ok: false nach Runde 3. Was passiert?",
+        "optionen": [
+          "Der Prüfer korrigiert den Entwurf selbst",
+          "Es geht endlos weiter, bis ok: true kommt",
+          "Der Mensch entscheidet"
+        ],
+        "richtig": 2,
+        "erklaerung": "Höchstens drei Runden. Danach – oder bei ok: true – entscheidet der Mensch. Der Prüfer ändert nie selbst."
+      },
+      "vertiefung": [
+        {
+          "titel": "Beispiel Raddatz: Runde 1 und Runde 2",
+          "karten": [
+            {
+              "titel": "Runde 1 · ok: false",
+              "text": "„… Unser Monteur kommt am Dienstag um 10 Uhr.“ – Der Prüfer meldet: Termin steht nicht in der Mail, die Wartung fehlt."
+            },
+            {
+              "titel": "Runde 2 · ok: true",
+              "text": "„… wir schauen uns den Hahn an und machen die Wartung gleich mit. Nennen Sie uns bitte zwei Wunschtermine.“"
+            }
+          ],
+          "text": "Ganz lesen: entwuerfe/raddatz-runde1.txt und pruefung/raddatz-runde1.json"
+        }
+      ]
+    },
+    {
+      "titel": "*Du* gibst frei",
+      "worum": [
+        "Kein Agent sendet. Am Ende liest ein Mensch den geprüften Entwurf, gibt frei und sendet selbst.",
+        "Auch ok: true vom Prüfer heißt nicht „blind durchwinken“: Du trägst die Verantwortung für das, was rausgeht."
+      ],
+      "schaubild": [
+        {
+          "art": "datei",
+          "titel": "Prüfer-JSON Runde 2",
+          "datei": "pruefung/raddatz-runde2.json",
+          "text": "ok: true"
+        },
+        {
+          "art": "datei",
+          "titel": "Entwurf Runde 2",
+          "datei": "entwuerfe/raddatz-runde2.txt",
+          "text": "Der geprüfte Text."
+        },
+        {
+          "art": "mensch",
+          "titel": "Du",
+          "text": "Liest, gibst frei, sendest selbst."
+        },
+        {
+          "art": "werkzeug",
+          "titel": "Senden",
+          "code": "kein Agent hat es",
+          "text": "Nur nach deinem Ja im Chat."
+        },
+        {
+          "art": "datei",
+          "titel": "Protokoll",
+          "datei": "protokoll/raddatz-beispiel.md",
+          "text": "Hält fest, welche Runde was ergab."
+        }
+      ],
+      "alltag": "Der Meister unterschreibt die Abnahme – nicht, weil der Monteur schlecht wäre, sondern weil jemand verantwortlich sein muss.",
+      "dateien": [
+        "entwuerfe/raddatz-runde2.txt",
+        "protokoll/raddatz-beispiel.md",
+        ".claude/skills/macher-pruefer/SKILL.md"
+      ],
+      "ohne": "Das Team sendet selbst: Ein Fehler, den auch der Prüfer übersieht, landet direkt beim Kunden.",
+      "mit": "Du liest, gibst frei und sendest. Das Protokoll hält fest, welche Runde was ergeben hat.",
+      "folien": [
+        16,
+        28
+      ],
+      "check": {
+        "frage": "Der Prüfer meldet ok: true. Was machst du?",
+        "optionen": [
+          "Sofort senden – der Prüfer hat ja geprüft",
+          "Den Entwurf lesen, dann freigeben und selbst senden",
+          "Den Entwurf löschen und neu schreiben lassen"
+        ],
+        "richtig": 1,
+        "erklaerung": "Der Prüfer hilft, er ersetzt dich nicht. Lesen, freigeben, senden bleibt beim Menschen."
+      }
+    }
+  ]
+}

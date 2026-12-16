@@ -1,0 +1,99 @@
+<section class="ansicht" id="pruefschleife" data-titel="Schleifen (Loops)" data-legende="agent skill mensch programm" data-verlinken hidden>
+  <h2>Es gibt nicht <em>eine</em> Schleife – es gibt mehrere</h2>
+  <p>Eine Schleife (englisch <b>Loop</b>) ist alles, was sich wiederholt, bis ein Stopp erreicht ist. In einem Agenten-Team stecken vier Schleifen. Die Prüfschleife von heute ist nur eine davon.</p>
+  <div class="loops">
+    <section class="karte loop art-agent"><span class="legende-chip art-agent">in jedem Agenten</span><h3>1. Agenten-Schleife</h3><div class="kreis" data-knoten="Denken||Werkzeug|aufrufen|Ergebnis|lesen" data-mitte="bis erledigt"></div>
+      <p>Jeder Agent arbeitet selbst in einer Schleife: überlegen, ein Werkzeug benutzen, das Ergebnis lesen, wieder überlegen.</p>
+      <p class="leise"><b>Beispiel:</b> Der pruef-agent liest pruefliste.md, dann den Entwurf, dann antwortet er mit JSON.<br><b>Stopp:</b> Die Aufgabe ist erledigt.</p></section>
+    <section class="karte loop art-skill"><span class="legende-chip art-skill">heute</span><h3>2. Prüfschleife</h3><div class="kreis" data-knoten="Macher|schreibt|Prüfer|prüft|Mängel|zurück" data-mitte="max. 3 Runden"></div>
+      <p>Zwei Agenten im Wechsel: Der Macher schreibt, der Prüfer prüft, Mängel gehen zurück.</p>
+      <p class="leise"><b>Beispiel:</b> entwuerfe/raddatz-runde1.txt → pruefung/raddatz-runde1.json → Runde 2. Gesteuert vom Skill .claude/skills/macher-pruefer/SKILL.md.<br><b>Stopp:</b> ok: true oder nach Runde 3.</p></section>
+    <section class="karte loop art-mensch"><span class="legende-chip art-mensch">Du</span><h3>3. Human-in-the-Loop</h3><div class="kreis" data-knoten="Agent|schlägt vor|Du|liest|Ja oder|Nein" data-mitte="erst dein Ja"></div>
+      <p>Der Mensch steckt mitten in der Schleife: Ohne dein Ja geht nichts raus. Bei Nein geht es mit deinem Hinweis zurück.</p>
+      <p class="leise"><b>Eingestellt:</b> "ask" in settings.json (Claude fragt vor dem Schreiben), Freigabe am Ende des Skills.<br><b>Stopp:</b> dein Ja – oder dein Nein.</p></section>
+    <section class="karte loop art-programm"><span class="legende-chip art-programm">nach der Uhr</span><h3>4. Zeit-Schleife</h3><div class="kreis" data-knoten="Uhr|oder Takt|Auftrag|startet|Ergebnis|ablegen" data-mitte="immer wieder"></div>
+      <p>Die Schleife startet von selbst, im Takt oder zu einer festen Zeit – ohne dass du jedes Mal tippst.</p>
+      <p class="leise"><b>In Claude Code:</b> <code>/loop 10m …</code> wiederholt einen Auftrag, solange die Sitzung offen ist. In der Claude-App: eine geplante Aufgabe, z. B. täglich.<br><b>Beispiel:</b> Jeden Morgen laufen neue Mails aus postfach/ durch das Team – Entwürfe liegen bereit, gesendet wird erst nach deinem Ja.<br><b>Stopp:</b> du beendest sie.</p></section>
+  </div>
+
+  <h2>Wie die Schleifen <em>ineinander</em> stecken</h2>
+  <div class="schachtel art-programm"><span class="legende-chip art-programm">4. Zeit-Schleife (optional): z. B. jeden Morgen</span>
+    <div class="schachtel-reihe">
+      <div class="schachtel art-skill" style="flex:3 1 420px"><span class="legende-chip art-skill">2. Prüfschleife: höchstens 3 Runden</span>
+        <div class="schachtel-reihe">
+          <div class="schachtel art-agent"><b>antwort-agent</b><span class="leise">↻ 1. Agenten-Schleife</span><span>schreibt Entwurf</span></div>
+          <div class="pfeil">⇄</div>
+          <div class="schachtel art-agent"><b>pruef-agent</b><span class="leise">↻ 1. Agenten-Schleife</span><span>ok / maengel</span></div>
+        </div>
+      </div>
+      <div class="pfeil">→</div>
+      <div class="schachtel art-mensch"><span class="legende-chip art-mensch">3. Human-in-the-Loop</span><b>Du gibst frei</b><span>Nein → zurück in die Prüfschleife</span></div>
+      <div class="pfeil">→</div>
+      <div class="schachtel"><b>Gesendet</b><span class="leise">nur nach Ja</span></div>
+    </div>
+  </div>
+
+  <h2>Im Vergleich</h2>
+  <div class="rahmen" style="margin-top:12px;overflow-x:auto"><table>
+    <tr><th>Schleife</th><th>Wer dreht sich?</th><th>Was startet eine Runde?</th><th>Wann ist Schluss?</th><th>Wo stellst du es ein?</th></tr>
+    <tr><td><b>1. Agenten-Schleife</b></td><td>Ein Agent</td><td>Sein eigenes Ergebnis</td><td>Aufgabe erledigt</td><td><code>tools:</code> – welche Werkzeuge er hat</td></tr>
+    <tr><td><b>2. Prüfschleife</b></td><td>Macher und Prüfer</td><td>ok: false</td><td>ok: true oder Runde 3</td><td>Skill macher-pruefer, pruefliste.md</td></tr>
+    <tr><td><b>3. Human-in-the-Loop</b></td><td>Agent und du</td><td>Dein Nein</td><td>Dein Ja</td><td><code>"ask"</code> in settings.json, Freigabe-Schritt</td></tr>
+    <tr><td><b>4. Zeit-Schleife</b></td><td>Das ganze Team</td><td>Uhr oder Takt</td><td>Du beendest sie</td><td><code>/loop</code> oder geplante Aufgabe</td></tr>
+  </table></div>
+  <p class="merksatz">Jede Schleife braucht einen Stopp: erledigt, Runde 3, dein Ja – oder du beendest sie.</p>
+
+  <style>
+    .loops{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+    .loop{border:2px solid var(--art);display:flex;flex-direction:column;gap:4px}.loop h3{margin:4px 0 0}.loop .legende-chip{align-self:flex-start}
+    .kreis svg{width:100%;max-width:300px;display:block;margin:4px auto}
+    .schachtel{border:2px solid var(--art,var(--linie));border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;background:color-mix(in srgb,var(--art,var(--linie)) 6%,var(--flaeche));margin-top:12px}
+    .schachtel>.legende-chip{align-self:flex-start}.schachtel .schachtel{margin-top:0}
+    .schachtel-reihe{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.schachtel-reihe>.schachtel{flex:1 1 150px}
+    .pfeil{font-size:26px;font-weight:600}
+    @media(max-width:800px){.schachtel-reihe{flex-direction:column;align-items:stretch}.pfeil{text-align:center;rotate:90deg}}
+  </style>
+  <script>
+  (() => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (tag, attr) => { const e = document.createElementNS(NS, tag); for (const k in attr) e.setAttribute(k, attr[k]); return e; };
+    let nr = 0;
+    for (const ziel of document.querySelectorAll('#pruefschleife .kreis')) {
+      const teile = ziel.dataset.knoten.split('|'), knoten = [];
+      for (let i = 0; i < teile.length; i += 2) knoten.push([teile[i], teile[i + 1] || '']);
+      const W = 300, H = 250, cx = 150, cy = 125, R = 88, n = knoten.length, id = 'pfeilspitze' + (nr++);
+      const svg = mk('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Schleife: ' + knoten.map(k => k.join(' ')).join(' → ') + ' → wieder von vorn' });
+      const defs = mk('defs'), m = mk('marker', { id, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
+      m.append(mk('path', { d: 'M0,0 L10,5 L0,10 z', style: 'fill:var(--art)' })); defs.append(m); svg.append(defs);
+      const pos = i => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
+      for (let i = 0; i < n; i++) {  // Bögen zwischen den Knoten
+        const a1 = -Math.PI / 2 + i * 2 * Math.PI / n + 0.42, a2 = -Math.PI / 2 + (i + 1) * 2 * Math.PI / n - 0.42;
+        const p1 = [cx + R * Math.cos(a1), cy + R * Math.sin(a1)], p2 = [cx + R * Math.cos(a2), cy + R * Math.sin(a2)];
+        svg.append(mk('path', { d: `M${p1} A${R},${R} 0 0 1 ${p2}`, style: 'fill:none;stroke:var(--art);stroke-width:2.5', 'marker-end': `url(#${id})` }));
+      }
+      knoten.forEach(([z1, z2], i) => {
+        const [x, y] = pos(i);
+        svg.append(mk('rect', { x: x - 52, y: y - 21, width: 104, height: 42, rx: 9, style: 'fill:color-mix(in srgb,var(--art) 12%,var(--flaeche));stroke:var(--art);stroke-width:2' }));
+        const t = mk('text', { x, y: z2 ? y - 3 : y + 5, 'text-anchor': 'middle', style: 'fill:var(--ink);font:600 13px Geist,-apple-system,sans-serif' });
+        t.textContent = z1; svg.append(t);
+        if (z2) { const t2 = mk('text', { x, y: y + 13, 'text-anchor': 'middle', style: 'fill:var(--ink);font:600 13px Geist,-apple-system,sans-serif' }); t2.textContent = z2; svg.append(t2); }
+      });
+      const mt = mk('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', style: 'fill:var(--art);font:700 13px Geist,-apple-system,sans-serif' });
+      mt.textContent = '↻ ' + ziel.dataset.mitte; svg.append(mt);
+      ziel.append(svg);
+    }
+  })();
+  </script>
+
+  <h2>Die Prüfschleife von heute: Prüfliste <em>Runde für Runde</em></h2>
+  <p>Übergabe-JSON und Prüfer-JSON erklärt der Lernpfad (Stationen 5 und 6). Hier: was der Prüfer bei Frau Raddatz in jeder Runde findet. Ganz lesen: pruefung/raddatz-runde1.json</p>
+  <div class="rahmen" style="margin-top:12px;overflow-x:auto"><table>
+    <tr><th>Station</th><th>Frage</th><th>Runde 1</th><th>Runde 2</th></tr>
+    <tr><td>Anliegen</td><td>Beide Anliegen beantwortet?</td><td class="hoch" style="color:var(--akzent)">Wartung fehlt</td><td>ok</td></tr>
+    <tr><td>Fakten</td><td>Nichts erfunden?</td><td style="color:var(--akzent)">Termin erfunden – Stopp</td><td>ok</td></tr>
+    <tr><td>Ton</td><td>Sie-Form, höchstens 120 Wörter?</td><td class="leise">–</td><td>ok</td></tr>
+    <tr><td>Freigabe</td><td>Hast du gelesen und freigegeben?</td><td class="leise">–</td><td>du</td></tr>
+  </table></div>
+
+  <p class="merksatz" style="margin-top:40px">Ohne Grenze drehen sich Macher und Prüfer im Kreis und verbrauchen Token.</p>
+</section>

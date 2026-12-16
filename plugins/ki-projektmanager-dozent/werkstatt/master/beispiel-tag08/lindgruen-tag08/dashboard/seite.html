@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITEL__</title>
+<style>
+/* MASTER-DESIGN – gleich wie tag06/tag07. Nicht pro Tag ändern, sondern im Master. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--flaeche:light-dark(#fff,#1f2124);--ink:light-dark(#111,#f1f1f1);--leise:light-dark(#55585e,#a9adb5);--linie:light-dark(#cfd2d6,#383b40);--akzent:light-dark(#c73c00,#ff7a3d);--aufakzent:light-dark(#fff,#141517)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,-apple-system,"Segoe UI",Roboto,sans-serif}
+#titel>div,.ansicht{max-width:1240px;margin:auto;padding:24px max(16px,3vw)}
+html{scroll-padding-top:110px;overflow-anchor:none}
+#titel{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--linie)}
+#titel>div{padding-block:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
+#titel .filter{margin:0;gap:6px}#titel nav button{padding:8px 10px;font-size:15px}
+.ansicht>h2,.ansicht>[data-verlinken]>h2{margin:56px 0 10px}.ansicht>h2:first-child,.ansicht>[data-verlinken]:first-child>h2:first-child{margin-top:0}
+:is(.ansicht,.ansicht>[data-verlinken])>p{margin-top:12px;max-width:62em}:is(.ansicht,.ansicht>[data-verlinken])>h2+p{margin-top:0}
+:is(.ansicht,.ansicht>[data-verlinken])>h3{margin-top:32px}
+.karte p+p,.karte p+pre,.karte pre+p,.karte ul+p,.karte p+ul{margin-top:10px}.karte li+li{margin-top:6px}
+.ansicht td,.ansicht th{line-height:1.45}
+h1{font-size:30px;line-height:1.1;margin:0 0 4px;font-weight:600}
+h2{font-size:22px;line-height:1.2;margin:0}
+h3{font-size:16px;margin:24px 0 8px}
+p{margin:0}
+em{font-style:normal;color:var(--akzent)}
+.leise{color:var(--leise)}
+a{color:inherit;text-underline-offset:3px}a:hover{color:var(--akzent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+button{font:inherit;color:inherit;background:var(--flaeche);border:1px solid var(--linie);border-radius:8px;min-height:44px;padding:8px 16px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+.filter .zahl{margin-left:8px;font-size:12px;opacity:.6}.filter-klein{margin-top:8px}.filter-klein button{padding:4px 12px;font-size:14px}
+.filter button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.haupt{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rahmen,.karte{background:var(--flaeche);border-radius:12px;padding:16px 20px}
+.zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 12px}
+.zahlen div{background:var(--flaeche);border-radius:12px;padding:16px 20px}
+.zahlen b{display:block;font-size:36px;line-height:1.1;font-weight:600}
+.paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px}
+.merksatz{font-size:22px;line-height:1.35;font-weight:600;margin:32px 0 0;max-width:34em}
+.marke{font:600 13px/1.5 Geist,-apple-system,"Segoe UI",Roboto,sans-serif;border:1px solid currentColor;border-radius:5px;padding:0 6px;flex:none}
+.marke.akzent{color:var(--akzent)}
+pre,code{font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.55;background:var(--bg);border-radius:8px;padding:16px;margin:8px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--linie)}
+th{color:var(--leise);font-weight:500}tr:last-child td{border-bottom:0}
+details{background:var(--flaeche);border:1px solid var(--linie);border-radius:10px;margin-top:8px;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;min-height:44px}
+details>div{padding-bottom:14px}
+/* Zeitleiste */
+.zeitleiste{display:grid;gap:0;margin-top:16px;border-left:2px solid var(--linie);padding-left:20px}
+.zeitleiste div{position:relative;padding:8px 0 12px}
+.zeitleiste div::before{content:"";position:absolute;left:-27px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.zeitleiste b{font-variant-numeric:tabular-nums;margin-right:10px}
+/* Folien */
+.folienpaar{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:16px;align-items:start;margin-top:16px}
+#folienliste{display:grid;gap:6px;max-height:75vh;overflow:auto;padding:2px}
+#folienliste button{display:flex;gap:10px;align-items:center;text-align:left;padding:8px 12px}
+#folienliste button[aria-current=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#folienliste .nr{font-variant-numeric:tabular-nums;color:var(--leise);width:2em;flex:none}
+#folienliste .t{flex:1}
+#foliendetail{background:var(--flaeche);border-radius:12px;padding:clamp(16px,3vw,28px);position:sticky;top:110px}
+#foliendetail h3{font-size:24px;margin:8px 0 14px}
+#foliendetail ul{padding-left:1.2em;margin:0}#foliendetail li{margin:4px 0}
+.karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.karten div{border:1px solid var(--linie);border-radius:10px;padding:10px 12px}
+.karten b{display:block}
+.korrektur{border:2px solid light-dark(#b3261e,#ff8a80);background:color-mix(in srgb,light-dark(#b3261e,#ff8a80) 7%,var(--flaeche));border-radius:10px;padding:10px 14px;margin-top:18px}.korrektur>b{color:light-dark(#b3261e,#ff8a80)}.korrektur p{margin-top:4px}.korrektur.hinweis{border-color:var(--akzent);background:color-mix(in srgb,var(--akzent) 6%,var(--flaeche))}.korrektur.hinweis>b{color:var(--akzent)}
+.notiz{border-left:3px solid var(--akzent);padding:8px 14px;margin-top:18px;background:var(--bg);border-radius:0 8px 8px 0}
+/* Lernpfad */
+.lp-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:16px}
+.lp-balken{flex:1 1 240px;height:10px;background:var(--flaeche);border:1px solid var(--linie);border-radius:6px;overflow:hidden}
+.lp-balken div{height:100%;background:var(--akzent);transition:width .3s}
+.lp-schritte{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.lp-schritte button{min-width:44px;padding:6px 12px;font-variant-numeric:tabular-nums}
+.lp-schritte button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lp-schritte button.erledigt::after{content:" ✓"}
+.lp-schritte button:disabled{opacity:.45;cursor:not-allowed}
+.lp-station{background:var(--flaeche);border-radius:12px;padding:clamp(16px,3vw,28px);margin-top:16px}
+.lp-station>h3{font-size:24px;margin:6px 0 12px}
+.lp-teil{margin-top:22px}.lp-teil>b{display:block;color:var(--leise);font-weight:500;font-size:14px;margin-bottom:6px}
+.lp-karten{margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.lp-karten h4{margin:0 0 4px;font-size:16px}.lp-karten .karte p{margin-top:4px}
+.lp-alltag{border-left:3px solid var(--akzent);padding:8px 14px;background:var(--bg);border-radius:0 8px 8px 0}
+.lp-dateien{display:flex;flex-wrap:wrap;gap:8px}
+.lp-dateien button{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;min-height:36px;padding:6px 12px}
+.lp-folien{display:flex;flex-wrap:wrap;gap:8px}.lp-folien button{min-height:36px;padding:6px 12px;font-size:14px}
+.lp-dateien button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lp-ohnemit>div{background:var(--bg);border-radius:10px;padding:12px 16px}
+.lp-ohnemit .ohne{border-left:3px solid var(--akzent)}.lp-ohnemit .mit{border-left:3px solid #2e7d32}
+.lp-check .optionen{display:grid;gap:8px;margin-top:10px}
+.lp-check button.richtig{border-color:#2e7d32;box-shadow:inset 0 0 0 2px #2e7d32}
+.lp-check button.falsch{border-color:var(--akzent);box-shadow:inset 0 0 0 2px var(--akzent)}
+.lp-schaubild{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:24px 36px;margin-top:8px}
+.lp-schaubild .kasten{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;min-height:0;font:inherit;font-size:15px;color:inherit;cursor:default}
+.lp-schaubild button.kasten{cursor:pointer}.lp-schaubild button.kasten:hover{border-color:var(--ink)}
+.lp-schaubild button.kasten[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.lp-schaubild .kasten .marke{align-self:flex-start;font-size:12px}
+.lp-schaubild .kasten h3{font-size:16px}
+/* Arten im Schaubild: jede Art eine Farbe – Kasten, Marke und Legende gleich */
+.art-agent{--art:light-dark(#c73c00,#ff7a3d)}.art-skill{--art:light-dark(#7b3fb5,#c49cf0)}.art-werkzeug{--art:light-dark(#1f64b0,#7fb2ee)}
+.art-datei{--art:light-dark(#5f6670,#a9adb5)}.art-regel{--art:light-dark(#8a6100,#e3b44f)}.art-programm{--art:light-dark(#0f7566,#5fd0bd)}
+.art-modell{--art:light-dark(#b0306f,#f08abb)}.art-mensch{--art:var(--ink)}.art-tag{--art:light-dark(#5f6670,#a9adb5)}.art-heute{--art:light-dark(#c73c00,#ff7a3d)}
+.kasten[class*=art-]{border:2px solid var(--art)!important;background:color-mix(in srgb,var(--art) 7%,var(--flaeche))!important}
+.kasten.art-skill,.kasten.art-regel{border-style:dashed!important}.kasten.art-datei,.kasten.art-tag{border-width:1px!important}
+.kasten.art-mensch{border-width:3px!important}
+[class*=art-] .marke,.art-neu{--art:light-dark(#1b7f3b,#5fd38a)}.art-vortag{--art:light-dark(#5f6670,#a9adb5)}
+.legende-chip.art-vortag{background:transparent;color:var(--art)}
+#baum button{flex-wrap:wrap}.o-marken{display:inline-flex;gap:4px;margin-left:auto}
+#baum button.ist-neu{box-shadow:inset 3px 0 0 light-dark(#1b7f3b,#5fd38a)}
+#baum button.blass{opacity:.35}
+.art-bauen,.art-fehlt{--art:var(--ink)}#baum button.ist-bauen{box-shadow:inset 3px 0 0 var(--ink)}
+#baum button.fehlt>span:first-child{font-style:italic;opacity:.6}.legende-chip.fehlt-chip{background:transparent;color:var(--ink);border:1px dashed var(--ink)}
+#baum button[aria-current=true] .legende-chip.fehlt-chip{color:var(--flaeche);border-color:var(--flaeche)}#baum button[aria-current=true] .legende-chip.art-bauen{outline-color:var(--flaeche)}
+.legende-chip.gebaut-chip{background:transparent;color:light-dark(#1b7f3b,#5fd38a);border-color:light-dark(#1b7f3b,#5fd38a)}
+#o-start:not(:empty){border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin:10px 0 14px;display:grid;gap:8px}
+#o-start .balken{height:10px;border-radius:5px;background:var(--linie);overflow:hidden}#o-start .balken i{display:block;height:100%;background:light-dark(#1b7f3b,#5fd38a)}
+#o-start b{font-size:17px}.o-bauen{border-left:3px solid var(--ink);padding:6px 12px;margin:10px 0;background:var(--bg);border-radius:0 8px 8px 0}
+#o-anleitung:not(:empty){margin-top:16px;border-top:1px solid var(--linie);padding-top:14px}
+#o-anleitung h4{margin:0 0 6px;font-size:16px}#o-anleitung ol{margin:6px 0 0;padding-left:1.3em}#o-anleitung li{margin:4px 0}
+#o-anleitung .sag{border-left:3px solid var(--akzent);background:var(--bg);border-radius:0 8px 8px 0;padding:8px 12px;margin-top:10px}
+#o-anleitung .sag button{min-height:32px;padding:4px 10px;font-size:13px;margin-top:6px}
+.o-link{color:var(--akzent);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.begriff-link{text-decoration:underline dotted;text-underline-offset:3px}
+#o-inhalt .treffer{background:color-mix(in srgb,var(--akzent) 22%,transparent);outline:1px solid var(--akzent);border-radius:2px}
+.begriff{border:2px solid var(--akzent);border-radius:10px;padding:10px 14px;margin:10px 0}.begriff>b{font-family:ui-monospace,Menlo,Consolas,monospace}
+.begriff p{margin-top:4px}.begriff .stellen{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.begriff .stellen a{color:var(--akzent)}.begriff .stellen a.hier{font-weight:700;text-decoration:none}
+#baum button[aria-current=true] .legende-chip{outline:1px solid var(--bg)}
+#o-filter .punkt{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--art);margin-right:7px}
+.legende-chip{background:var(--art);color:var(--flaeche);border-color:var(--art)}
+.legende-chip{font:600 12px/1.6 Geist,-apple-system,"Segoe UI",Roboto,sans-serif;border:1px solid var(--art);border-radius:5px;padding:0 7px;white-space:nowrap;flex:none}
+#kopf-legende>span{flex:none}
+#kopf-legende{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;margin-top:-4px}
+#kopf-legende>span:first-child{font-size:13px;color:var(--leise);margin-right:2px}
+@media(max-width:700px){#kopf-legende{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}}
+.lp-hinweis{font-size:13px;color:var(--leise);margin-top:10px}
+@media(max-width:1000px){.lp-schaubild{grid-template-columns:minmax(0,1fr);max-width:560px}}
+.lp-bruecken{display:table}.lp-bruecken button{text-align:left}
+.lp-fuss{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:24px}
+/* Selbsttest */
+.frage{background:var(--flaeche);border-radius:12px;padding:16px 20px;margin-top:12px}
+.frage .optionen{display:grid;gap:8px;margin-top:10px}.frage>.marke{display:table;margin-bottom:8px}#fragen-extra>h2{margin:56px 0 10px}.st-kopf{position:sticky;top:var(--kopf-h,0px);z-index:1;background:var(--bg);padding:12px 0 14px;box-shadow:0 10px 12px -12px rgb(0 0 0/.35)}.st-kopf>h2{margin:0}.st-kopf .st-stand{margin-top:10px}.reihe-ziel{margin:10px 0 0;padding-left:1.6em;min-height:8px}.reihe-ziel li{background:color-mix(in srgb,#2e7d32 10%,var(--flaeche));border:1px solid #2e7d32;border-radius:8px;padding:6px 12px;margin:6px 0}.reihe-vorrat{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.reihe-vorrat button.falsch{animation:wackeln .3s}.reihe-knoepfe{display:flex;gap:8px;margin-top:14px}.reihe-gut{color:light-dark(#1b7f3b,#5fd38a);font-weight:600}@keyframes wackeln{25%{translate:-4px}75%{translate:4px}}.st-stand{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--flaeche);border-radius:12px;padding:12px 20px;margin-top:16px}.st-stand .balken{flex:1 1 200px;height:10px;border-radius:5px;background:var(--linie);overflow:hidden}.st-stand .balken i{display:block;height:100%;background:light-dark(#1b7f3b,#5fd38a)}#fragen-extra h3,#fragen h3{margin-top:32px}.st-erkl p{margin-top:6px}
+.frage button.richtig{border-color:#2e7d32;box-shadow:inset 0 0 0 2px #2e7d32}
+.frage button.falsch{border-color:var(--akzent);box-shadow:inset 0 0 0 2px var(--akzent)}
+/* Ordnersystem */
+.ordnerpaar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:start;margin-top:12px}
+#baum,#o-detail{background:var(--flaeche);border-radius:12px;padding:16px 20px}
+#baum button{display:flex;align-items:center;gap:10px;width:100%;min-height:32px;padding:2px 8px;border-color:transparent;border-radius:6px;background:none;text-align:left;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
+#baum button:hover{border-color:var(--linie)}
+#baum button[aria-current=true]{background:var(--ink);color:var(--bg)}
+#baum .ordner{font-weight:700}.gebaut-dateien{display:flex;flex-wrap:wrap;gap:4px 14px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}.o-link.fehlt{opacity:.55;font-style:italic}
+.lp-ueberblick{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}.lp-ueberblick li{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;gap:14px;align-items:center;background:var(--flaeche);border-radius:10px;padding:12px 16px}.lp-ueberblick p{margin-top:4px;color:var(--leise)}.lp-nr{font-weight:700;font-size:18px;color:var(--akzent)}.lp-status{font-size:13px;color:var(--leise)}.lp-ueberblick li.erledigt .lp-status{color:light-dark(#1b7f3b,#5fd38a);font-weight:600}@media(max-width:700px){.lp-ueberblick li{grid-template-columns:44px minmax(0,1fr)}.lp-ueberblick li>.lp-status,.lp-ueberblick li>button{grid-column:2}}#baum button[hidden]{display:none}.o-kinder{margin:6px 0 0;padding-left:1.2em}.o-kinder li{margin:4px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#o-detail{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow:auto}
+#o-detail h3{margin:0;font:600 18px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+#o-inhalt{max-height:42vh;overflow:auto}
+/* Schaubild-Kästen für tageseigene Ansichten (wie tag06) */
+.schaubild{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 36px;margin-top:24px}
+.kasten{position:relative;background:var(--flaeche);border:1px solid var(--linie);border-radius:12px;padding:14px 16px;font-size:15px}
+.kasten h3{margin:0;font-size:18px}
+.kasten code{color:var(--leise);font-size:13px;overflow-wrap:anywhere}
+.kasten p{margin-top:6px}
+.kasten::after{position:absolute;font-size:26px;line-height:1;font-weight:600}
+.weiter::after{content:"→";right:-32px;top:50%;translate:0 -50%}
+.regel{border:2px dashed var(--leise)}
+.notfall{border:2px solid var(--akzent)}
+@media(max-width:1000px){.schaubild{grid-template-columns:minmax(0,1fr);max-width:560px}.weiter::after{content:"↓";right:auto;left:50%;top:auto;bottom:-34px;translate:-50% 0}}
+@media(max-width:900px){.zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}.folienpaar,.ordnerpaar,.paar,.lp-ohnemit{grid-template-columns:minmax(0,1fr)}#foliendetail,#o-detail{position:static}}
+@media(max-width:700px){#titel nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding:4px}#titel nav button{flex:none}html{scroll-padding-top:150px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header id="titel">
+  <div>
+    <div>
+      <h1 id="kopf-titel"></h1>
+      <p class="leise" id="kopf-unter"></p>
+    </div>
+    <nav class="filter" aria-label="Ansicht" id="nav"></nav>
+    <div id="kopf-legende" aria-label="Legende" hidden></div>
+  </div>
+</header>
+
+<section class="ansicht" id="ueberblick" data-titel="Tag auf einen Blick">
+  <div class="zahlen" id="kennzahlen"></div>
+  <div class="paar">
+    <section class="karte"><h2>Agenda</h2><div id="agenda"></div></section>
+    <section class="karte"><h2>Tagesablauf</h2><div id="ablaufliste" class="zeitleiste"></div></section>
+  </div>
+  <h2>Übungen heute</h2>
+  <div class="raster" id="uebungen"></div>
+</section>
+
+<section class="ansicht" id="lernpfad" data-titel="Lernpfad" hidden>
+  <h2 id="lp-titel"></h2>
+  <p class="leise" id="lp-einleitung"></p>
+  <div class="lp-kopf"><span id="lp-stand" class="leise"></span><div class="lp-balken"><div id="lp-balken"></div></div><button id="lp-neu" type="button">Von vorn</button></div>
+  <nav class="lp-schritte" id="lp-schritte" aria-label="Stationen"></nav>
+  <div id="lp-station"></div>
+</section>
+
+<!-- TAG-ANSICHTEN -->
+
+<section class="ansicht" id="selbsttest" data-titel="Selbsttest" hidden>
+  <div class="st-kopf">
+    <h2>Teste <em>dich</em></h2>
+    <p class="leise">Klick auf eine Antwort. Gezählt wird dein erster Klick je Frage.</p>
+    <div id="st-stand" class="st-stand"></div>
+  </div>
+  <div id="fragen"></div>
+  <div id="fragen-extra"></div>
+</section>
+
+<section class="ansicht" id="gelernt" data-titel="Heute gelernt" hidden>
+  <h2>Das haben wir heute gelernt</h2>
+  <div id="zusammenfassung"></div>
+  <div id="gelernt-einschub"></div>
+  <div id="gelernt-gebaut"></div>
+  <div id="gelernt-lernpfad"></div>
+  <h2>Nächster Tag</h2>
+  <p id="ausblick" class="leise"></p>
+</section>
+
+<section class="ansicht" id="folien" data-titel="Folien" hidden>
+  <h2>Alle Folien des Tages</h2>
+  <p class="leise">Stand aus AZAV OS. Klick auf eine Folie zeigt den Inhalt.</p>
+  <div class="filter" id="typfilter" aria-label="Abschnitt"></div>
+  <div class="filter filter-klein" id="artfilter" aria-label="Art"></div>
+  <div class="folienpaar">
+    <div id="folienliste"></div>
+    <div id="foliendetail"></div>
+  </div>
+</section>
+
+<section class="ansicht" id="ordner" data-titel="Ordnersystem" hidden>
+  <h2>Wo liegt was?</h2>
+  <p class="leise">Klick auf eine Datei zeigt ihren Inhalt. Grün markiert ist, was heute neu dazugekommen ist, schwarz markiert, was du heute selbst baust.</p>
+  <div id="o-start"></div>
+  <div class="filter" id="o-filter"></div>
+  <div class="ordnerpaar">
+    <div id="baum"></div>
+    <div id="o-detail"><h3 id="o-pfad">Datei wählen</h3><div id="o-inhalt"></div><div id="o-anleitung"></div></div>
+  </div>
+</section>
+
+<script type="application/json" id="daten">__DATEN__</script>
+<script>
+const D = JSON.parse(document.getElementById('daten').textContent);
+const { tag, folien, baum, dateien } = D;
+const $ = id => document.getElementById(id);
+const el = (name, attrs = {}, ...kinder) => {
+  const e = document.createElement(name);
+  for (const [k, v] of Object.entries(attrs)) k === 'class' ? e.className = v : e.setAttribute(k, v);
+  for (const k of kinder.flat()) if (k != null) e.append(k instanceof Node ? k : String(k));
+  return e;
+};
+// *Akzentwort* -> <em>
+const akzent = text => {
+  const f = document.createDocumentFragment();
+  String(text ?? '').split(/\*([^*]+)\*/).forEach((teil, i) => f.append(i % 2 ? el('em', {}, teil) : teil));
+  return f;
+};
+const ohneSterne = t => String(t ?? '').replace(/\*/g, '');
+const titelVon = f => ohneSterne(f.daten?.titel || f.daten?.text || f.daten?.abfrage?.frage || f.typ);
+
+// Kopf
+document.title = tag.titel;
+$('kopf-titel').textContent = tag.titel;
+$('kopf-unter').textContent = tag.untertitel || '';
+
+// Einschübe: eine tageseigene <section class="ansicht" data-in="gelernt"> wird Teil von „Heute gelernt“ (kein eigener Tab)
+for (const s of [...document.querySelectorAll('section.ansicht[data-in]')]) {
+  const ziel = $(s.dataset.in + '-einschub');
+  if (ziel) {
+    ziel.append(...s.childNodes);
+    if (s.hasAttribute('data-verlinken')) ziel.setAttribute('data-verlinken', '');
+    if (s.dataset.legende) $(s.dataset.in).dataset.legende = s.dataset.legende;
+  }
+  s.remove();
+}
+addEventListener('resize', () => document.documentElement.style.setProperty('--kopf-h', ($('titel')?.offsetHeight || 0) + 'px'));
+// Navigation aus allen Ansichten (Master + tageseigene)
+const ansichten = [...document.querySelectorAll('.ansicht')];
+const LEGENDE = {};
+function zeige(id) {
+  for (const a of ansichten) a.hidden = a.id !== id;
+  const sek = ansichten.find(x => x.id === id);
+  const kl = $('kopf-legende'), arten = LEGENDE[id] || (sek?.dataset.legende ? sek.dataset.legende.split(' ') : []);
+  if (kl) { kl.hidden = !arten.length; kl.replaceChildren(el('span', {}, 'Legende:'), ...arten.map(chip)); }
+  for (const b of $('nav').children) b.setAttribute('aria-pressed', b.dataset.ziel === id);
+  if (id === 'gelernt') window.lpUeberblick?.();
+  document.documentElement.style.setProperty('--kopf-h', ($('titel')?.offsetHeight || 0) + 'px');
+  history.replaceState(null, '', '#' + id);
+  scrollTo(0, 0);
+}
+$('nav').replaceChildren(...ansichten.map(a => {
+  const b = el('button', { 'aria-pressed': 'false', 'data-ziel': a.id }, a.dataset.titel || a.id);
+  b.onclick = () => zeige(a.id);
+  return b;
+}));
+
+// Überblick
+const nachTyp = typ => folien.filter(f => f.typ === typ);
+const agenda = nachTyp('aufzaehlung')[0];
+const ablauf = nachTyp('zeitleiste')[0];
+const uebungen = nachTyp('uebung');
+$('kennzahlen').replaceChildren(
+  el('div', {}, el('b', {}, tag.nummer ? 'Tag ' + tag.nummer : '–'), el('span', { class: 'leise' }, tag.datum_lang || tag.datum || '')),
+  el('div', {}, el('b', {}, folien.length), el('span', { class: 'leise' }, 'Folien')),
+  el('div', {}, el('b', {}, uebungen.length), el('span', { class: 'leise' }, 'Übungen')),
+  el('div', {}, el('b', {}, nachTyp('abfrage').length), el('span', { class: 'leise' }, 'Abfragen')));
+$('agenda').replaceChildren(agenda ? el('ul', {}, (agenda.daten.punkte || []).map(p => el('li', {}, akzent(p)))) : el('p', { class: 'leise' }, 'Keine Agenda-Folie.'));
+$('ablaufliste').replaceChildren(...(ablauf?.daten.karten || []).map(k => el('div', {}, el('b', {}, k.titel), k.text)));
+$('uebungen').replaceChildren(...uebungen.map(f => {
+  const d = f.daten;
+  const k = el('div', { class: 'karte' }, el('h3', { style: 'margin-top:0' }, akzent(d.titel)));
+  if (d.dauer) k.append(el('p', { class: 'leise' }, d.dauer));
+  for (const key of ['text', 'aufgabe', 'beschreibung']) if (typeof d[key] === 'string') k.append(el('p', {}, akzent(d[key])));
+  for (const key of ['punkte', 'schritte', 'auftrag']) if (Array.isArray(d[key])) k.append(el('ul', {}, d[key].map(p => el('li', {}, akzent(typeof p === 'string' ? p : (p.titel ? p.titel + ': ' : '') + (p.text || ''))))));
+  k.append(el('p', { class: 'leise', style: 'margin-top:8px' }, 'Folie ' + f.nr));
+  return k;
+}));
+
+// Folien – allgemeiner Renderer für alle Folientypen
+function inhalt(wert) {
+  if (wert == null) return null;
+  if (typeof wert === 'string' || typeof wert === 'number') return el('p', {}, akzent(wert));
+  if (Array.isArray(wert)) {
+    if (wert.every(x => typeof x === 'string')) return el('ul', {}, wert.map(x => el('li', {}, akzent(x))));
+    if (wert.every(x => x && typeof x === 'object' && !Array.isArray(x))) return el('div', { class: 'karten' }, wert.map(x => el('div', {}, x.titel ? el('b', {}, akzent(x.titel)) : null, x.text ? akzent(x.text) : null, x.punkte ? inhalt(x.punkte) : null)));
+    return el('pre', {}, JSON.stringify(wert, null, 2));
+  }
+  return el('pre', {}, JSON.stringify(wert, null, 2));
+}
+function folieZeigen(f) {
+  const d = f.daten || {};
+  const box = $('foliendetail');
+  box.replaceChildren(el('span', { class: 'marke akzent' }, ABSCHNITT[f.nr] || 'Folie'), el('span', { class: 'leise' }, '  Folie ' + f.nr + ' von ' + folien.length));
+  box.append(el('h3', {}, akzent(d.titel || d.text || d.abfrage?.frage || '')));
+  if (f.typ === 'vergleich' && d.zeilen) {
+    box.append(el('div', { style: 'overflow-x:auto' }, el('table', {},
+      d.spalten ? el('tr', {}, d.spalten.map(s => el('th', {}, s))) : null,
+      d.zeilen.map(z => el('tr', {}, z.map(c => el('td', {}, akzent(c))))))));
+  } else if (f.typ === 'abfrage' && d.abfrage) {
+    const a = d.abfrage;
+    if (a.schritte) box.append(el('ol', {}, a.schritte.map(x => el('li', {}, akzent(x)))));
+    if (a.zeilen) box.append(el('ul', {}, a.zeilen.map((z, i) => el('li', {}, (a.fehler || []).includes(i) ? el('b', {}, akzent(z + ' ✗')) : akzent(z)))));
+    if (a.hinweis) box.append(el('p', { class: 'leise' }, a.hinweis));
+    box.append(el('ul', {}, (a.optionen || []).map((o, i) => el('li', {}, (a.richtig || []).includes(i) ? el('b', {}, akzent(o + ' ✓')) : akzent(o)))));
+    if (a.erklaerung) box.append(el('p', { class: 'leise' }, akzent(a.erklaerung)));
+  } else if (f.typ === 'visualisierung') {
+    if (d.beschreibung) box.append(el('p', {}, akzent(d.beschreibung)));
+    box.append(el('p', { class: 'leise', style: 'margin-top:8px' }, 'Interaktive Visualisierung – im Unterricht in AZAV OS durchklicken.'));
+  } else if (d.links && d.rechts) {
+    box.append(el('div', { class: 'paar' },
+      el('div', { class: 'rahmen', style: 'background:var(--bg)' }, el('b', {}, d.links_titel || ''), inhalt(d.links)),
+      el('div', { class: 'rahmen', style: 'background:var(--bg)' }, el('b', {}, d.rechts_titel || ''), inhalt(d.rechts))));
+  } else if (f.typ === 'code' && (d.code || d.inhalt)) {
+    if (d.text) box.append(el('p', {}, akzent(d.text)));
+    box.append(el('pre', {}, d.code || d.inhalt));
+  } else {
+    for (const [k, v] of Object.entries(d)) {
+      if (['titel', 'visualisierung', 'symbol', 'bild', 'sprache', 'adresse'].includes(k) || k.endsWith('_symbol')) continue;
+      if (k === 'text' && !d.titel) continue;
+      const teil = inhalt(v);
+      if (teil) { if (!['punkte', 'karten', 'text'].includes(k)) box.append(el('p', { class: 'leise', style: 'margin-top:10px' }, k)); box.append(teil); }
+    }
+  }
+  const korr = (D.korrekturen || {})[f.nr];
+  if (korr) {
+    const hinweis = korr.art === 'hinweis';
+    const k = el('div', { class: hinweis ? 'korrektur hinweis' : 'korrektur' }, el('b', {}, hinweis ? 'So ist es gemeint' : 'Richtigstellung'), el('p', {}, korr.text));
+    if (korr.richtig) k.append(el('p', { class: 'leise' }, 'Was trotzdem stimmt: ' + korr.richtig));
+    box.append(k);
+    queueMicrotask(() => linkeIn(k));
+  }
+  if (f.notizen) box.append(el('div', { class: 'notiz' }, el('b', {}, 'Sprechernotiz'), el('p', {}, f.notizen)));
+  for (const b of $('folienliste').children) b.setAttribute('aria-current', b.dataset.nr == f.nr);
+}
+// Abschnitte: Kapitel-Folien (typ „aussage“) beginnen einen Abschnitt; davor „Start“, Übungen = „Praxis“, Zusammenfassung = „Abschluss“.
+// Umbenennen je Tag: tag.json → "abschnitte": {"Alter Name": "Neuer Name"}
+const ABSCHNITT = {};
+{
+  let akt = 'Start';
+  for (const f of folien) {
+    if (f.typ === 'aussage') akt = ohneSterne(f.daten?.text || f.daten?.titel || akt);
+    const name = f.typ === 'uebung' ? 'Praxis' : f.typ === 'zusammenfassung' ? 'Abschluss' : akt;
+    ABSCHNITT[f.nr] = tag.abschnitte?.[name] || name;
+  }
+}
+const istFrage = f => f.typ === 'abfrage' && f.daten?.abfrage?.format !== 'bewegung';
+const ARTEN_F = { alle: 'Alle Arten', fragen: 'Fragen', uebungen: 'Übungen' };
+let typ = 'alle', fart = 'alle';
+const passtF = f => (typ === 'alle' || ABSCHNITT[f.nr] === typ) && (fart === 'alle' || (fart === 'fragen' ? istFrage(f) : f.typ === 'uebung'));
+function folienListe() {
+  const liste = folien.filter(passtF);
+  $('folienliste').replaceChildren(...liste.map(f => {
+    const marke = istFrage(f) ? 'Frage' : f.typ === 'uebung' ? 'Übung' : null;
+    const b = el('button', { 'data-nr': f.nr }, el('span', { class: 'nr' }, f.nr), el('span', { class: 't' }, titelVon(f)), marke ? el('span', { class: 'marke' + (marke === 'Übung' ? ' akzent' : '') }, marke) : null);
+    b.onclick = () => folieZeigen(f);
+    return b;
+  }));
+  if (liste[0]) folieZeigen(liste[0]); else $('foliendetail').replaceChildren(el('p', { class: 'leise' }, 'Keine Folien in dieser Auswahl.'));
+}
+function filterKnoepfe() {
+  const abschnitte = ['alle', ...new Set(folien.map(f => ABSCHNITT[f.nr]))];
+  $('typfilter').replaceChildren(...abschnitte.map(t => {
+    const n = folien.filter(f => t === 'alle' || ABSCHNITT[f.nr] === t).length;
+    const b = el('button', { 'aria-pressed': t === typ, type: 'button' }, t === 'alle' ? 'Alle Folien' : t, el('span', { class: 'zahl' }, n));
+    b.onclick = () => { typ = t; filterKnoepfe(); folienListe(); };
+    return b;
+  }));
+  const arten = ['alle', ...(folien.some(istFrage) ? ['fragen'] : []), ...(folien.some(f => f.typ === 'uebung') ? ['uebungen'] : [])];
+  $('artfilter').replaceChildren(...arten.map(a => {
+    const b = el('button', { 'aria-pressed': a === fart, type: 'button' }, ARTEN_F[a]);
+    b.onclick = () => { fart = a; filterKnoepfe(); folienListe(); };
+    return b;
+  }));
+}
+filterKnoepfe();
+folienListe();
+
+// Selbsttest
+// Formate: quiz (optionen/richtig), fehler_finden (zeilen/fehler), reihenfolge (schritte)
+const stZahl = { gesamt: 0, beantwortet: 0, richtig: 0 };
+// Reihenfolge interaktiv: Schritte der Reihe nach anklicken; falscher Klick wird rot, „Neu starten“ mischt neu
+const reihenfolge = (a) => {
+  stZahl.gesamt++;
+  const box = el('div', { class: 'frage reihe' });
+  let gezaehlt = false;
+  function start() {
+    let naechster = 0, fehler = 0;
+    const ziel = el('ol', { class: 'reihe-ziel' });
+    const hinweis = el('p', { class: 'leise' }, 'Klick die Schritte in der richtigen Reihenfolge an.');
+    const gemischt = a.schritte.map((t, i) => [t, i]).sort(() => Math.random() - 0.5);
+    if (gemischt.every(([, i], k) => i === k)) gemischt.reverse();
+    const vorrat = el('div', { class: 'reihe-vorrat' }, gemischt.map(([t, i]) => {
+      const b = el('button', { type: 'button' }, akzent(t));
+      b.onclick = () => {
+        if (i === naechster) {
+          b.remove(); ziel.append(el('li', {}, akzent(t))); naechster++;
+          if (naechster === a.schritte.length) {
+            hinweis.textContent = fehler ? `Geschafft – mit ${fehler} Fehlklick${fehler > 1 ? 's' : ''}.` : 'Alles richtig – auf Anhieb!';
+            hinweis.className = fehler ? 'leise' : 'reihe-gut';
+            if (a.erklaerung) hinweis.append(' ', a.erklaerung);
+            if (!gezaehlt) { gezaehlt = true; stZahl.beantwortet++; if (!fehler) stZahl.richtig++; stZeigen(); }
+          } else hinweis.textContent = 'Richtig. Weiter mit Schritt ' + (naechster + 1) + '.';
+        } else {
+          fehler++; b.classList.remove('falsch'); void b.offsetWidth; b.classList.add('falsch');
+          hinweis.textContent = 'Noch nicht – welcher Schritt kommt als Nummer ' + (naechster + 1) + '?';
+        }
+      };
+      return b;
+    }));
+    const neu = el('button', { type: 'button', class: 'reihe-neu' }, '↻ Neu starten');
+    neu.onclick = start;
+    const loesung = el('button', { type: 'button' }, 'Lösung zeigen');
+    loesung.onclick = () => { vorrat.replaceChildren(); ziel.replaceChildren(...a.schritte.map(t => el('li', {}, akzent(t)))); hinweis.textContent = 'So ist die Reihenfolge.'; hinweis.className = 'leise'; };
+    box.replaceChildren(el('span', { class: 'marke' }, 'Sortieren'), el('b', {}, akzent(a.frage)), hinweis, ziel, vorrat, el('div', { class: 'reihe-knoepfe' }, neu, loesung));
+  }
+  start();
+  return box;
+};
+const stZeigen = () => {
+  const r = el('button', { type: 'button' }, '↻ Alles neu starten');
+  r.onclick = () => { fragenBauen(); $('selbsttest').scrollIntoView(); scrollTo(0, 0); };
+  $('st-stand').replaceChildren(el('b', {}, `Punkte: ${stZahl.richtig} von ${stZahl.gesamt} · beantwortet: ${stZahl.beantwortet}`),
+    el('div', { class: 'balken' }, el('i', { style: `width:${stZahl.gesamt ? Math.round(100 * stZahl.richtig / stZahl.gesamt) : 0}%` })), r);
+};
+function frageBox(a0, zusatz = []) {
+  if (a0.schritte?.length) return reihenfolge(a0);
+  const a = a0.zeilen ? { ...a0, optionen: a0.zeilen, richtig: a0.fehler } : a0;
+  stZahl.gesamt++;
+  const erkl = el('div', { class: 'leise st-erkl', hidden: '' }, el('p', {}, akzent(a.erklaerung || '')));
+  if (a.datei) { const l = el('a', { href: '#', class: 'o-link' }, a.datei); l.onclick = e => { e.preventDefault(); zeige('ordner'); dateiZeigen(a.datei); }; erkl.append(el('p', {}, 'Nachsehen: ', l)); }
+  let erster = true;
+  const knoepfe = a.optionen.map((o, i) => {
+    const b = el('button', {}, akzent(o));
+    b.onclick = () => {
+      const ok = (a.richtig || []).includes(i);
+      b.classList.add(ok ? 'richtig' : 'falsch'); erkl.hidden = false;
+      if (erster) { erster = false; stZahl.beantwortet++; if (ok) stZahl.richtig++; stZeigen(); }
+    };
+    return b;
+  });
+  return el('div', { class: 'frage' }, ...(a0.format === 'fehler_finden' || a0.zeilen ? [el('span', { class: 'marke' }, 'Fehler finden')] : []), el('b', {}, akzent(a.frage)), ...zusatz, el('div', { class: 'optionen' }, knoepfe), erkl);
+}
+function fragenBauen() {
+  stZahl.gesamt = stZahl.beantwortet = stZahl.richtig = 0;
+  const ausFolien = nachTyp('abfrage').filter(f => { const a = f.daten.abfrage; return a && (a.optionen?.length || a.zeilen?.length || a.schritte?.length); });
+  const extra = D.selbsttest?.fragen || [];
+  $('fragen').replaceChildren(...(ausFolien.length && extra.length ? [el('h3', {}, 'Aus dem Unterricht')] : []), ...ausFolien.map(f => {
+    const k = (D.korrekturen || {})[f.nr];
+    return frageBox(f.daten.abfrage, k && k.art !== 'hinweis' ? [el('p', { class: 'korrektur', style: 'margin:8px 0' }, el('b', {}, 'Richtigstellung zu Folie ' + f.nr + ': '), k.text)] : []);
+  }));
+  const themen = new Map();
+  for (const fr of extra) { const t = fr.thema || 'Weitere Fragen'; if (!themen.has(t)) themen.set(t, []); themen.get(t).push(fr); }
+  $('fragen-extra').replaceChildren(...(extra.length ? [el('h2', {}, 'Weitere Fragen zum Tag')] : []), ...[...themen].flatMap(([t, frs]) => [el('h3', {}, akzent(t)), ...frs.map(fr => frageBox(fr))]));
+  if (!ausFolien.length && !extra.length) $('fragen').append(el('p', { class: 'leise' }, 'Heute keine Quizfragen.'));
+  stZeigen();
+  for (const n of document.querySelectorAll('#selbsttest .korrektur, #selbsttest .st-erkl')) linkeIn(n);
+}
+
+// Heute gelernt
+const zus = nachTyp('zusammenfassung')[0];
+$('zusammenfassung').replaceChildren(...(zus ? Object.entries(zus.daten).filter(([k]) => !['titel', 'naechstes'].includes(k)).map(([, v]) => inhalt(v)) : []), ...(tag.gelernt || []).map(s => el('p', { class: 'merksatz' }, akzent(s))));
+$('ausblick').textContent = tag.ausblick || zus?.daten.naechstes || '';
+
+// Arten (Farben) – gemeinsam für Lernpfad, Ordnersystem und Legende im Kopf
+const REIHE = ['bauen', 'neu', 'vortag', 'mensch', 'agent', 'skill', 'werkzeug', 'programm', 'modell', 'regel', 'datei'];
+const ARTEN = { bauen: 'Baust du heute', fehlt: 'Fehlt noch', neu: 'Neu heute', vortag: 'Vom Vortag', agent: 'Agent', skill: 'Skill', werkzeug: 'Werkzeug', datei: 'Datei', regel: 'Regel', programm: 'Programm', modell: 'Modell', mensch: 'Du', tag: 'Tag', heute: 'Heute' };
+const chip = a => el('span', { class: 'legende-chip art-' + a }, ARTEN[a] || a);
+const sortiert = liste => [...new Set(liste)].filter(a => REIHE.includes(a)).sort((x, y) => REIHE.indexOf(x) - REIHE.indexOf(y));
+
+// Ordnersystem: Marken je Datei (Art + neu/vom Vortag) und Filter wie in tag06
+const ARTVON = D.arten || {}, HERKUNFT = D.herkunft || {};
+const BAUEN = D.bauen || {}, FEHLT = new Set(D.fehlt || []);
+const zeilen = [];
+const gesehen = new Set();
+const ZU = new Set();  // zugeklappte Ordner
+const versteckt = p => [...ZU].some(o => p.startsWith(o + '/'));
+for (const pfad of baum) {
+  const teile = pfad.split('/');
+  teile.forEach((_, i) => {
+    const p = teile.slice(0, i + 1).join('/');
+    if (gesehen.has(p)) return;
+    gesehen.add(p);
+    zeilen.push({ p, tiefe: i, ordner: i < teile.length - 1, name: teile[i] });
+  });
+}
+// „So legst du das an“ – Anleitung je Dateiart (Claude Code), Tag kann einzelne Dateien in anleitungen.json eigens erklären
+const ANLEITUNG = {
+  agent: { titel: 'So legst du einen Agenten an', schritte: [
+    'Im Projektordner den Ordner <code>.claude/agents/</code> anlegen (falls es ihn noch nicht gibt).',
+    'Darin eine Datei <code>name-des-agenten.md</code> anlegen.',
+    'Oben zwischen zwei Zeilen <code>---</code> den Steckbrief: <code>name</code>, <code>description</code> (wofür zuständig – und was nicht) und <code>tools</code> (nur, was die Rolle braucht, z. B. <code>Read</code>).',
+    'Darunter in kurzen Sätzen, was der Agent tut. Was er nie tut, ausdrücklich hinschreiben (z. B. „Sendet nie“).',
+    'Testen: Im Chat „Lass den name-des-agenten … machen.“ Der Agent arbeitet in einem eigenen Kontextfenster.'],
+    beispiel: '---\nname: pruef-agent\ndescription: Prüft Entwürfe gegen die Prüfliste. Ändert nichts, sendet nie.\ntools: Read\n---\n\nDu bist der Prüf-Agent. Lies pruefliste.md und den Entwurf.\nAntworte nur mit JSON: {"ok": true|false, "maengel": [...]}',
+    sag: 'Leg mir in .claude/agents einen Agenten pruef-agent an: Er prüft Entwürfe gegen pruefliste.md, antwortet nur mit JSON (ok, maengel), ändert nichts und hat nur das Werkzeug Read.' },
+  skill: { titel: 'So legst du einen Skill an', schritte: [
+    'Im Projektordner <code>.claude/skills/name-des-skills/</code> anlegen.',
+    'Darin die Datei <code>SKILL.md</code>. Oben zwischen <code>---</code>: <code>name</code> und <code>description</code> (wann der Skill verwendet wird).',
+    'Darunter den Ablauf als nummerierte Schritte – welcher Agent wann dran ist, wo Ergebnisse gespeichert werden, wann der Mensch entscheidet.',
+    'Aufrufen im Chat mit <code>/name-des-skills</code> – oder Claude nimmt ihn selbst, wenn die Beschreibung passt.'],
+    beispiel: '---\nname: macher-pruefer\ndescription: Lässt eine Kundenmail durch Eingang → Antwort → Prüfung laufen.\n---\n\n1. eingangs-agent starten, JSON speichern.\n2. antwort-agent schreibt den Entwurf.\n3. pruef-agent prüft. Bei ok: false zurück zu 2, höchstens 3 Runden.\n4. Du entscheidest.',
+    sag: 'Leg mir einen Skill macher-pruefer an, der eingangs-agent, antwort-agent und pruef-agent nacheinander aufruft, höchstens drei Runden, und mir am Ende den Entwurf zur Freigabe zeigt.' },
+  claudemd: { titel: 'So legst du die CLAUDE.md an', schritte: [
+    'Im Projektordner (ganz oben) eine Datei <code>CLAUDE.md</code> anlegen.',
+    'Hineinschreiben: worum es im Ordner geht, welche Ordner es gibt und welche Regeln immer gelten.',
+    'Claude liest sie bei jedem Chat in diesem Ordner von selbst. Was hier steht, musst du nicht jedes Mal sagen.',
+    'Gibt es schon eine <code>AGENTS.md</code> (z. B. aus OpenBot): mit der Zeile <code>@AGENTS.md</code> einbinden.'],
+    beispiel: '# Lindgrün Kundenservice\n\n## Regeln\n- Was nicht in der Mail steht, ist null. Nichts erfinden.\n- Gesendet wird nichts ohne mein Ja im Chat.',
+    sag: 'Schreib mir eine CLAUDE.md für diesen Ordner: kurze Ordnerübersicht und die Regeln „nichts erfinden, was fehlt ist null“ und „nichts senden ohne mein Ja“.' },
+  settings: { titel: 'So legst du die Rechte an (settings.json)', schritte: [
+    'Im Projektordner <code>.claude/settings.json</code> anlegen.',
+    'Unter <code>permissions</code> drei Listen – die drei Stufen: <code>allow</code> = immer erlauben, <code>ask</code> = immer fragen, <code>deny</code> = blockiert (auch wenn jemand im Chat darum bittet).',
+    'Faustregel: lesen → allow, schreiben → ask, senden, veröffentlichen, löschen → deny. Was in keiner Liste steht, fragt Claude ebenfalls.',
+    'Nicht verwechseln: <code>tools:</code> im Agenten-Steckbrief sagt, WELCHE Werkzeuge ein Agent hat. Die Stufe steht hier.'],
+    beispiel: '{\n  "permissions": {\n    "allow": ["mcp__lindgruen__reklamationen_lesen"],\n    "ask":   ["mcp__lindgruen__reklamation_eintragen"],\n    "deny":  ["mcp__lindgruen__mail_senden", "Bash", "WebFetch"]\n  }\n}',
+    sag: 'Leg mir eine .claude/settings.json an: erlaube reklamationen_lesen, frag bei reklamation_eintragen nach, sperre mail_senden, veroeffentlichen, Bash und WebFetch (alles vom Server lindgruen).' },
+  mcpjson: { titel: 'So verbindest du einen MCP-Server (.mcp.json)', schritte: [
+    'Im Ordner, in dem das Team arbeitet, eine Datei <code>.mcp.json</code> anlegen.',
+    'Unter <code>mcpServers</code> den Server eintragen: Name, Befehl zum Starten (<code>command</code>, <code>args</code>) und Einstellungen (<code>env</code>), z. B. welches Team.',
+    'Den Ordner in Claude Code öffnen. Beim ersten Mal fragt Claude, ob der Server genutzt werden darf.',
+    'Testen: „Welche Werkzeuge hast du?“ – es erscheinen nur die Werkzeuge dieses Teams.',
+    'Windows: <code>python</code> statt <code>python3</code>, falls <code>python3</code> nicht gefunden wird.'],
+    beispiel: '{\n  "mcpServers": {\n    "lindgruen": {\n      "command": "python3",\n      "args": ["../mcp/lindgruen_mcp.py"],\n      "env": { "LINDGRUEN_TEAM": "qm" }\n    }\n  }\n}',
+    sag: 'Leg in diesem Ordner eine .mcp.json an, die den Server ../mcp/lindgruen_mcp.py mit python3 startet und LINDGRUEN_TEAM auf qm setzt.' },
+  mcpserver: { titel: 'So legst du einen MCP-Server an', schritte: [
+    'Programmieren musst du ihn nicht selbst: Claude schreibt den Code. Deine Aufgabe ist festzulegen, welche Werkzeuge es gibt.',
+    'Für jedes Werkzeug festlegen: Name, was es tut, welche Eingaben es braucht – und für welches Team es ist.',
+    'Senden, Veröffentlichen und Löschen nicht anbieten. Was es im Server nicht gibt, kann kein Agent benutzen.',
+    'Claude bitten, den Server zu schreiben (Satz unten), und ihn in die <code>.mcp.json</code> des Team-Ordners eintragen lassen.',
+    'Testen: Team-Ordner in Claude Code öffnen, „Welche Werkzeuge hast du?“ fragen und ein verbotenes Werkzeug ausprobieren.'],
+    beispiel: 'Werkzeug              Team   Art\nreklamationen_lesen   qm     lesen\nreklamation_eintragen qm     schreiben (intern)\nmail_senden           –      gibt es für kein Team',
+    sag: 'Bau mir einen MCP-Server in Python ohne Zusatzpakete. Werkzeuge für das Team qm: reklamationen_lesen (liest daten/reklamationen.json) und reklamation_eintragen (schreibt in qm/reklamationsliste.csv). Kein Senden. Das Team kommt aus der Umgebungsvariable LINDGRUEN_TEAM. Trag ihn in qm/.mcp.json ein und teste ihn.' },
+  json: { titel: 'So legst du eine JSON-Datei an', schritte: [
+    'Erst die Felder festlegen (Feldliste): Name, Art, was erlaubt ist.',
+    'Was nicht in der Quelle steht, ist <code>null</code> – nichts erfinden.',
+    'Claude die Feldliste geben und das Ergebnis als Datei speichern lassen, Dateiname wie die Quelle.'],
+    beispiel: '{\n  "kunde_name": "Ilse Raddatz",\n  "kundennummer": null,\n  "fehlende_angaben": ["kundennummer"]\n}',
+    sag: 'Lies die Mail und füll die Felder aus der Feldliste aus. Was nicht in der Mail steht, ist null. Speichere das Ergebnis als JSON mit dem Namen der Mail.' },
+  text: { titel: 'So legst du die Datei an', schritte: [
+    'Einfach als Text- oder Markdown-Datei im passenden Ordner anlegen (in Claude Code oder jedem Texteditor).',
+    'Kurze Sätze, klare Überschriften – Agenten lesen die Datei genauso wie du.'] },
+  vortag: { titel: 'Diese Datei kommt vom Vortag', schritte: [
+    'Nicht neu anlegen: Sie ist eine Kopie deines Ergebnisses von gestern.',
+    'Heute baust du darauf auf – wofür, steht im Lernpfad unter „Wo stehen wir?“.'] },
+};
+function anleitungFuer(p) {
+  if (D.anleitungen?.[p]) return D.anleitungen[p];
+  if (HERKUNFT[p] === 'vortag') return ANLEITUNG.vortag;
+  const name = p.split('/').pop().toLowerCase();
+  if (name === '.mcp.json') return ANLEITUNG.mcpjson;
+  if (name === 'settings.json') return ANLEITUNG.settings;
+  if (name === 'claude.md' || name === 'agents.md') return ANLEITUNG.claudemd;
+  const art = ARTVON[p];
+  if (art === 'agent') return ANLEITUNG.agent;
+  if (art === 'skill') return ANLEITUNG.skill;
+  if (art === 'programm' && /(^|\/)mcp\//.test(p)) return ANLEITUNG.mcpserver;
+  if (art === 'datei' && name.endsWith('.json')) return ANLEITUNG.json;
+  if (art === 'datei' || art === 'regel') return ANLEITUNG.text;
+  return null;
+}
+// Ordner: was hineingehört (Tag kann in anleitungen.json einen Ordnerpfad eigens erklären)
+const ORDNER_INFO = {
+  '.claude': { titel: 'Ordner .claude/ – Einstellungen für Claude Code', schritte: ['Hier liegt alles, was Claude Code in diesem Projekt zusätzlich kann: Agenten, Skills, Rechte.', 'Der Punkt vorne macht ihn im Finder unsichtbar – Tastenkürzel <code>Cmd+Shift+.</code> zeigt ihn.'] },
+  agents: { titel: 'Ordner agents/ – je Agent eine Datei', schritte: ['Jeder Agent bekommt eine eigene Datei <code>name-des-agenten.md</code>: das ist sein Steckbrief.', 'Oben <code>name</code>, <code>description</code>, <code>tools</code>, darunter die Anweisungen.', 'Drei Agenten im Team = drei Dateien.'] },
+  skills: { titel: 'Ordner skills/ – je Skill ein eigener Ordner', schritte: ['Jeder Skill ist ein Ordner mit seinem Namen, z. B. <code>skills/mein-skill/</code>.', 'Darin liegt immer eine <code>SKILL.md</code>, dazu bei Bedarf Vorlagen oder Beispiele.'] }
+};
+function ordnerInfo(p) {
+  if (D.anleitungen?.[p] || D.anleitungen?.[p + '/']) return D.anleitungen[p] || D.anleitungen[p + '/'];
+  const name = p.split('/').pop(), eltern = p.split('/').slice(-2, -1)[0];
+  if (eltern === 'skills') return { titel: `Skill-Ordner ${name}/`, schritte: [`Ein Skill = ein Ordner. Darin gehört <code>SKILL.md</code> mit <code>name: ${name}</code> und <code>description</code> oben, darunter die Schritte.`, 'Ein Skill ist ein Ablauf (Rezept), kein Agent. Er kann Agenten aufrufen.', `Aufruf im Chat: <code>/${name}</code>`] };
+  return ORDNER_INFO[name] || null;
+}
+const htmlZeile = t => { const e = el('span'); e.innerHTML = t; return e; };  // nur feste Texte aus dem Master/Tag, keine Dateiinhalte
+function anleitungZeigen(p) {
+  const z = p && zeilen.find(x => x.p === p);
+  const a = p && (z?.ordner ? ordnerInfo(p) : anleitungFuer(p));
+  if (!a) { $('o-anleitung').replaceChildren(); return; }
+  const teile = [el('h4', {}, a.titel), el('ol', {}, (a.schritte || []).map(x => el('li', {}, htmlZeile(x))))];
+  if (a.beispiel) teile.push(el('p', { class: 'leise', style: 'margin-top:10px' }, 'Beispiel:'), el('pre', { 'data-kein-link': '' }, a.beispiel));
+  if (a.sag) {
+    const knopf = el('button', { type: 'button' }, 'Satz kopieren');
+    knopf.onclick = () => navigator.clipboard?.writeText(a.sag).then(() => { knopf.textContent = 'Kopiert'; }, () => {});
+    teile.push(el('div', { class: 'sag' }, el('b', {}, 'Das kannst du Claude sagen:'), el('p', {}, a.sag), knopf));
+  }
+  $('o-anleitung').replaceChildren(...teile);
+  linkeIn($('o-anleitung'), p);
+}
+// Datei (oder Ordner) im Ordnersystem zeigen – optional mit hervorgehobener Stelle und Erklärung eines Begriffs
+function dateiZeigen(p, opt = {}) {
+  const z = zeilen.find(x => x.p === p);
+  if (!z) return;
+  if (!passtO(p) && !z.ordner) { ofilter = 'alle'; ordnerZeigen(); }
+  if (versteckt(p)) { for (const o of [...ZU]) if (p.startsWith(o + '/')) ZU.delete(o); ordnerZeigen(); }
+  let knopf = null;
+  for (const x of $('baum').children) { const an = x.dataset.pfad === p; x.setAttribute('aria-current', an); if (an) knopf = x; }
+  const m = z.ordner ? (z.p === 'vom-vortag' ? ['vortag'] : []) : merkmale(z.p);
+  $('o-pfad').textContent = z.p + (z.ordner ? '/' : '');
+  const text = dateien[z.p];
+  const teile = [];
+  if (m.length) teile.push(el('p', { class: 'o-marken', style: 'margin:6px 0 0' }, m.map(chip)));
+  if (!z.ordner && p in BAUEN) teile.push(el('div', { class: 'o-bauen' },
+    el('b', {}, FEHLT.has(p) ? 'Baust du heute – fehlt noch' : 'Baust du heute – gebaut ✓'),
+    ...(BAUEN[p] ? [el('p', { class: 'leise', style: 'margin:2px 0 0' }, 'Wann: ' + BAUEN[p])] : [])));
+  if (opt.begriff) teile.push(begriffKasten(opt.begriff, p));
+  let erster = null;
+  if (z.ordner) {
+    const kinder = zeilen.filter(x => x.p.startsWith(z.p + '/') && x.tiefe === z.tiefe + 1);
+    teile.push(el('p', { class: 'leise' }, 'Ordner – darin ' + (kinder.length === 1 ? 'liegt:' : `liegen ${kinder.length}:`)),
+      el('ul', { class: 'o-kinder' }, kinder.map(x => {
+        const a = el('a', { href: '#', class: 'o-link' }, x.name + (x.ordner ? '/' : ''));
+        a.onclick = e => { e.preventDefault(); dateiZeigen(x.p); };
+        const extra = [];
+        if (x.p in BAUEN) extra.push(el('span', { class: 'legende-chip art-bauen' }, 'baust du'));
+        if (FEHLT.has(x.p)) extra.push(el('span', { class: 'legende-chip fehlt-chip' }, 'fehlt noch'));
+        if (ARTVON[x.p]) extra.push(chip(ARTVON[x.p]));
+        return el('li', {}, a, ...extra);
+      })));
+  }
+  else if (text == null) teile.push(el('p', { class: 'leise' }, 'Keine Vorschau (Binärdatei oder zu groß).'));
+  else {
+    const pre = el('pre');
+    text.split('\n').forEach((zeile, i, alle) => {
+      const treffer = opt.suche && zeile.includes(opt.suche);
+      const span = el('span', treffer ? { class: 'treffer' } : {}, zeile + (i < alle.length - 1 ? '\n' : ''));
+      if (treffer && !erster) erster = span;
+      pre.append(span);
+    });
+    teile.push(pre);
+  }
+  $('o-inhalt').replaceChildren(...teile);
+  anleitungZeigen(z.p);
+  const det = $('o-detail'), inh = $('o-inhalt');
+  inh.scrollTop = 0; det.scrollTop = 0;
+  if (erster) {
+    const pre = erster.parentElement;
+    pre.scrollTop = Math.max(0, erster.offsetTop - pre.offsetTop - pre.clientHeight / 2);
+    inh.scrollTop = Math.max(0, pre.offsetTop - inh.offsetTop + erster.offsetTop - pre.offsetTop - pre.scrollTop - inh.clientHeight / 2);
+  }
+  knopf?.scrollIntoView({ block: 'center' });
+  if (innerWidth <= 900) $('o-detail').scrollIntoView();
+}
+
+// Begriffe (begriffe.json des Tages): Name -> erklaerung + stellen [{datei, suche, rolle}]
+const BEGRIFFE = D.begriffe || {};
+function begriffKasten(name, aktuell) {
+  const b = BEGRIFFE[name];
+  return el('div', { class: 'begriff' }, el('b', {}, name), el('p', {}, b.erklaerung || ''),
+    el('p', { class: 'stellen' }, b.stellen.map(st => {
+      const a = el('a', { href: '#', class: st.datei === aktuell ? 'hier' : '' }, (st.rolle ? st.rolle + ': ' : '') + st.datei);
+      a.onclick = e => { e.preventDefault(); dateiZeigen(st.datei, { suche: st.suche, begriff: name }); };
+      return a;
+    })));
+}
+function begriffOeffnen(name) {
+  const st = BEGRIFFE[name].stellen[0];
+  zeige('ordner');
+  dateiZeigen(st.datei, { suche: st.suche, begriff: name });
+}
+
+// Pfade und Begriffe in einem Text klickbar machen
+function pfadFinden(t, nahe) {
+  t = t.replace(/^\.\//, '').replace(/\/$/, '');
+  const alle = zeilen.map(z => z.p);
+  if (alle.includes(t)) return t;
+  const kandidaten = alle.filter(p => p.endsWith('/' + t));
+  if (!kandidaten.length) return null;
+  const gemeinsam = p => { let i = 0; while (i < p.length && p[i] === (nahe || '')[i]) i++; return i; };
+  return kandidaten.sort((a, b) => gemeinsam(b) - gemeinsam(a) || a.length - b.length)[0];
+}
+function linkeIn(knoten, nahe) {
+  const namen = Object.keys(BEGRIFFE).sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (/\w$/.test(n) && !n.endsWith('_') ? '\\b' : ''));
+  const muster = new RegExp((namen.length ? '(?<![\\w])(' + namen.join('|') + ')|' : '') + '((?:\\.?[\\w-]+\\/)*\\.?[\\w-]+\\.(?:json|md|py|txt|csv)|(?:\\.?[\\w-]+\\/)+)', 'g');
+  const schonVerlinkt = new Set();
+  const texte = [];
+  const gang = document.createTreeWalker(knoten, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('[data-kein-link], a, button, h1, h2, h3, h4, pre, th, label, select') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  while (gang.nextNode()) texte.push(gang.currentNode);
+  for (const t of texte) {
+    const inhalt = t.nodeValue; let rest = 0, m; const frag = document.createDocumentFragment(); let geaendert = false;
+    muster.lastIndex = 0;
+    while ((m = muster.exec(inhalt))) {
+      let link = null;
+      if (m[1] && schonVerlinkt.has(m[1])) continue;
+      if (m[1]) { schonVerlinkt.add(m[1]); link = el('a', { href: '#', class: 'o-link begriff-link', title: 'Wo kommt das her?' }, m[1]); const n = m[1]; link.onclick = e => { e.preventDefault(); begriffOeffnen(n); }; }
+      else { const ziel = pfadFinden(m[2], nahe); if (ziel) { link = el('a', { href: '#', class: 'o-link', title: ziel }, m[2]); link.onclick = e => { e.preventDefault(); zeige('ordner'); dateiZeigen(ziel); }; } }
+      if (!link) continue;
+      frag.append(inhalt.slice(rest, m.index), link); rest = m.index + m[0].length; geaendert = true;
+    }
+    if (geaendert) { frag.append(inhalt.slice(rest)); t.replaceWith(frag); }
+  }
+  return knoten;
+}
+// Startordner: Fortschritt „heute gebaut“
+function startZeigen() {
+  const ziel = Object.keys(BAUEN);
+  if (!ziel.length) { $('o-start').replaceChildren(); return; }
+  const fertig = ziel.length - FEHLT.size;
+  const teile = [el('b', {}, FEHLT.size ? `Heute gebaut: ${fertig} von ${ziel.length} Dateien` : `Alle ${ziel.length} Dateien gebaut – so sieht der Ordner am Abend aus`),
+    el('div', { class: 'balken' }, el('i', { style: `width:${Math.round(100 * fertig / ziel.length)}%` }))];
+  if (D.starthinweis) teile.push(el('p', { class: 'leise', style: 'margin:0' }, D.starthinweis));
+  if (FEHLT.size) teile.push(el('p', { class: 'leise', style: 'margin:0' }, 'Nach jedem Schritt das Dashboard neu bauen (start-mac.command oder start-windows.bat) – dann wird aus „fehlt noch“ „gebaut“.'));
+  $('o-start').replaceChildren(...teile);
+}
+let ofilter = 'alle';
+const merkmale = p => [HERKUNFT[p], ARTVON[p]].filter(Boolean);
+const passtO = p => ofilter === 'alle' || (ofilter === 'fehlt' && FEHLT.has(p)) || merkmale(p).includes(ofilter) || (ofilter === 'vortag' && p.startsWith('vom-vortag'));
+function ordnerZeigen() {
+  const vorhanden = sortiert(Object.values(ARTVON).concat(Object.values(HERKUNFT)));
+  if (FEHLT.size) vorhanden.splice(1, 0, 'fehlt');
+  startZeigen();
+  $('o-filter').replaceChildren(...['alle', ...vorhanden].map(f => {
+    const b = el('button', { 'aria-pressed': f === ofilter, type: 'button' }, f === 'alle' ? 'Alles' : ARTEN[f]);
+    if (f !== 'alle') b.prepend(el('i', { class: 'punkt art-' + f }));
+    b.onclick = () => { ofilter = f; ordnerZeigen(); };
+    return b;
+  }));
+  $('baum').replaceChildren(...zeilen.map(z => {
+    const b = el('button', { style: `padding-left:${8 + z.tiefe * 18}px`, class: (HERKUNFT[z.p] === 'neu' ? 'ist-neu' : HERKUNFT[z.p] === 'bauen' ? 'ist-bauen' : '') + (FEHLT.has(z.p) ? ' fehlt' : '') }, el('span', { class: z.ordner ? 'ordner' : '' }, (z.ordner ? (ZU.has(z.p) ? '▸ ' : '▾ ') : '') + z.name + (z.ordner ? '/' : '')));
+    if (z.ordner) b.setAttribute('aria-expanded', !ZU.has(z.p));
+    if (versteckt(z.p)) b.hidden = true;
+    const m = z.ordner ? (z.p === 'vom-vortag' ? ['vortag'] : []) : merkmale(z.p);
+    if (m.length) b.append(el('span', { class: 'o-marken' }, [...(FEHLT.has(z.p) ? [el('span', { class: 'legende-chip fehlt-chip' }, 'fehlt noch')] : []), ...m.map(x => x === 'neu' ? el('span', { class: 'legende-chip art-neu' }, 'neu') : x === 'bauen' ? el('span', { class: 'legende-chip art-bauen' }, 'baust du') : chip(x))]));
+    const sichtbar = z.ordner ? zeilen.some(x => !x.ordner && x.p.startsWith(z.p + '/') && passtO(x.p)) : passtO(z.p);
+    if (!sichtbar) b.classList.add('blass');
+    b.dataset.pfad = z.p;
+    b.onclick = () => {
+      if (z.ordner) { ZU.has(z.p) ? ZU.delete(z.p) : ZU.add(z.p); ordnerZeigen(); }
+      dateiZeigen(z.p);
+    };
+    return b;
+  }));
+}
+ordnerZeigen();
+fragenBauen();
+{
+  const gruppen = new Map();
+  for (const [p, w] of Object.entries(BAUEN)) { const k = w || 'Heute'; if (!gruppen.has(k)) gruppen.set(k, []); gruppen.get(k).push(p); }
+  if (gruppen.size) {
+    const fertig = Object.keys(BAUEN).length - FEHLT.size;
+    $('gelernt-gebaut').replaceChildren(el('h2', {}, 'Das hast du heute gebaut'),
+      el('p', {}, `${Object.keys(BAUEN).length} Dateien${FEHLT.size ? ` – davon ${fertig} schon da` : ''}. Klick auf eine Datei: Das Ordnersystem zeigt sie.`),
+      el('div', { class: 'rahmen', style: 'margin-top:12px;overflow-x:auto' }, el('table', {}, el('tr', {}, el('th', {}, 'Wann'), el('th', {}, 'Dateien')),
+        ...[...gruppen].map(([w, ps]) => el('tr', {}, el('td', {}, w), el('td', { class: 'gebaut-dateien' }, ps.map(p => {
+          const a = el('a', { href: '#', class: 'o-link' + (FEHLT.has(p) ? ' fehlt' : '') }, p);
+          a.onclick = e => { e.preventDefault(); zeige('ordner'); dateiZeigen(p); };
+          return a;
+        })))))));
+  }
+}
+
+// Lernpfad – Stationen aus lernpfad.json, Fortschritt im Browser gespeichert
+// Station: titel, worum, schaubild[]?, alltag?, dateien[], ohne?, mit?, folien[], check{frage, optionen, richtig, erklaerung}
+const lp = D.lernpfad;
+// Roter Faden: Station 0 „Wo stehen wir?“ aus roter-faden.json, vor die Stationen des Tages
+const rf = D.roterfaden;
+if (lp?.stationen?.length && rf) {
+  const kette = (rf.kette || []).map(k => ({ art: k.tag === tag.nummer ? 'heute' : 'tag', titel: 'Tag ' + k.tag + (k.tag === tag.nummer ? ' · heute' : ''), text: k.baustein }));
+  lp.stationen.unshift({
+    titel: 'Wo stehen wir? Der *rote Faden*',
+    schaubild_titel: 'Die Kette der Tage – was du schon kannst, was heute und morgen dazukommt',
+    start: true,
+    worum: [rf.heute ? 'Heute: ' + rf.heute : null, rf.vortag ? `Gestern (Tag ${rf.vortag}): ${rf.vortag_thema || ''}` : null, 'Was du gestern gebaut hast, liegt im Ordner vom-vortag/. Heute baust du darauf auf.'].filter(Boolean),
+    schaubild: kette.length ? kette : null,
+    bruecken: rf.bruecken || [],
+    morgen: rf.morgen,
+    folien: rf.folien || []
+  });
+}
+if (!lp?.stationen?.length) {
+  $('lernpfad').remove();
+  ansichten.splice(ansichten.indexOf($('lernpfad')), 1);
+  $('nav').querySelector('[data-ziel=lernpfad]')?.remove();
+} else {
+  const st = lp.stationen;
+  // Start-Station (roter Faden) zählt nicht mit: Stationen heißen 1, 2, 3 …
+  const ab = st[0]?.start ? 1 : 0;
+  const nr = k => k - ab + 1;
+  const anzahl = st.length - ab;
+  const schluessel = 'lernpfad-tag' + tag.nummer;
+  let stand = { geschafft: [], aktuell: 0 };
+  try { stand = { ...stand, ...JSON.parse(localStorage.getItem(schluessel) || '{}') }; } catch (e) {}
+  const speichern = () => { try { localStorage.setItem(schluessel, JSON.stringify(stand)); } catch (e) {} };
+  const frei = i => i === 0 || stand.geschafft.includes(i - 1);
+  $('lp-titel').replaceChildren(akzent(lp.titel || 'Lernpfad'));
+  $('lp-einleitung').replaceChildren(akzent(lp.einleitung || ''));
+  $('lp-neu').onclick = () => { stand = { geschafft: [], aktuell: 0 }; speichern(); station(0); };
+  const teil = (titel, ...inhalt) => el('div', { class: 'lp-teil' }, el('b', {}, titel), ...inhalt);
+  const absatz = t => (Array.isArray(t) ? t : [t]).map(x => el('p', { style: 'margin-top:6px' }, akzent(x)));
+  function kopf(i) {
+    const n = stand.geschafft.length;
+    $('lp-stand').textContent = n === st.length ? `Geschafft: alle ${anzahl} Stationen` : (st[i].start ? 'Start · roter Faden' : `Station ${nr(i)} von ${anzahl}`) + ` · ${Math.max(0, n - (stand.geschafft.includes(0) && ab ? 1 : 0))} geschafft`;
+    $('lp-balken').style.width = (100 * n / st.length) + '%';
+    $('lp-schritte').replaceChildren(...st.map((s, k) => {
+      const b = el('button', { 'aria-current': k === i, title: ohneSterne(s.titel), class: stand.geschafft.includes(k) ? 'erledigt' : '' }, st[k].start ? 'Start' : nr(k));
+      if (!frei(k)) b.disabled = true;
+      b.onclick = () => station(k);
+      return b;
+    }));
+  }
+  let ersteStation = true;
+  // Schaubild: Kästen mit art agent | skill | werkzeug | datei | regel | programm | modell | mensch
+  function schaubild(kaesten) {
+    const vorschau = el('pre', { hidden: '' });
+    const raster = el('div', { class: 'schaubild lp-schaubild', style: '--n:' + Math.min(kaesten.length, 5) });
+    const alle = kaesten.map((k, i) => {
+      const hatDatei = k.datei && dateien[k.datei] != null;
+      const kl = 'kasten art-' + (k.art || 'werkzeug') + (i < kaesten.length - 1 ? ' weiter' : '');
+      const kasten = el(hatDatei ? 'button' : 'div', hatDatei ? { class: kl, type: 'button', 'aria-pressed': 'false', title: 'Datei ansehen: ' + k.datei } : { class: kl },
+        el('span', { class: 'marke' }, ARTEN[k.art] || k.art), el('h3', {}, akzent(k.titel)),
+        k.datei || k.code ? el('code', {}, k.datei || k.code) : null, k.text ? el('p', {}, akzent(k.text)) : null);
+      if (hatDatei) kasten.onclick = () => {
+        const an = kasten.getAttribute('aria-pressed') !== 'true';
+        for (const x of raster.querySelectorAll('button.kasten')) x.setAttribute('aria-pressed', x === kasten && an);
+        vorschau.hidden = !an; vorschau.textContent = an ? '# ' + k.datei + '\n\n' + dateien[k.datei] : '';
+      };
+      return kasten;
+    });
+    raster.append(...alle);
+    const hinweis = kaesten.some(k => k.datei && dateien[k.datei] != null) ? el('p', { class: 'lp-hinweis' }, 'Klick auf einen Kasten mit Pfad zeigt die Datei.') : null;
+    return el('div', {}, raster, hinweis, vorschau);
+  }
+  function station(i) {
+    if (!frei(i)) return;
+    if (!ersteStation) $('lernpfad').scrollIntoView();
+    ersteStation = false;
+    stand.aktuell = i; speichern(); kopf(i);
+    const s = st[i];
+    const box = el('article', { class: 'lp-station' }, el('span', { class: 'marke akzent' }, s.start ? 'Start' : 'Station ' + nr(i)), el('h3', {}, akzent(s.titel)));
+    box.append(teil('Worum geht es?', ...absatz(s.worum)));
+    if (s.schaubild?.length) box.append(teil(s.schaubild_titel || 'Wer macht was? Agenten, Skills, Werkzeuge und Dateien', schaubild(s.schaubild)));
+    if (s.bruecken?.length) {
+      const vorschau = el('pre', { hidden: '' });
+      const zeilen = s.bruecken.map(b => {
+        const knopf = el('button', { type: 'button', 'aria-pressed': 'false' }, b.datei);
+        knopf.onclick = () => {
+          const an = knopf.getAttribute('aria-pressed') !== 'true';
+          for (const x of box.querySelectorAll('.lp-bruecken button')) x.setAttribute('aria-pressed', x === knopf && an);
+          vorschau.hidden = !an; vorschau.textContent = an ? '# ' + b.datei + '\n\n' + (dateien[b.datei] ?? 'Keine Vorschau.') : '';
+        };
+        return el('tr', {}, el('td', {}, knopf), el('td', {}, akzent(b.gestern || '')), el('td', {}, akzent(b.heute || '')));
+      });
+      box.append(teil('Vom Vortag zu heute – klick auf eine Datei', el('div', { style: 'overflow-x:auto' }, el('table', { class: 'lp-bruecken lp-dateien' },
+        el('tr', {}, el('th', {}, 'Datei aus vom-vortag/'), el('th', {}, 'Gestern'), el('th', {}, 'Heute')), ...zeilen)), vorschau));
+    }
+    if (s.morgen) box.append(teil('Und morgen?', el('p', {}, akzent(s.morgen))));
+    if (s.alltag) box.append(teil('Wie im Alltag', el('div', { class: 'lp-alltag' }, ...absatz(s.alltag))));
+    if (s.dateien?.length) {
+      const vorschau = el('pre', { hidden: '' });
+      const knoepfe = s.dateien.map(p => {
+        const b = el('button', { 'aria-pressed': 'false', type: 'button' }, p);
+        b.onclick = () => {
+          const an = b.getAttribute('aria-pressed') !== 'true';
+          for (const x of knoepfe) x.setAttribute('aria-pressed', x === b && an);
+          vorschau.hidden = !an;
+          vorschau.textContent = dateien[p] ?? 'Keine Vorschau (Binärdatei oder zu groß).';
+        };
+        return b;
+      });
+      box.append(teil('So sieht es bei Lindgrün aus – klick auf eine Datei', el('div', { class: 'lp-dateien' }, knoepfe), vorschau));
+    }
+    for (const v of s.vertiefung || []) {
+      const inhalt = [];
+      if (v.text) inhalt.push(...absatz(v.text));
+      if (v.karten?.length) inhalt.push(el('div', { class: 'raster lp-karten' }, v.karten.map(k => el('div', { class: 'karte' }, el('h4', {}, akzent(k.titel || '')), ...absatz(k.text || '')))));
+      if (v.tabelle) inhalt.push(el('div', { class: 'rahmen', style: 'margin-top:8px;overflow-x:auto' }, el('table', {},
+        el('tr', {}, (v.tabelle.kopf || []).map(h => el('th', {}, akzent(h)))),
+        ...(v.tabelle.zeilen || []).map(z => el('tr', {}, z.map((c, j) => el('td', {}, j === 0 ? el('b', {}, akzent(c)) : akzent(c))))))));
+      const t = teil(akzent(v.titel || 'Genauer'), ...inhalt);
+      box.append(t);
+      queueMicrotask(() => linkeIn(t));
+    }
+    if (s.ohne || s.mit) box.append(teil('Ohne und mit', el('div', { class: 'paar lp-ohnemit' },
+      el('div', { class: 'ohne' }, el('b', {}, 'Ohne'), ...absatz(s.ohne || '')),
+      el('div', { class: 'mit' }, el('b', {}, 'Mit'), ...absatz(s.mit || '')))));
+    if (s.folien?.length) box.append(teil('Dazu die Folien', el('div', { class: 'lp-folien' }, s.folien.map(nr => {
+      const f = folien.find(x => x.nr === nr);
+      const b = el('button', { type: 'button' }, 'Folie ' + nr + (f ? ' · ' + titelVon(f) : ''));
+      b.onclick = () => { if (!f) return; typ = 'alle'; fart = 'alle'; filterKnoepfe(); folienListe(); zeige('folien'); folieZeigen(f); if (innerWidth <= 900) $('foliendetail').scrollIntoView(); };
+      return b;
+    }))));
+    const weiter = el('button', { class: 'haupt', type: 'button' }, i + 1 < st.length ? 'Weiter zu Station ' + nr(i + 1) : 'Lernpfad abschließen');
+    weiter.hidden = !stand.geschafft.includes(i);
+    weiter.onclick = () => i + 1 < st.length ? station(i + 1) : fertig();
+    const c = s.check;
+    if (c) {
+      const erkl = el('p', { class: 'leise', style: 'margin-top:10px', hidden: '' });
+      const knoepfe = c.optionen.map((o, k) => {
+        const b = el('button', { type: 'button' }, akzent(o));
+        b.onclick = () => {
+          const ok = k === c.richtig;
+          b.classList.add(ok ? 'richtig' : 'falsch');
+          erkl.hidden = false;
+          erkl.replaceChildren(ok ? akzent('Richtig. ' + (c.erklaerung || '')) : 'Noch nicht. Lies „Worum geht es?“ noch einmal und versuch es erneut.');
+          if (ok) { if (!stand.geschafft.includes(i)) stand.geschafft.push(i); speichern(); kopf(i); weiter.hidden = false; }
+        };
+        return b;
+      });
+      box.append(teil('Check – erst danach geht es weiter', el('div', { class: 'lp-check' }, el('b', {}, akzent(c.frage)), el('div', { class: 'optionen' }, knoepfe), erkl)));
+    } else if (!stand.geschafft.includes(i)) { stand.geschafft.push(i); speichern(); kopf(i); weiter.hidden = false; }
+    const zurueck = el('button', { type: 'button' }, 'Zurück');
+    zurueck.disabled = i === 0; zurueck.onclick = () => station(i - 1);
+    box.append(el('div', { class: 'lp-fuss' }, zurueck, weiter));
+    $('lp-station').replaceChildren(box);
+  }
+  function fertig() {
+    kopf(st.length - 1);
+    $('lp-station').replaceChildren(el('article', { class: 'lp-station' }, el('span', { class: 'marke akzent' }, 'Geschafft'),
+      el('h3', {}, 'Du hast alle ' + anzahl + ' Stationen geschafft.'),
+      ...(lp.merksatz ? [el('p', { class: 'merksatz' }, akzent(lp.merksatz))] : []),
+      el('div', { class: 'lp-fuss' }, Object.assign(el('button', { type: 'button' }, 'Zum Selbsttest'), { onclick: () => zeige('selbsttest') }),
+        Object.assign(el('button', { type: 'button' }, 'Station 1 ansehen'), { onclick: () => station(0) }))));
+    $('lernpfad').scrollIntoView();
+  }
+
+  stand.geschafft.length === st.length && stand.aktuell === st.length - 1 ? fertig() : station(frei(stand.aktuell) ? stand.aktuell : 0);
+  window.lpUeberblick = () => {
+    const n = stand.geschafft.filter(k => k >= ab).length;
+    $('gelernt-lernpfad').replaceChildren(el('h2', {}, 'Dein ', el('em', {}, 'Lernpfad'), ' im Überblick'),
+      el('p', {}, `${n} von ${anzahl} Stationen geschafft. Je Station der Kern in einem Satz.`),
+      el('ol', { class: 'lp-ueberblick' }, st.map((s, k) => {
+        const kern = s.check?.erklaerung || (Array.isArray(s.worum) ? s.worum[0] : s.worum) || '';
+        const knopf = el('button', { type: 'button' }, frei(k) ? 'Öffnen' : (st[k - 1]?.start ? 'Erst den Start' : 'Erst Station ' + nr(k - 1)));
+        knopf.disabled = !frei(k);
+        knopf.onclick = () => { zeige('lernpfad'); station(k); };
+        return el('li', { class: stand.geschafft.includes(k) ? 'erledigt' : '' },
+          el('span', { class: 'lp-nr' }, s.start ? 'Start' : nr(k)),
+          el('div', {}, el('b', {}, akzent(s.titel)), el('p', {}, akzent(kern))),
+          el('span', { class: 'lp-status' }, stand.geschafft.includes(k) ? '✓ geschafft' : 'offen'), knopf);
+      })));
+  };
+  window.lpUeberblick();
+}
+
+// Legende im Kopf (Lernpfad und Ordnersystem) – je Ansicht die passenden Arten
+{
+  const ausLernpfad = (D.lernpfad?.stationen || []).flatMap(x => (x.schaubild || []).map(k => k.art || 'werkzeug'));
+  LEGENDE.lernpfad = sortiert(ausLernpfad);
+  LEGENDE.ordner = sortiert([...Object.values(HERKUNFT), ...Object.values(ARTVON)]);
+}
+zeige(ansichten.some(a => '#' + a.id === location.hash) ? location.hash.slice(1) : ansichten[0].id);
+// Eigene Ansichten: data-verlinken macht Pfade und Begriffe klickbar (springen ins Ordnersystem)
+for (const n of document.querySelectorAll('[data-verlinken]')) linkeIn(n);
+</script>
+</body>
+</html>

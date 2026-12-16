@@ -1,0 +1,6 @@
+{
+  "hinweis": "Startordner: Material, Regeln und die Ergebnisse von gestern liegen bereit. {{WAS DU HEUTE BAUST}} baust du heute selbst – am Abend sieht dein Ordner aus wie die Lösung.",
+  "bauen": [
+    {"pfad": ".claude/agents/", "wann": "{{ÜBUNG UND FOLIE}}"}
+  ]
+}

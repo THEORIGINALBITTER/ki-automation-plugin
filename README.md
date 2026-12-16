@@ -53,7 +53,11 @@ Bei der ersten Nutzung fragt Claude, ob es das Werkzeug benutzen darf – „Erl
 
 Der Server liest nur. Er schreibt nur beim Holen – in einen neuen, leeren Ordner, den du nennst. Nichts wird überschrieben oder gesendet.
 
-## Für die Akademie
+## Für Dozentinnen, Dozenten und die Akademie
+
+**Dozentinnen und Dozenten des Kurses:** Plugin `ki-projektmanager-dozent` – derselbe Ablauf wie im Original auf dem eigenen GitHub, einrichten mit `/kurs-einrichten`.
+
+**Ausführliche Anleitung: [AKADEMIE.md](AKADEMIE.md)**. Dort steht, wie man den Kursinhalt ansieht, eigene Tage aus der Vorlage baut und ein eigenes Kurs-Plugin anlegt.
 
 ```bash
 claude plugin install ki-akademie-vorlage@ki-automation-kurs

@@ -1,0 +1,215 @@
+<section class="ansicht" id="rollen" data-titel="Rollen und Rechte" hidden>
+  <div data-verlinken>
+  <h2>Was ist eine <em>Rolle</em>?</h2>
+  <p>Eine Rolle besteht nicht nur aus Rechten. Zuerst kommt die Aufgabe, dann die Rechte.</p>
+  <div class="paar">
+    <div class="karte"><h3 style="margin-top:0">1 · Aufgabe</h3><p>Wer macht was? Eingang sortiert, Macher schreibt, Prüfer prüft.</p></div>
+    <div class="karte"><h3 style="margin-top:0">2 · Rechte und Zugriffe</h3><p>Sie folgen aus der Aufgabe. Ein Agent bekommt nur, was er für seine Aufgabe braucht. Der Prüfer liest nur, er ändert nichts.</p></div>
+  </div>
+  <p class="leise" style="margin-top:8px">Auf den Folien heißt das „Rollen schneiden“. Gemeint ist: Rollen festlegen.</p>
+  </div>
+
+  <div data-verlinken>
+  <h2>Steckbrief eines <em>Agenten</em></h2>
+  <p><b>Jeder Agent bekommt seinen eigenen Steckbrief.</b> Drei Agenten im Team heißt: drei Steckbriefe. Der Steckbrief sagt, welche Aufgabe der Agent hat und welche Rechte er dafür bekommt.</p>
+  <p>Im Ordner liegt er an zwei Stellen: zuerst geplant auf Papier, dann eingebaut als Agent.</p>
+  <div class="sb-weg">
+    <div class="karte"><h3 style="margin-top:0">1 · Planen</h3>
+      <p>Eine Datei je Team, darin eine <b>Spalte je Agent</b>:</p>
+      <table class="sb-mini"><tr><th>Feld</th><th>Eingang</th><th>Antwort</th><th>Prüfer</th></tr><tr><td>Titel</td><td>…</td><td>…</td><td>…</td></tr><tr><td>Beschreibung</td><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td></tr></table>
+      <p class="leise">Beispiel: team-steckbrief/beispiel-kundenservice.md · Vorlage: team-steckbrief/vorlage.md · eure Gruppe: z. B. team-steckbrief/qm.md</p></div>
+    <div class="sb-pfeil" aria-hidden="true">→</div>
+    <div class="karte"><h3 style="margin-top:0">2 · Einbauen</h3>
+      <p>Jede Spalte wird eine <b>eigene Agent-Datei</b>:</p>
+      <ul class="sb-liste">
+        <li>Spalte Eingang → .claude/agents/eingangs-agent.md</li>
+        <li>Spalte Antwort → .claude/agents/antwort-agent.md</li>
+        <li>Spalte Prüfer → .claude/agents/pruef-agent.md</li>
+      </ul>
+      <p class="leise">Klick auf einen Pfad: Das Ordnersystem zeigt die Datei.</p></div>
+  </div>
+
+  <h3>Wo landet welches Feld in der Agent-Datei?</h3>
+  <div class="rahmen" style="margin-top:12px;overflow-x:auto"><table>
+    <tr><th>Feld im Steckbrief</th><th>In .claude/agents/pruef-agent.md</th></tr>
+    <tr><td>Titel</td><td><code>name: pruef-agent</code></td></tr>
+    <tr><td>Beschreibung</td><td><code>description: Prüf-Agent Kundenservice. Prüft Antwortentwürfe … Ändert nichts und sendet nie.</code></td></tr>
+    <tr><td>Anweisungen</td><td>Der Text unter dem Kopf: „Du bist der Prüf-Agent …“, Schritte 1, 2, 3</td></tr>
+    <tr><td>Skills</td><td>Werden im Ablauf genutzt, z. B. .claude/skills/macher-pruefer/SKILL.md</td></tr>
+    <tr><td>Werkzeuge</td><td><code>tools: Read</code></td></tr>
+    <tr><td>Rechte</td><td><code>tools:</code> = was er hat; die Stufe (erlauben, fragen, blockiert) steht in .claude/settings.json – siehe unten</td></tr>
+  </table></div>
+  <p style="margin-top:16px">Die sechs Felder im Einzelnen:</p>
+  </div>
+  <div class="raster">
+    <div class="karte"><h3 style="margin-top:0">Titel</h3><p>Kurz, was er ist: „Eingangs-Agent Kundenservice“.</p></div>
+    <div class="karte"><h3 style="margin-top:0">Beschreibung</h3><p>Wofür er zuständig ist. Danach bekommt er Arbeit zugeteilt.</p></div>
+    <div class="karte"><h3 style="margin-top:0">Anweisungen</h3><p>Dauerhafte Regeln in der Anweisungsdatei AGENTS.md.</p></div>
+    <div class="karte"><h3 style="margin-top:0">Skills</h3><p>Deine Skills aus Woche 1 wiederverwenden, nicht neu bauen.</p></div>
+    <div class="karte"><h3 style="margin-top:0">Werkzeuge</h3><p>Nur die MCP-Verbindungen, die seine Rolle braucht.</p></div>
+    <div class="karte"><h3 style="margin-top:0">Rechte</h3><p>So wenig wie nötig: lesen ja, senden nein.</p></div>
+  </div>
+
+  <h2>Die <em>Beschreibung</em>: vage oder treffend?</h2>
+  <div class="rahmen" style="margin-top:12px;overflow-x:auto"><table>
+    <tr><th>Rolle</th><th>Vage</th><th>Treffend</th></tr>
+    <tr><td>Eingang</td><td class="leise">Hilft beim Kundenservice.</td><td>Sortiert neue Kundenmails, gibt JSON nach Feldliste zurück.</td></tr>
+    <tr><td>Antwort</td><td class="leise">Schreibt Texte.</td><td>Schreibt Antwortentwürfe aus dem JSON. Sendet nie.</td></tr>
+    <tr><td>Prüfung</td><td class="leise">Kontrolliert alles.</td><td>Prüft Entwürfe gegen die Prüfliste. Ändert nichts.</td></tr>
+  </table></div>
+  <p class="leise" style="margin-top:8px">Gute Beschreibung: was er tut, wann, und was er nie tut. Höchstens 200 Zeichen.</p>
+
+  <h2>Rechte je <em>Rolle</em></h2>
+  <div class="rahmen" style="margin-top:12px;overflow-x:auto"><table>
+    <tr><th>Rolle</th><th>Darf</th><th>Darf nicht</th></tr>
+    <tr><td>Eingang</td><td>Postfach lesen, JSON schreiben</td><td>Antworten, senden, löschen</td></tr>
+    <tr><td>Antwort</td><td>JSON lesen, Entwurf schreiben</td><td>Senden, Kundendaten ändern</td></tr>
+    <tr><td>Prüfung</td><td>Entwurf und Prüfliste lesen</td><td>Entwurf ändern, senden</td></tr>
+    <tr><td><b>Du</b></td><td>Lesen, freigeben, senden</td><td>Blind durchwinken</td></tr>
+  </table></div>
+  <p class="merksatz">Minimalprinzip: Der Monteur bekommt den Kellerschlüssel, nicht den Tresor.</p>
+
+  <div data-verlinken>
+  <h2>Rechte <em>vergeben</em>: drei Stufen</h2>
+  <p>Wie an Tag 7: Für jedes Werkzeug gibt es drei Stufen. Frag dich immer: Was ist das Schlimmste, das passieren kann?</p>
+  <div class="raster" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div class="karte"><h3 style="margin-top:0">Immer erlauben</h3><p>Claude darf es ohne Rückfrage.</p><p class="leise">Für Werkzeuge, die nur lesen.</p><code>"allow"</code></div>
+    <div class="karte"><h3 style="margin-top:0">Immer fragen</h3><p>Claude zeigt erst, was es tun will. Du sagst Ja oder Nein.</p><p class="leise">Für alles, was schreibt oder ändert.</p><code>"ask"</code></div>
+    <div class="karte" style="outline:2px solid var(--akzent)"><h3 style="margin-top:0">Blockiert</h3><p>Claude darf es gar nicht.</p><p class="leise">Für alles, was sendet, veröffentlicht, löscht – oder was niemand braucht.</p><code>"deny"</code></div>
+  </div>
+
+  <h2>Üben: Welche <em>Stufe</em> passt?</h2>
+  <p class="leise">Die Werkzeuge kommen aus unserem Lindgrün-Server (teams/mcp/lindgruen_mcp.py). Nach der richtigen Wahl siehst du, wo es eingetragen wird.</p>
+  <div class="karte" id="rv-werke"></div>
+
+  <h2>Wo trägst du das ein? <em>tools:</em> oder settings.json?</h2>
+  <div class="paar">
+    <section class="karte"><h3 style="margin-top:0">1. tools: im Agenten-Steckbrief</h3>
+      <p><b>Welche</b> Werkzeuge hat der Agent überhaupt? Was hier nicht steht, kann er nicht benutzen – egal, was in settings.json steht.</p>
+      <pre>---
+name: qm-agent
+tools: Read, mcp__lindgruen__reklamationen_lesen, mcp__lindgruen__reklamation_eintragen
+---</pre>
+      <p class="leise">Datei: teams/qm/.claude/agents/qm-agent.md</p></section>
+    <section class="karte"><h3 style="margin-top:0">2. Stufe in settings.json</h3>
+      <p><b>Wie</b> darf er es benutzen? Hier stehen die drei Stufen als Listen.</p>
+      <pre>"permissions": {
+  "allow": ["mcp__lindgruen__reklamationen_lesen"],
+  "ask":   ["mcp__lindgruen__reklamation_eintragen"],
+  "deny":  ["mcp__lindgruen__mail_senden", "Bash"]
+}</pre>
+      <p class="leise">Datei: teams/qm/.claude/settings.json – gilt für alle im Ordner.</p></section>
+  </div>
+  <p style="margin-top:12px"><b>Merke:</b> In <code>tools:</code> steht <b>was</b> – die Stufe steht nicht dort. Ein Werkzeug, das in <code>tools:</code> fehlt, ist für diesen Agenten so gut wie blockiert. Am sichersten ist der dritte Weg: Was der Server gar nicht anbietet, gibt es nicht (mail_senden hat bei uns kein Team).</p>
+
+  <h2>Wer heißt wie? <em>Werkzeug</em>, Agent, Skill</h2>
+  <p>Die Namen in <code>"allow"</code>, <code>"ask"</code> und <code>"deny"</code> sind <b>nicht</b> die Namen der Agenten oder Skills. In den Rechte-Listen stehen nur <b>Werkzeuge</b>.</p>
+  <div class="rahmen" style="margin-top:12px;overflow-x:auto"><table>
+    <tr><th>Was</th><th>Name (Beispiel)</th><th>Woher kommt der Name?</th><th>In allow / ask / deny?</th><th>So benutzt du es</th></tr>
+    <tr><td><b>Werkzeug vom MCP-Server</b></td><td><code>mcp__lindgruen__reklamationen_lesen</code></td><td><code>mcp__</code> + Servername aus teams/qm/.mcp.json + Werkzeug aus teams/mcp/lindgruen_mcp.py</td><td><b>Ja</b> – und in <code>tools:</code></td><td>Claude ruft es selbst auf</td></tr>
+    <tr><td><b>Eingebautes Werkzeug</b></td><td><code>Read</code>, <code>Bash</code></td><td>Kommt mit Claude Code</td><td><b>Ja</b> – z. B. Bash in deny</td><td>Claude ruft es selbst auf</td></tr>
+    <tr><td><b>Agent</b></td><td><code>pruef-agent</code></td><td><code>name:</code> in .claude/agents/pruef-agent.md</td><td>Nein</td><td>„Lass den pruef-agent den Entwurf prüfen.“</td></tr>
+    <tr><td><b>Skill</b></td><td><code>macher-pruefer</code></td><td><code>name:</code> in .claude/skills/macher-pruefer/SKILL.md</td><td>Nein</td><td><code>/macher-pruefer raddatz</code></td></tr>
+  </table></div>
+  <p style="margin-top:12px"><b>So hängt es zusammen:</b> Der <b>Skill</b> sagt, welcher <b>Agent</b> wann dran ist. Der Agent hat in <code>tools:</code> seine <b>Werkzeuge</b>. Und settings.json legt für jedes Werkzeug die Stufe fest.</p>
+  </div>
+
+  <h2>Euer <em>Rechte-Steckbrief</em> – mit fertigem Code</h2>
+  <div class="paar">
+    <section class="karte" id="rv-form"></section>
+    <section class="karte"><h3 style="margin-top:0">Fertig zum Kopieren</h3>
+      <pre id="rv-text"></pre><button type="button" id="rv-kopie">Text kopieren</button> <span class="leise" id="rv-ok" role="status"></span></section>
+  </div>
+  <p class="merksatz">So wenig Rechte wie möglich, so viel wie nötig.</p>
+  <style>
+    #rv-werke .werk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1.6fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linie)}
+    #rv-werke .werk:last-child{border-bottom:0}#rv-werke code{font-size:12px}
+    #rv-werke .gut{color:light-dark(#1b7f3b,#5fd38a)}#rv-werke .hoch{color:light-dark(#b3261e,#ff8a80)}
+    #rv-werke .ziel{display:block;margin-top:4px;color:var(--leise)}
+    #rv-form label{display:block;font-weight:600;margin-top:10px}#rv-form label:first-child{margin-top:0}
+    #rv-form select,#rv-form textarea{display:block;width:100%;margin-top:4px;font:inherit}
+    #rv-form .stufe{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px;align-items:center;font-weight:400;margin-top:6px}
+    @media(max-width:700px){#rv-werke .werk{grid-template-columns:1fr}}
+  </style>
+  <script>
+  (() => {
+    const q = id => document.getElementById(id);
+    const mk = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const STUFEN = [['', 'Stufe wählen'], ['allow', 'Immer erlauben'], ['ask', 'Immer fragen'], ['deny', 'Blockiert']];
+    const ZIEL = { allow: 'settings.json → "allow"', ask: 'settings.json → "ask"', deny: 'settings.json → "deny" und nicht in tools:' };
+    // Übung: Werkzeug, richtige Stufe, Begründung (aus unserem Lindgrün-Server)
+    [['Reklamationen lesen', 'reklamationen_lesen', 'allow', 'Liest nur, ändert nichts.'],
+     ['Reklamation in die Liste eintragen', 'reklamation_eintragen', 'ask', 'Ändert eine Liste, mit der andere arbeiten. Kurz mitlesen.'],
+     ['Angebotsentwurf speichern', 'angebot_entwurf_speichern', 'ask', 'Schreibt eine Datei. Du schaust drauf – gesendet wird damit noch nichts.'],
+     ['Antwort an die Kundin senden', 'mail_senden', 'deny', 'Senden bleibt beim Menschen. Kein Team hat dieses Werkzeug.'],
+     ['Stellenanzeige veröffentlichen', 'veroeffentlichen', 'deny', 'Wirkt nach außen. Veröffentlichen machst du selbst.'],
+     ['Befehle im Terminal ausführen', 'Bash', 'deny', 'Braucht kein Team-Agent – damit ginge fast alles auf dem Rechner.']
+    ].forEach(([name, werkzeug, richtig, grund], i) => {
+      const z = mk('div', null, 'werk'), l = mk('label'), s = mk('select'), a = mk('p', 'Erst wählen.', 'leise');
+      l.append(name, mk('br'), mk('code', werkzeug === 'Bash' ? 'Bash' : 'mcp__lindgruen__' + werkzeug));
+      s.id = 'rv-w' + i; l.htmlFor = s.id; a.setAttribute('role', 'status'); a.style.margin = '0';
+      STUFEN.forEach(([v, t]) => { const o = mk('option', t); o.value = v; s.append(o); });
+      s.onchange = () => {
+        if (!s.value) { a.className = 'leise'; a.textContent = 'Erst wählen.'; return; }
+        const ok = s.value === richtig;
+        a.className = ok ? 'gut' : 'hoch';
+        a.textContent = ok ? 'Passt. ' + grund : 'Überlegt noch einmal. ' + (s.value === 'allow' ? 'Hier ändert sich etwas, ohne dass jemand mitliest.' : richtig === 'allow' ? 'Sicher, aber unnötig streng: Es wird nur gelesen.' : richtig === 'deny' ? 'Muss die KI das überhaupt können?' : 'Dann kann das Team das Werkzeug nicht nutzen.');
+        if (ok) a.append(mk('span', 'Eintragen: ' + ZIEL[richtig], 'ziel'));
+      };
+      z.append(l, s, a); q('rv-werke').append(z);
+    });
+    // Steckbrief mit fertigem Code: je Abteilung die Werkzeuge des Servers
+    const TEAMS = { Vertrieb: ['vertrieb', 'anfragen_lesen', 'angebot_entwurf_speichern'], Marketing: ['marketing', 'bewertungen_lesen', 'antwort_entwurf_speichern'],
+                    Personal: ['personal', 'stellen_lesen', 'anzeige_entwurf_speichern'], QM: ['qm', 'reklamationen_lesen', 'reklamation_eintragen'] };
+    const form = q('rv-form'), f = {};
+    const feld = (key, titel, el) => { const l = mk('label', titel); l.append(el); form.append(l); f[key] = el; el.oninput = el.onchange = text; return el; };
+    const abt = mk('select'); Object.keys(TEAMS).forEach(t => abt.append(mk('option', t)));
+    feld('abt', 'Abteilung', abt);
+    const box = mk('div'); const lb = mk('label', 'Werkzeuge und Stufe'); lb.append(box); form.append(lb);
+    feld('frei', 'Wer gibt frei, bevor etwas rausgeht?', Object.assign(mk('textarea'), { rows: 2 }));
+    feld('schlimm', 'Was wäre das Schlimmste ohne Freigabe?', Object.assign(mk('textarea'), { rows: 2 }));
+    let stufen = {};
+    function werkzeuge() {
+      const [, lesen, schreiben] = TEAMS[abt.value];
+      box.replaceChildren(); stufen = {};
+      [lesen, schreiben, 'mail_senden', 'veroeffentlichen'].forEach(w => {
+        const r = mk('span', null, 'stufe'), s = mk('select');
+        STUFEN.forEach(([v, t]) => { const o = mk('option', t); o.value = v; s.append(o); });
+        s.onchange = text; stufen[w] = s; r.append(mk('code', w), s); box.append(r);
+      });
+    }
+    function text() {
+      if (this === abt) werkzeuge();
+      const [ordner] = TEAMS[abt.value], voll = w => 'mcp__lindgruen__' + w;
+      const liste = st => Object.entries(stufen).filter(([, s]) => s.value === st).map(([w]) => voll(w));
+      const offen = Object.entries(stufen).filter(([, s]) => !s.value).map(([w]) => w);
+      const tools = ['Read', ...liste('allow'), ...liste('ask')];
+      const json = arr => '[' + arr.map(x => '"' + x + '"').join(', ') + ']';
+      q('rv-text').textContent =
+`Rechte-Steckbrief · ${abt.value}
+
+Freigabe durch: ${f.frei.value || '…'}
+Das Schlimmste ohne Freigabe: ${f.schlimm.value || '…'}
+${offen.length ? '\nNoch ohne Stufe: ' + offen.join(', ') + '\n' : ''}
+── teams/${ordner}/.claude/agents/${ordner}-agent.md ──
+tools: ${tools.join(', ')}
+
+── teams/${ordner}/.claude/settings.json ──
+"permissions": {
+  "allow": ${json(liste('allow'))},
+  "ask":   ${json(liste('ask'))},
+  "deny":  ${json([...liste('deny'), 'Bash', 'WebFetch'])}
+}`;
+    }
+    werkzeuge(); text();
+    q('rv-kopie').onclick = () => navigator.clipboard?.writeText(q('rv-text').textContent).then(() => { q('rv-ok').textContent = 'Kopiert.'; }, () => { q('rv-ok').textContent = 'Kopieren ging nicht – Text markieren und kopieren.'; });
+  })();
+  </script>
+<style>
+  .sb-weg{display:flex;gap:16px;align-items:stretch;flex-wrap:wrap;margin-top:16px}
+  .sb-weg>.karte{flex:1 1 320px}
+  .sb-pfeil{align-self:center;font-size:28px;color:var(--akzent)}
+  .sb-mini{margin:8px 0;font-size:13px}.sb-mini th,.sb-mini td{padding:3px 8px}
+  .sb-liste{margin:8px 0 0;padding-left:1.2em}.sb-liste li{margin:6px 0}
+</style>
+</section>

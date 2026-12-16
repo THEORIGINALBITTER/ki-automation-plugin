@@ -20,6 +20,24 @@ html{scroll-padding-top:110px;overflow-anchor:none}
 .ansicht>h2,.ansicht>[data-verlinken]>h2{margin:56px 0 10px}.ansicht>h2:first-child,.ansicht>[data-verlinken]:first-child>h2:first-child{margin-top:0}
 :is(.ansicht,.ansicht>[data-verlinken])>p{margin-top:12px;max-width:62em}:is(.ansicht,.ansicht>[data-verlinken])>h2+p{margin-top:0}
 :is(.ansicht,.ansicht>[data-verlinken])>h3{margin-top:32px}
+/* Tab „Vom Vortag“ (bauen.py, dashboard/vom-vortag/) */
+.vortag-teil>h2{margin:56px 0 10px}.vortag-teil>h2:first-child{margin-top:32px}.vortag-teil>p{margin-top:12px;max-width:62em}.vortag-teil>h2+p{margin-top:0}.vortag-teil>h3{margin-top:32px}
+.vortag-links a{color:var(--akzent,inherit)}.vortag-nav{margin-bottom:32px}
+/* Arbeitsblatt „Freies Projekt“ (bauen.py hängt es an jeden Praxis-Tab); Grundstil der Arbeitsblätter */
+#ab-frei.arbeitsblatt{background:var(--flaeche);border-radius:14px;padding:28px 32px;margin-top:40px}
+#ab-frei>h2{margin:10px 0 6px}#ab-frei>h3{margin-top:26px}#ab-frei>ul{margin:8px 0 0;padding-left:1.3em}#ab-frei>ul li{margin:6px 0}
+#ab-frei .ab-kopf{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--leise);font-size:14px;border-bottom:1px solid var(--linie);padding-bottom:8px}
+#ab-frei .ab-schritte{padding-left:1.3em;margin:8px 0 0}#ab-frei .ab-schritte li{margin:8px 0}#ab-frei .ab-schritte .haken{float:right;font-size:18px;color:var(--leise);margin-left:12px}
+#ab-frei .ab-tabelle{margin-top:12px;border:1px solid var(--linie)}#ab-frei .ab-tabelle th,#ab-frei .ab-tabelle td{border:1px solid var(--linie);padding:8px 10px;vertical-align:top}
+#ab-frei .ab-tabelle td[contenteditable]{min-width:60px;height:46px;background:var(--bg)}
+#ab-frei .feld{display:inline-block;min-width:16em;border-bottom:1px solid var(--ink);min-height:1.3em;vertical-align:bottom;padding:0 4px}
+#ab-frei .feld.kurz{min-width:10em}#ab-frei .feld.lang{min-width:100%;display:block;min-height:2.6em}#ab-frei .ab-zeilen p{margin-top:12px}
+@media print{
+  body.druck-frei #praxis .arbeitsblatt:not(#ab-frei){display:none!important}
+  body[class*="druck-"]:not(.druck-frei) #ab-frei{display:none!important}
+  body.druck-frei #ab-frei{break-before:auto!important;background:#fff;padding:0;margin:0}
+  #ab-frei .ab-tabelle td[contenteditable]{background:#fff;height:52px}#ab-frei li{break-inside:avoid}
+}
 .karte p+p,.karte p+pre,.karte pre+p,.karte ul+p,.karte p+ul{margin-top:10px}.karte li+li{margin-top:6px}
 .ansicht td,.ansicht th{line-height:1.45}
 h1{font-size:30px;line-height:1.1;margin:0 0 4px;font-weight:500;letter-spacing:-.03em}

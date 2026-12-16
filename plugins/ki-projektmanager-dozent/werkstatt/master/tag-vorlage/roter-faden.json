@@ -1,0 +1,15 @@
+{
+  "vortag": "{{NN-1}}",
+  "vortag_thema": "{{Thema des Vortags in einem Satz}}",
+  "heute": "{{Was heute dazukommt, ein Satz}}",
+  "morgen": "{{Was morgen kommt, aus der Zusammenfassungsfolie}}",
+  "kette": [
+    {"tag": "{{NN-2}}", "baustein": "{{Baustein}}"},
+    {"tag": "{{NN-1}}", "baustein": "{{Baustein}}"},
+    {"tag": "{{NN}}", "baustein": "{{Baustein heute}}"},
+    {"tag": "{{NN+1}}", "baustein": "{{Baustein morgen}}"}
+  ],
+  "bruecken": [
+    {"datei": "vom-vortag/{{pfad}}", "gestern": "{{wofür gestern}}", "heute": "{{wofür heute}}"}
+  ]
+}

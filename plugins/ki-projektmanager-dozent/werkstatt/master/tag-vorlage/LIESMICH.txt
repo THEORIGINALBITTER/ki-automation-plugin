@@ -1,0 +1,23 @@
+Tag {{NN}} - {{THEMA}}
+
+So startest du:
+
+1. ZIP zuerst entpacken.
+   Windows: Rechtsklick auf die ZIP, dann "Alle extrahieren".
+   Mac: Doppelklick auf die ZIP.
+2. Den Ordner "{{ORDNERNAME}}" öffnen.
+3. Doppelklick auf index.html. Das Dashboard öffnet sich im Browser.
+
+Oben auf der Seite gibt es diese Ansichten:
+- Tag auf einen Blick: Agenda, Tagesablauf, Übungen
+- Folien: alle Folien des Tages
+{{TAGESEIGENE ANSICHTEN}}
+- Selbsttest: die Abfragen aus dem Unterricht
+- Heute gelernt
+- Ordnersystem: wo was liegt
+
+Dashboard neu bauen (nur nötig, wenn du Dateien änderst, braucht Python 3):
+Windows: Doppelklick auf start-windows.bat
+Mac:     Doppelklick auf start-mac.command
+
+Alle Firmen, Personen und Daten sind erfunden.

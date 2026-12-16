@@ -1,0 +1,9 @@
+Frage: Wie steht es 2026 um unbesetzte Ausbildungsplätze als Anlagenmechaniker:in SHK?
+Zweck: Vorlage für die Abteilung Personal der Lindgrün Haustechnik GmbH (fiktiv)
+Stand und Region: 2026, Deutschland
+Quellen: Bundesagentur für Arbeit, BIBB, Statistisches Bundesamt, ZVSHK
+Ausschlüsse: Werbung ohne Autor, älter als 2024 (Gesetze: geltende Fassung)
+Ausgabe: nur eine JSON-Liste, je Aussage ein Eintrag:
+  aussage, quelle (Link), stand, geprueft
+Setze geprueft immer auf null.
+Was du nicht belegen kannst, lässt du weg.

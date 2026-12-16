@@ -1,0 +1,68 @@
+<section class="ansicht" data-in="gelernt" data-verlinken data-legende="mensch agent skill werkzeug programm datei regel" hidden>
+  <h2>Das <em>Gesamtbild</em>: Wie alles ineinandergreift</h2>
+  <p>Heute hast du drei Ebenen gebaut. Oben läuft die Arbeit, in der Mitte stehen die Regeln, unten bekommt jedes Team seine Werkzeuge. Klick auf einen Pfad: Das Ordnersystem zeigt die Datei.</p>
+
+  <h3 class="gb-ebene"><span>1</span> Der Ablauf – eine Kundenmail läuft durch das Team</h3>
+  <p class="leise">Gesteuert vom Skill .claude/skills/macher-pruefer/SKILL.md · Aufruf: <code>/macher-pruefer raddatz</code></p>
+  <div class="schaubild gb-reihe">
+    <div class="kasten art-mensch weiter"><span class="marke">Du</span><h3>Auftrag</h3><code>postfach/raddatz.txt</code><p>„Bearbeite die Mail von Frau Raddatz.“</p></div>
+    <div class="kasten art-agent weiter"><span class="marke">Agent</span><h3>Eingangs-Agent</h3><code>.claude/agents/eingangs-agent.md</code><p>Sortiert die Mail.</p></div>
+    <div class="kasten art-datei weiter"><span class="marke">Datei</span><h3>Übergabe als JSON</h3><code>uebergabe/raddatz.json</code><p>Was fehlt, ist null.</p></div>
+    <div class="kasten art-agent weiter"><span class="marke">Agent</span><h3>Macher</h3><code>.claude/agents/antwort-agent.md</code><p>Schreibt den Entwurf. Sendet nie.</p></div>
+    <div class="kasten art-datei"><span class="marke">Datei</span><h3>Entwurf</h3><code>entwuerfe/raddatz-runde1.txt</code><p>Runde 1, 2, höchstens 3.</p></div>
+  </div>
+  <p class="gb-weiter" aria-hidden="true">↓ weiter</p>
+  <div class="schaubild gb-reihe">
+    <div class="kasten art-agent weiter"><span class="marke">Agent</span><h3>Prüfer</h3><code>.claude/agents/pruef-agent.md</code><p>Prüft gegen die Prüfliste. Ändert nichts.</p></div>
+    <div class="kasten art-datei weiter"><span class="marke">Datei</span><h3>Prüfung</h3><code>pruefung/raddatz-runde1.json</code><p>Nur <code>ok</code> und <code>maengel</code>.</p></div>
+    <div class="kasten art-regel weiter"><span class="marke">Regel</span><h3>Schleife</h3><p><code>ok: false</code> → Mängel zurück an den Macher. Höchstens drei Runden.</p></div>
+    <div class="kasten art-mensch weiter"><span class="marke">Du</span><h3>Freigabe</h3><p>Du liest den Entwurf und entscheidest. Gesendet wird nur nach deinem Ja.</p></div>
+    <div class="kasten art-datei"><span class="marke">Datei</span><h3>Protokoll</h3><code>protokoll/raddatz-beispiel.md</code><p>Jede Runde festgehalten.</p></div>
+  </div>
+
+  <h3 class="gb-ebene"><span>2</span> Die Regeln – daran halten sich alle</h3>
+  <div class="raster gb-regeln">
+    <div class="kasten art-regel"><span class="marke">Regel</span><h3>Projekt-Regeln</h3><code>CLAUDE.md</code><p>Nichts erfinden, nichts senden ohne Ja.</p></div>
+    <div class="kasten art-regel"><span class="marke">Regel</span><h3>Feldliste</h3><code>feldliste-uebergabe.md</code><p>Welche Felder die Übergabe hat.</p></div>
+    <div class="kasten art-regel"><span class="marke">Regel</span><h3>Prüfliste</h3><code>pruefliste.md</code><p>Vier Stationen, die der Prüfer abhakt.</p></div>
+    <div class="kasten art-datei"><span class="marke">Datei</span><h3>Steckbrief</h3><code>team-steckbrief/vorlage.md</code><p>Je Agent: Aufgabe, dann Rechte.</p></div>
+    <div class="kasten art-skill"><span class="marke">Skill</span><h3>Ablauf</h3><code>.claude/skills/macher-pruefer/SKILL.md</code><p>Wer wann dran ist.</p></div>
+  </div>
+
+  <h3 class="gb-ebene"><span>3</span> Die Teams – jedes bekommt nur seine Werkzeuge</h3>
+  <p class="leise">Beispiel QM. Vertrieb, Marketing und Personal sind gleich gebaut: teams/vertrieb/, teams/marketing/, teams/personal/</p>
+  <div class="schaubild gb-reihe">
+    <div class="kasten art-datei weiter"><span class="marke">Datei</span><h3>Anschluss</h3><code>teams/qm/.mcp.json</code><p><code>LINDGRUEN_TEAM</code> = qm</p></div>
+    <div class="kasten art-programm weiter"><span class="marke">Programm</span><h3>MCP-Server</h3><code>teams/mcp/lindgruen_mcp.py</code><p>Gibt nur die Werkzeuge dieses Teams heraus.</p></div>
+    <div class="kasten art-werkzeug weiter"><span class="marke">Werkzeug</span><h3>Werkzeuge</h3><code>mcp__lindgruen__reklamationen_lesen</code><p>Liest aus teams/daten/</p></div>
+    <div class="kasten art-regel weiter"><span class="marke">Regel</span><h3>Rechte</h3><code>teams/qm/.claude/settings.json</code><p>Lesen erlaubt, schreiben fragen, senden blockiert.</p></div>
+    <div class="kasten art-agent"><span class="marke">Agent</span><h3>Team-Agent</h3><code>teams/qm/.claude/agents/qm-agent.md</code><p><code>tools:</code> nur, was die Rolle braucht.</p></div>
+  </div>
+
+  <div class="paar gb-greift">
+    <div class="karte"><h3 style="margin-top:0">Was greift wie?</h3>
+      <ul>
+        <li>Der <b>Skill</b> sagt, wer wann dran ist. Die <b>Agenten</b> machen die Arbeit.</li>
+        <li>Agenten reden nicht frei miteinander: Sie geben sich <b>Dateien</b> weiter – JSON, Entwurf, Prüfung.</li>
+        <li>Die <b>Regeln</b> legen fest, was in den Dateien stehen darf und was geprüft wird.</li>
+        <li>Über <b>MCP</b> bekommt jedes Team nur seine Werkzeuge, die <b>Rechte</b> legen die Stufe fest.</li>
+        <li>Am Ende entscheidest <b>du</b>.</li>
+      </ul></div>
+    <div class="karte"><h3 style="margin-top:0">Drei Stellen begrenzen die Werkzeuge</h3>
+      <ol>
+        <li>Server: teams/qm/.mcp.json mit <code>LINDGRUEN_TEAM</code></li>
+        <li>Ordner: teams/qm/.claude/settings.json mit allow, ask, deny</li>
+        <li>Agent: <code>tools:</code> in teams/qm/.claude/agents/qm-agent.md</li>
+      </ol>
+      <p class="leise">Senden und Veröffentlichen hat kein Team.</p></div>
+  </div>
+
+  <style>
+    .gb-ebene{display:flex;align-items:center;gap:10px;margin-top:40px}
+    .gb-ebene>span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--akzent);color:var(--aufakzent);font-size:16px;flex:none}
+    .gb-reihe{margin-top:14px}
+    .gb-weiter{text-align:right;color:var(--akzent);font-weight:600;margin:6px 4% 0 0}
+    .gb-regeln{margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+    .gb-greift{margin-top:32px}.gb-greift li{margin:6px 0}.gb-greift ul,.gb-greift ol{padding-left:1.2em;margin:8px 0 0}
+  </style>
+</section>
