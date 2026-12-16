@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Baut die beiden Plugins des Kurs-Konnektors (Prototyp).
 
-    python3 prototyp/kurs-plugin/bauen.py
+    python3 prototyp/kurs-plugin/bauen.py            # nur bauen
+    python3 prototyp/kurs-plugin/bauen.py --github   # bauen und ins öffentliche Repo ki-automation-plugin laden
 
 Quelle:
   - Kursinhalte nur aus den Student-Paketen   projekttage/tagNN/student/lindgruen-tagNN/
@@ -157,7 +158,7 @@ def plugin_bauen(name, rolle, beschreibung, skills, version, mit_vorlagen, befeh
 def main():
     if PLUGINS.exists():
         shutil.rmtree(PLUGINS)
-    version = f"0.1.{datetime.date.today():%Y%m%d}"
+    version = f"0.1.{datetime.datetime.now():%Y%m%d%H%M}"  # jede Fassung neu, damit Updates ankommen
     tage = plugin_bauen("ki-projektmanager", "teilnehmende",
                         "Kurs KI-Projektmanager für Teilnehmende: Tage, Lernpfad, Folien, Begriffe, Startordner, Lösung nach Freigabe.",
                         ["kurstag"], version, False)
@@ -171,6 +172,16 @@ def main():
           f"Lösung frei: {', '.join(t['nr'] for t in tage if t['loesung']) or 'keine'}")
     print(f"  {PLUGINS / 'ki-projektmanager'}")
     print(f"  {PLUGINS / 'ki-akademie-vorlage'}")
+    if "--github" in sys.argv:
+        import subprocess
+        git = ["git", "-C", str(HIER), "-c", f"user.name={KONTO}", "-c", f"user.email={KONTO}@users.noreply.github.com"]
+        subprocess.run(git + ["add", "-A"], check=True)
+        if subprocess.run(git + ["diff", "--cached", "--quiet"]).returncode == 0:
+            print("GitHub: nichts Neues.")
+            return
+        subprocess.run(git + ["commit", "-q", "-m", f"Kursdaten {version} (Tage {', '.join(t['nr'] for t in tage)})"], check=True)
+        subprocess.run(git + ["push", "-q"], check=True)
+        print(f"GitHub: hochgeladen – https://github.com/{KONTO}/ki-automation-plugin")
 
 
 if __name__ == "__main__":
