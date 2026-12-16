@@ -1,0 +1,26 @@
+{
+  "name": "ki-automation-kurs",
+  "owner": {
+    "name": "Kurs KI-Projektmanager (Futureway KI Akademie)"
+  },
+  "metadata": {
+    "description": "Kursinhalte KI-Projektmanager als MCP-Konnektor: Teilnehmende lesen die Tage, die Akademie nutzt die Vorlagen. Prototyp."
+  },
+  "plugins": [
+    {
+      "name": "ki-projektmanager",
+      "source": "./plugins/ki-projektmanager",
+      "description": "Für Teilnehmende: Kurstage, Lernpfad, Folien, Begriffe, Startordner und – nach Freigabe – die Lösung. Liest nur."
+    },
+    {
+      "name": "ki-projektmanager-windows",
+      "source": "./plugins/ki-projektmanager-windows",
+      "description": "Wie ki-projektmanager, aber für Windows (Python von python.org, Start mit py -3)."
+    },
+    {
+      "name": "ki-akademie-vorlage",
+      "source": "./plugins/ki-akademie-vorlage",
+      "description": "Für die Akademie: alles aus dem Teilnehmenden-Plugin plus Tag-Vorlage und Bausteine (z. B. Team-MCP) als Vorlage für eigene Kurse."
+    }
+  ]
+}

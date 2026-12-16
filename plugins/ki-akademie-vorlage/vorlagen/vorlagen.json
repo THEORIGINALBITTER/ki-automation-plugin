@@ -1,0 +1,12 @@
+{
+ "tag-vorlage": {
+  "ordner": "tag-vorlage",
+  "einstieg": "LERNPFAD.md",
+  "beschreibung": "Gerüst eines Projekttags: CLAUDE.md, tag.json, lernpfad.json, start.json, roter-faden.json, Dashboard (bauen.py, seite.html)."
+ },
+ "team-mcp": {
+  "ordner": "team-mcp",
+  "einstieg": "LIESMICH.md",
+  "beschreibung": "Ein MCP-Server, jedes Team sieht nur seine Werkzeuge – mit drei Schutzebenen (Server, settings.json, Agent)."
+ }
+}

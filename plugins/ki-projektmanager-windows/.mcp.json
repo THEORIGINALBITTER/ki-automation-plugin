@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "kurs": {
+      "command": "py",
+      "args": [
+        "-3",
+        "${CLAUDE_PLUGIN_ROOT}/server/kurs_mcp.py"
+      ],
+      "env": {
+        "KURS_ROLLE": "teilnehmende"
+      }
+    }
+  }
+}

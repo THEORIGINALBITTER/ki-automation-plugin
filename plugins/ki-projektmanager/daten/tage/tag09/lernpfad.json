@@ -1,0 +1,546 @@
+{
+ "titel": "Wie steuert ein *Chef-Agent* ein Team?",
+ "einleitung": "Erst der rote Faden von Tag 06 bis heute, dann sechs Stationen: vom passenden Muster über den Chef und seinen Auftrag bis zu Kosten, Fehlern und deiner Freigabe. Jede Station zeigt die echten Dateien aus diesem Ordner. Die nächste Station wird frei, wenn du den Check geschafft hast.",
+ "merksatz": "Der Chef verteilt, sammelt, führt zusammen und hält an – zählen tun die Helfer, freigeben tust du.",
+ "stationen": [
+  {
+   "titel": "Welches *Muster* passt?",
+   "worum": [
+    "Bevor du ein Team baust, wählst du die Form der Zusammenarbeit. Dein Team von gestern (Eingang → Antwort → Prüfer) ist schon eine: eine Kette.",
+    "Kette: einer nach dem anderen. Chef mit Helfern: verschiedene Teilaufgaben, ein Ergebnis. Schwarm: viele gleiche Helfer gleichzeitig. Gegenprüfung: einer schlägt vor, einer widerspricht.",
+    "Du wählst nach der Aufgabe, nicht nach dem Werkzeug – und so einfach wie möglich."
+   ],
+   "schaubild": [
+    {
+     "art": "agent",
+     "titel": "Kette",
+     "datei": ".claude/skills/macher-pruefer/SKILL.md",
+     "text": "Dein Team von Tag 08: /macher-pruefer raddatz."
+    },
+    {
+     "art": "skill",
+     "titel": "Chef mit Helfern",
+     "datei": ".claude/skills/bericht-chef/SKILL.md",
+     "text": "Wochenbericht aus zwei Zahlenquellen."
+    },
+    {
+     "art": "skill",
+     "titel": "Schwarm",
+     "datei": ".claude/skills/schwarm-bewertungen/SKILL.md",
+     "text": "30 Bewertungen in drei Stapeln."
+    },
+    {
+     "art": "agent",
+     "titel": "Gegenprüfung",
+     "datei": ".claude/agents/pruef-agent.md",
+     "text": "Macher und Prüfer von gestern."
+    },
+    {
+     "art": "mensch",
+     "titel": "Du",
+     "text": "Wählst das einfachste Muster, das reicht."
+    }
+   ],
+   "alltag": "Ein Umzug: Für einen Karton reicht eine Person. Für eine Wohnung braucht es jemanden, der sagt, wer Küche, Keller und Bad packt. Und wenn hundert gleiche Bücherkisten zu packen sind, packen vier Leute gleichzeitig – nach derselben Beschriftung.",
+   "ohne": "Für jede Aufgabe gleich ein großes Team mit Chef: mehr Übergaben, mehr Kosten, mehr Stellen, an denen etwas schiefgeht.",
+   "mit": "Erst Kette, dann Chef, Schwarm nur bei viel gleichartiger Arbeit. Jedes Muster passt zu einer Art von Aufgabe.",
+   "folien": [
+    6,
+    7,
+    9,
+    11
+   ],
+   "check": {
+    "frage": "Jede Anfrage wird eingeordnet, beantwortet, geprüft – immer gleich. Welches Muster reicht?",
+    "optionen": [
+     "Kette",
+     "Schwarm mit fünf Helfern",
+     "Chef mit Helfern und Schwarm"
+    ],
+    "richtig": 0,
+    "erklaerung": "Gleiche Schritte in gleicher Reihenfolge: Eine Kette ist einfacher, billiger und leichter zu prüfen."
+   },
+   "vertiefung": [
+    {
+     "titel": "Die Muster bei *Lindgrün*",
+     "tabelle": {
+      "kopf": [
+       "Muster",
+       "Wann passt es?",
+       "Beispiel bei Lindgrün"
+      ],
+      "zeilen": [
+       [
+        "Kette",
+        "Schritte immer gleich, nacheinander",
+        "Anfrage einordnen, Antwort entwerfen, prüfen"
+       ],
+       [
+        "Chef mit Helfern",
+        "verschiedene Teilaufgaben, ein Ergebnis",
+        "Wochenbericht aus Service- und Vertriebszahlen"
+       ],
+       [
+        "Schwarm",
+        "viel gleichartige Arbeit, wenig Zeit",
+        "30 Bewertungen in drei Stapeln auswerten"
+       ],
+       [
+        "Gegenprüfung",
+        "Fehler wären teuer oder peinlich",
+        "Angebot: Macher schreibt, Prüfer widerspricht"
+       ]
+      ]
+     }
+    },
+    {
+     "titel": "Und *A2A*?",
+     "text": "A2A (Agent2Agent) ist eine gemeinsame Schnittstelle, über die Agenten auch verschiedener Anbieter miteinander sprechen können. Heute nur als Begriff – gebaut wird damit nichts."
+    }
+   ],
+   "dateien": [
+    ".claude/skills/macher-pruefer/SKILL.md",
+    ".claude/agents/eingangs-agent.md",
+    ".claude/agents/antwort-agent.md",
+    ".claude/agents/pruef-agent.md"
+   ]
+  },
+  {
+   "titel": "Der *Chef-Agent*",
+   "worum": [
+    "Der Chef – Fachwort Orchestrator – verteilt Teilaufgaben an Helfer, sammelt ihre Antworten und führt sie zusammen.",
+    "Er zählt und schreibt nichts selbst ab. Er protokolliert, wer was bekam und lieferte.",
+    "Vor allem, was nach außen geht, hält er an. Freigeben tust du.",
+    "Dein Team von gestern bleibt, wie es ist – der Chef kommt obendrauf und verteilt an Helfer."
+   ],
+   "schaubild": [
+    {
+     "art": "mensch",
+     "titel": "Du",
+     "datei": "chef-auftrag-kw51.md",
+     "text": "Gibst den Auftrag: Wochenbericht KW 51."
+    },
+    {
+     "art": "skill",
+     "titel": "Chef",
+     "datei": ".claude/skills/bericht-chef/SKILL.md",
+     "text": "Deine Sitzung verteilt an zwei Helfer."
+    },
+    {
+     "art": "agent",
+     "titel": "Service-Zahlen",
+     "datei": ".claude/agents/service-zahlen.md",
+     "text": "Zählt daten/service-kw51.json."
+    },
+    {
+     "art": "agent",
+     "titel": "Vertriebs-Zahlen",
+     "datei": ".claude/agents/vertriebs-zahlen.md",
+     "text": "Zählt daten/vertrieb-kw51.json."
+    },
+    {
+     "art": "datei",
+     "titel": "Bericht",
+     "datei": "berichte/wochenbericht-kw51.md",
+     "text": "Entwurf, wartet auf dich."
+    }
+   ],
+   "alltag": "Ein Bauleiter mauert nicht selbst. Er teilt die Gewerke ein, sammelt die Rückmeldungen und unterschreibt erst, wenn alles stimmt – die Abnahme macht trotzdem der Bauherr.",
+   "dateien": [
+    "chef-auftrag-kw51.md",
+    "antworten/service-kw51.json",
+    "antworten/vertrieb-kw51.json",
+    "berichte/wochenbericht-kw51.md"
+   ],
+   "ohne": "Ein Agent liest beide Listen, zählt, schreibt und schickt den Bericht gleich los – keiner sieht, woher eine Zahl kommt.",
+   "mit": "Zwei Helfer zählen je eine Liste, der Chef führt zusammen, nennt je Zahl die Quelle und wartet auf deine Freigabe.",
+   "folien": [
+    13,
+    14,
+    15
+   ],
+   "check": {
+    "frage": "Was macht der Chef-Agent im Wochenbericht selbst?",
+    "optionen": [
+     "Er zählt die Aufträge nach, um sicherzugehen.",
+     "Er verteilt, sammelt, führt zusammen und protokolliert.",
+     "Er sendet den Bericht, sobald beide Antworten da sind."
+    ],
+    "richtig": 1,
+    "erklaerung": "Zählen tun die Helfer. Der Chef verteilt, führt zusammen, schreibt Protokoll – und hält vor der Freigabe an."
+   },
+   "vertiefung": [
+    {
+     "titel": "OpenBot und *Claude Code*",
+     "text": "Die Folien zeigen OpenBot. In Claude Code geht dasselbe so:",
+     "tabelle": {
+      "kopf": [
+       "OpenBot",
+       "Claude Code",
+       "Hier im Ordner"
+      ],
+      "zeilen": [
+       [
+        "Chef-Agent",
+        "Deine Sitzung mit einem Skill",
+        ".claude/skills/bericht-chef/SKILL.md"
+       ],
+       [
+        "Teammate (Helfer)",
+        "Subagent: Datei mit name, description, tools",
+        ".claude/agents/service-zahlen.md"
+       ],
+       [
+        "Titel und Beschreibung",
+        "description: in der Agent-Datei",
+        ".claude/agents/vertriebs-zahlen.md"
+       ],
+       [
+        "Antwort per Nachricht",
+        "Der Subagent gibt sein Ergebnis an die Sitzung zurück",
+        "antworten/"
+       ],
+       [
+        "Freigabe",
+        "Die Sitzung fragt dich im Chat",
+        "berichte/wochenbericht-kw51.md"
+       ],
+       [
+        "Tabellen (Protokoll)",
+        "Eine Datei im Ordner",
+        "protokoll/wochenbericht-kw51.md"
+       ]
+      ]
+     }
+    },
+    {
+     "titel": "Warum ist die *Sitzung* der Chef?",
+     "text": "In Claude Code starten Subagents selbst keine weiteren Subagents. Deshalb verteilt deine Sitzung an die Helfer – der Skill bericht-chef sagt ihr, wie."
+    }
+   ]
+  },
+  {
+   "titel": "Der *Chef-Auftrag*",
+   "worum": [
+    "Der Chef ist nur so gut wie sein Auftrag. Ein Fehler darin kostet bei jedem Helfer mit.",
+    "Sechs Bausteine: Ziel, Wer macht was, Übergabe, Freigabepunkt, Abbruch, Protokoll.",
+    "Lass den Auftrag vor dem Start von Claude prüfen: Welche Angabe fehlt?"
+   ],
+   "schaubild": [
+    {
+     "art": "regel",
+     "titel": "Ziel und Wer",
+     "datei": "chef-auftrag-kw51.md",
+     "text": "Was am Ende vorliegt, je Teilaufgabe ein Helfer."
+    },
+    {
+     "art": "regel",
+     "titel": "Übergabe",
+     "datei": "feldliste-helfer.md",
+     "text": "JSON nach Feldliste, was fehlt, ist null."
+    },
+    {
+     "art": "regel",
+     "titel": "Abbruch",
+     "code": "höchstens 2 Runden",
+     "text": "Dann anhalten und melden."
+    },
+    {
+     "art": "datei",
+     "titel": "Protokoll",
+     "datei": "vorlagen/lauf-protokoll.md",
+     "text": "Wer bekam was, in welcher Runde."
+    },
+    {
+     "art": "mensch",
+     "titel": "Freigabepunkt",
+     "text": "Der Chef hält an und fragt dich."
+    }
+   ],
+   "alltag": "Ein Arbeitsauftrag an drei Monteure: Wenn darauf nicht steht, wer was macht, bis wann und wen man bei Problemen anruft, telefonieren am Ende alle dreimal nach.",
+   "dateien": [
+    "chef-auftrag-kw51.md",
+    "vorlagen/chef-auftrag.md",
+    "feldliste-helfer.md"
+   ],
+   "ohne": "„Mach mal den Wochenbericht.“ Kein Abbruch, keine Freigabe – der Chef schätzt fehlende Zahlen oder wartet ewig.",
+   "mit": "Sechs Bausteine, von Claude auf Lücken geprüft. Jeder Helfer weiß, was er liefern soll, und der Chef weiß, wann er anhält.",
+   "folien": [
+    16,
+    17,
+    18
+   ],
+   "check": {
+    "frage": "Ein Helfer antwortet nicht. Was sollte der Chef tun?",
+    "optionen": [
+     "Die fehlenden Zahlen selbst schätzen",
+     "Einmal nachfragen, dann anhalten und dich fragen",
+     "Weiter warten, bis die Antwort kommt"
+    ],
+    "richtig": 1,
+    "erklaerung": "Nie schätzen, nie endlos warten. Genau das regelt der Baustein Abbruch."
+   },
+   "vertiefung": [
+    {
+     "titel": "Die sechs *Bausteine*",
+     "karten": [
+      {
+       "titel": "Ziel",
+       "text": "Was am Ende vorliegt, z. B. ein Wochenbericht mit höchstens sechs Zeilen."
+      },
+      {
+       "titel": "Wer macht was",
+       "text": "Je Teilaufgabe ein Teammate, mit Namen genannt."
+      },
+      {
+       "titel": "Übergabe",
+       "text": "Antworten als JSON nach Feldliste. Was fehlt, ist null."
+      },
+      {
+       "titel": "Freigabepunkt",
+       "text": "Vor allem, was nach außen geht, hält der Chef an und fragt dich."
+      },
+      {
+       "titel": "Abbruch",
+       "text": "Höchstens zwei Runden je Helfer, dann anhalten und dir melden."
+      },
+      {
+       "titel": "Protokoll",
+       "text": "Wer bekam was, wer lieferte was, in welcher Runde."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Der *Schwarm*",
+   "worum": [
+    "Im Schwarm arbeiten mehrere gleiche Helfer gleichzeitig an gleichartiger Arbeit.",
+    "Alle nutzen dieselbe Feldliste und dieselben Themen-Wörter. Nur so kann der Chef zählen.",
+    "Am Ende prüfst du Stichproben: zwei, drei Bewertungen selbst lesen und mit der Auswertung vergleichen."
+   ],
+   "schaubild": [
+    {
+     "art": "datei",
+     "titel": "30 Bewertungen",
+     "datei": "daten/bewertungen-herbst.json",
+     "text": "In drei Stapel geteilt."
+    },
+    {
+     "art": "agent",
+     "titel": "3 × gleicher Helfer",
+     "datei": ".claude/agents/bewertungs-helfer.md",
+     "text": "Stapel 1–10, 11–20, 21–30 gleichzeitig."
+    },
+    {
+     "art": "regel",
+     "titel": "Gleiche Feldliste",
+     "datei": "feldliste-helfer.md",
+     "text": "stapel, von_bis, anzahl, lob, kritik."
+    },
+    {
+     "art": "skill",
+     "titel": "Chef führt zusammen",
+     "datei": ".claude/skills/schwarm-bewertungen/SKILL.md",
+     "text": "Addiert und zählt."
+    },
+    {
+     "art": "mensch",
+     "titel": "Du",
+     "datei": "schwarm/auswertung-herbst.md",
+     "text": "Stichproben prüfen, dann freigeben."
+    }
+   ],
+   "alltag": "Vier Leute zählen die Inventur in vier Regalreihen gleichzeitig – aber nur, wenn alle dieselbe Zählliste mit denselben Artikelnamen haben, ergibt die Summe am Ende Sinn.",
+   "dateien": [
+    "daten/bewertungen-herbst.json",
+    "schwarm/stapel-1.json",
+    "schwarm/stapel-2.json",
+    "schwarm/stapel-3.json",
+    "schwarm/auswertung-herbst.md"
+   ],
+   "ohne": "Jeder Helfer erfindet eigene Themen: „Rückruf dauert“, „schlecht erreichbar“, „langsam“. Der Chef kann nicht addieren.",
+   "mit": "Gleiche Feldliste, gleiche Wörter: 14 von 30 loben pünktlich und sauber, 9 von 30 kritisieren den Rückruf.",
+   "folien": [
+    8,
+    9
+   ],
+   "check": {
+    "frage": "Was müssen alle Helfer im Schwarm gleich machen, damit der Chef zählen kann?",
+    "optionen": [
+     "Dasselbe Sprachmodell nutzen",
+     "Dieselbe Feldliste mit denselben Themen-Wörtern",
+     "Nacheinander statt gleichzeitig arbeiten"
+    ],
+    "richtig": 1,
+    "erklaerung": "Nur gleiche Felder und gleiche Wörter lassen sich addieren. Das Modell ist egal."
+   }
+  },
+  {
+   "titel": "Token *vervielfachen* sich",
+   "worum": [
+    "Jeder Agent liest in jeder Runde seinen Kontext. Mehr Agenten und mehr Runden heißt mehr Token.",
+    "Faustformel: Agenten × Runden × Kontext je Runde.",
+    "Du schätzt die Kosten, bevor das Team startet – und die Laufzeit: Wer wartet auf wen?"
+   ],
+   "schaubild": [
+    {
+     "art": "agent",
+     "titel": "Agenten",
+     "code": "3",
+     "text": "Chef und zwei Helfer."
+    },
+    {
+     "art": "regel",
+     "titel": "Runden",
+     "code": "× 2",
+     "text": "Höchstens zwei Runden je Helfer."
+    },
+    {
+     "art": "modell",
+     "titel": "Kontext je Runde",
+     "code": "× 10.000",
+     "text": "Angenommen, in Wirklichkeit eher mehr."
+    },
+    {
+     "art": "datei",
+     "titel": "Protokoll",
+     "datei": "vorlagen/kosten-fehler-protokoll.md",
+     "text": "= 60.000 Token – vorher eintragen."
+    }
+   ],
+   "alltag": "Eine Besprechung mit sechs Leuten über eine Stunde kostet sechs Arbeitsstunden, nicht eine. Wer noch zwei weitere einlädt, die nur zuhören, macht sie teurer, nicht besser.",
+   "dateien": [
+    "vorlagen/kosten-fehler-protokoll.md"
+   ],
+   "ohne": "Ein Schwarm aus vier Helfern mit drei Runden „weil es schneller geht“ – am Ende 150.000 Token für eine Aufgabe, die eine Kette erledigt hätte.",
+   "mit": "Vorher rechnen, Runden begrenzen, das einfachste Muster wählen.",
+   "folien": [
+    22
+   ],
+   "check": {
+    "frage": "Chef und zwei Helfer, zwei Runden, je Runde 10.000 Token Kontext. Wie viele Token ungefähr?",
+    "optionen": [
+     "20.000",
+     "60.000",
+     "150.000"
+    ],
+    "richtig": 1,
+    "erklaerung": "3 Agenten × 2 Runden × 10.000 = 60.000. Und weil der Kontext mit jeder Runde wächst, eher mehr."
+   },
+   "vertiefung": [
+    {
+     "titel": "Rechenbeispiele aus Folie 22",
+     "tabelle": {
+      "kopf": [
+       "Aufbau",
+       "Agenten × Runden",
+       "Kontext je Runde",
+       "Token gesamt"
+      ],
+      "zeilen": [
+       [
+        "Ein Agent",
+        "1 × 1",
+        "10.000",
+        "10.000"
+       ],
+       [
+        "Chef und 2 Helfer",
+        "3 × 2",
+        "10.000",
+        "60.000"
+       ],
+       [
+        "Chef und Schwarm aus 4",
+        "5 × 3",
+        "10.000",
+        "150.000"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "titel": "Kontrolle: *du* gibst frei",
+   "worum": [
+    "Vier typische Fehler: Endlosschleife, Stiller Fehler, Stille Post, Doppelte Arbeit.",
+    "Drei Regeln halten das Team im Rahmen: Rundenzähler, Protokoll, deine Freigabe.",
+    "Im Protokoll vergleichst du jede Zahl: Was meldet der Helfer, was steht im Bericht?"
+   ],
+   "schaubild": [
+    {
+     "art": "regel",
+     "titel": "Rundenzähler",
+     "datei": "chef-auftrag-kw51.md",
+     "text": "Stoppt die Endlosschleife."
+    },
+    {
+     "art": "datei",
+     "titel": "Protokoll",
+     "datei": "protokoll/wochenbericht-kw51.md",
+     "text": "Zeigt, wer was lieferte."
+    },
+    {
+     "art": "datei",
+     "titel": "Stille Post",
+     "datei": "protokoll/stille-post-beispiel.md",
+     "text": "Helfer: 2 Reklamationen, Bericht: 0."
+    },
+    {
+     "art": "mensch",
+     "titel": "Du",
+     "datei": "berichte/wochenbericht-kw51.md",
+     "text": "Gibst erst frei, wenn alles stimmt."
+    }
+   ],
+   "alltag": "Beim Kinderspiel Stille Post kommt am Ende etwas anderes an – und keiner weiß, wo es passiert ist. Hätte jedes Kind seinen Satz aufgeschrieben, sähe man es sofort.",
+   "dateien": [
+    "protokoll/wochenbericht-kw51.md",
+    "protokoll/stille-post-beispiel.md",
+    "vorlagen/kosten-fehler-protokoll.md"
+   ],
+   "ohne": "Der Bericht sieht gut aus und geht raus. Dass eine Zahl unterwegs verloren ging, merkt erst die Geschäftsführung.",
+   "mit": "Rundenzähler, Protokoll mit Zahlen-Abgleich, und du gibst frei. Fehler fallen vor der Freigabe auf.",
+   "folien": [
+    23,
+    24,
+    25
+   ],
+   "check": {
+    "frage": "Der Service-Helfer meldet 2 Reklamationen, im Bericht steht 0. Welcher Fehler ist das?",
+    "optionen": [
+     "Endlosschleife",
+     "Stille Post",
+     "Doppelte Arbeit"
+    ],
+    "richtig": 1,
+    "erklaerung": "Bei der Übergabe wurde eine Angabe verändert. Nur das Protokoll zeigt, wo die Zahl verloren ging."
+   },
+   "vertiefung": [
+    {
+     "titel": "Typische *Fehler*",
+     "karten": [
+      {
+       "titel": "Endlosschleife",
+       "text": "Zwei Agenten schieben sich die Aufgabe immer wieder zu."
+      },
+      {
+       "titel": "Stiller Fehler",
+       "text": "Ein Helfer liefert nichts oder Unsinn, und keiner merkt es."
+      },
+      {
+       "titel": "Stille Post",
+       "text": "Bei jeder Übergabe geht eine Angabe verloren oder wird verändert."
+      },
+      {
+       "titel": "Doppelte Arbeit",
+       "text": "Zwei Helfer erledigen dasselbe, die Kosten verdoppeln sich."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

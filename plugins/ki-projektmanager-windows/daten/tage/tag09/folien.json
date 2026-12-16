@@ -1,0 +1,1459 @@
+[
+ {
+  "nr": 1,
+  "typ": "titel",
+  "daten": {
+   "titel": "Orchestrierung und *Swarms*",
+   "zeile": "Modul 1 · Tag 9",
+   "visualisierung": {
+    "form": "schwarm",
+    "mitte": "openbot",
+    "muster": "titel",
+    "symbole": [
+     "claude",
+     "chatgpt",
+     "bot",
+     "search",
+     "file-text",
+     "users"
+    ],
+    "kernlogo": true
+   }
+  }
+ },
+ {
+  "nr": 2,
+  "typ": "aufzaehlung",
+  "daten": {
+   "titel": "Agenda für *heute*",
+   "punkte": [
+    "Du unterscheidest Kette, Chef mit Helfern und Schwarm und wählst das passende Muster.",
+    "Du setzt einen Chef-Agenten ein, der verteilt, zusammenführt und vor der Freigabe anhält.",
+    "Du schätzt Kosten und Fehler eines Teams und begrenzt sie mit Abbruchregeln und Protokoll.",
+    "Ergebnis: Ablaufbild, Testlauf und Kosten- und Fehlerprotokoll deiner Abteilungsgruppe."
+   ],
+   "symbol": "ziel"
+  }
+ },
+ {
+  "nr": 3,
+  "typ": "zeitleiste",
+  "daten": {
+   "titel": "Tagesablauf",
+   "karten": [
+    {
+     "text": "Theorie 1: Muster für Agenten-Teams.",
+     "titel": "09:15"
+    },
+    {
+     "text": "Theorie 2: Der Chef-Agent in OpenBot, live gezeigt.",
+     "titel": "09:45"
+    },
+    {
+     "text": "Pause, 10 Minuten.",
+     "titel": "10:30"
+    },
+    {
+     "text": "Theorie 3: Kosten und Kontrolle, ab 11:10 Basis-Übung.",
+     "titel": "10:40"
+    },
+    {
+     "text": "Mittagspause, ab 13:00 Gruppenarbeit je Abteilung.",
+     "titel": "12:00"
+    },
+    {
+     "text": "Abschluss: Ablaufbilder zeigen, Tagescheck.",
+     "titel": "15:30"
+    }
+   ]
+  }
+ },
+ {
+  "nr": 4,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Woran erkennt dein Agent in OpenBot, welchem *Teammate* er eine Aufgabe gibt?",
+    "rolle": "pruefer",
+    "format": "quiz",
+    "richtig": [
+     0
+    ],
+    "optionen": [
+     "An Titel und Beschreibung des Teammates",
+     "Am Modell, das der Teammate nutzt",
+     "An der Reihenfolge, in der du die Agenten angelegt hast"
+    ],
+    "erklaerung": "Titel und Beschreibung sagen, wer was kann. Darum sind gute Beschreibungen Pflicht."
+   }
+  }
+ },
+ {
+  "nr": 5,
+  "typ": "kapitel",
+  "daten": {
+   "titel": "*Muster*",
+   "nummer": "01",
+   "visualisierung": {
+    "form": "kette",
+    "muster": "titel",
+    "symbole": [
+     "inbox",
+     "bot",
+     "bot",
+     "file-check"
+    ]
+   }
+  }
+ },
+ {
+  "nr": 6,
+  "typ": "symbole",
+  "daten": {
+   "titel": "Muster für *Teams*",
+   "karten": [
+    {
+     "text": "Wie ein Fließband: Ein Agent nach dem anderen gibt sein Ergebnis weiter.",
+     "titel": "Kette",
+     "symbol": "ablauf"
+    },
+    {
+     "text": "Wie ein Bauleiter: Der Chef verteilt an Helfer und führt zusammen.",
+     "titel": "Chef mit Helfern",
+     "symbol": "person"
+    },
+    {
+     "text": "Mehrere gleiche Agenten arbeiten gleichzeitig, einer führt die Ergebnisse zusammen.",
+     "titel": "Schwarm",
+     "symbol": "team"
+    },
+    {
+     "text": "Ein Agent schlägt vor, ein zweiter widerspricht, du entscheidest.",
+     "titel": "Gegenprüfung",
+     "symbol": "gespraech"
+    },
+    {
+     "text": "Agenten sprechen über eine gemeinsame Schnittstelle, auch über Anbietergrenzen.",
+     "titel": "A2A",
+     "symbol": "verbindung"
+    }
+   ]
+  }
+ },
+ {
+  "nr": 7,
+  "typ": "vergleich",
+  "daten": {
+   "titel": "Muster bei *Lindgrün*",
+   "zeilen": [
+    [
+     "Kette",
+     "Schritte immer gleich, nacheinander",
+     "Anfrage einordnen, Antwort entwerfen, prüfen"
+    ],
+    [
+     "Chef mit Helfern",
+     "verschiedene Teilaufgaben, ein Ergebnis",
+     "Wochenbericht aus Service- und Vertriebszahlen"
+    ],
+    [
+     "Schwarm",
+     "viel gleichartige Arbeit, wenig Zeit",
+     "30 Bewertungen in drei Stapeln auswerten"
+    ],
+    [
+     "Gegenprüfung",
+     "Fehler wären teuer oder peinlich",
+     "Angebot: Macher schreibt, Prüfer widerspricht"
+    ]
+   ],
+   "spalten": [
+    "Muster",
+    "Wann passt es?",
+    "Beispiel bei Lindgrün"
+   ]
+  }
+ },
+ {
+  "nr": 8,
+  "typ": "visualisierung",
+  "daten": {
+   "titel": "Drei Helfer *gleichzeitig*, einer führt zusammen",
+   "beschreibung": "Ein Chef-Agent teilt 30 Kundenbewertungen auf drei gleiche Helfer auf, führt die Ergebnisse zusammen, du gibst frei.",
+   "visualisierung": {
+    "wege": [
+     {
+      "id": "w-du",
+      "von": "du",
+      "nach": "chef",
+      "bogen": -10
+     },
+     {
+      "id": "w-tab",
+      "von": "tab",
+      "nach": "chef",
+      "bogen": 10
+     },
+     {
+      "id": "w1",
+      "von": "chef",
+      "nach": "h1",
+      "bogen": 12
+     },
+     {
+      "id": "w2",
+      "von": "chef",
+      "nach": "h2"
+     },
+     {
+      "id": "w3",
+      "von": "chef",
+      "nach": "h3",
+      "bogen": -12
+     },
+     {
+      "id": "r1",
+      "von": "h1",
+      "nach": "chef",
+      "bogen": -20,
+      "zurueck": true
+     },
+     {
+      "id": "r2",
+      "von": "h2",
+      "nach": "chef",
+      "bogen": 20,
+      "zurueck": true
+     },
+     {
+      "id": "r3",
+      "von": "h3",
+      "nach": "chef",
+      "bogen": 20,
+      "zurueck": true
+     }
+    ],
+    "unter": "Schwarm am Beispiel Lindgrün: 30 Bewertungen aus dem Herbst",
+    "knoten": [
+     {
+      "x": 14,
+      "y": 18,
+      "id": "du",
+      "name": "Du",
+      "symbol": "mensch",
+      "groesse": "mensch"
+     },
+     {
+      "x": 50,
+      "y": 30,
+      "id": "chef",
+      "name": "Chef-Agent",
+      "rolle": "Chef",
+      "symbol": "openbot",
+      "groesse": "gross"
+     },
+     {
+      "x": 86,
+      "y": 18,
+      "id": "tab",
+      "name": "Bewertungen",
+      "symbol": "microsoft_excel",
+      "groesse": "klein"
+     },
+     {
+      "x": 18,
+      "y": 72,
+      "id": "h1",
+      "name": "Stapel 1",
+      "rolle": "Helfer 1",
+      "symbol": "claude"
+     },
+     {
+      "x": 50,
+      "y": 76,
+      "id": "h2",
+      "name": "Stapel 2",
+      "rolle": "Helfer 2",
+      "symbol": "claude"
+     },
+     {
+      "x": 82,
+      "y": 72,
+      "id": "h3",
+      "name": "Stapel 3",
+      "rolle": "Helfer 3",
+      "symbol": "claude"
+     }
+    ],
+    "muster": "netz",
+    "schritte": [
+     {
+      "gold": [
+       "du"
+      ],
+      "wege": [
+       "w-du"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Du gibst dem Chef einen Auftrag.",
+        "hinweis": "Beispiel"
+       },
+       "inhalt": [
+        {
+         "typ": "blase",
+         "von": "du",
+         "text": "„Werte die 30 Bewertungen aus dem Herbst aus: Was loben Kunden, was kritisieren sie?“",
+         "tippen": true
+        }
+       ]
+      }
+     },
+     {
+      "an": [
+       "chef"
+      ],
+      "wege": [
+       "w-tab"
+      ],
+      "denkt": [
+       "chef"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Der Chef teilt die Arbeit in drei Stapel.",
+        "symbol": "openbot"
+       },
+       "inhalt": [
+        {
+         "typ": "liste",
+         "zeilen": [
+          {
+           "text": "Bewertungen 1 bis 10",
+           "pille": {
+            "text": "Helfer 1"
+           },
+           "symbol": "claude"
+          },
+          {
+           "text": "Bewertungen 11 bis 20",
+           "pille": {
+            "text": "Helfer 2"
+           },
+           "symbol": "claude"
+          },
+          {
+           "text": "Bewertungen 21 bis 30",
+           "pille": {
+            "text": "Helfer 3"
+           },
+           "symbol": "claude"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "an": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "wege": [
+       "w1",
+       "w2",
+       "w3"
+      ],
+      "denkt": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Drei Helfer arbeiten gleichzeitig.",
+        "hinweis": "Schwarm"
+       },
+       "inhalt": [
+        {
+         "typ": "tabelle",
+         "kopf": [
+          "Nr",
+          "Sterne",
+          "Text"
+         ],
+         "datei": "Bewertungen_Herbst.xlsx",
+         "symbol": "microsoft_excel",
+         "zeilen": [
+          [
+           "4",
+           "5",
+           "Pünktlich und sauber gearbeitet"
+          ],
+          [
+           "12",
+           "2",
+           "Rückruf hat drei Tage gedauert"
+          ],
+          [
+           "23",
+           "3",
+           "Rechnung war schwer zu verstehen"
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "an": [
+       "chef"
+      ],
+      "wege": [
+       "r1",
+       "r2",
+       "r3"
+      ],
+      "fertig": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Jeder Helfer liefert dieselbe Feldliste zurück."
+       },
+       "inhalt": [
+        {
+         "typ": "tabelle",
+         "kopf": [
+          "Helfer",
+          "Lob",
+          "Kritik"
+         ],
+         "datei": "Zwischenstand",
+         "zeilen": [
+          [
+           "Helfer 1",
+           "pünktlich",
+           "Rückruf dauert"
+          ],
+          [
+           "Helfer 2",
+           "sauber",
+           "Rückruf dauert"
+          ],
+          [
+           "Helfer 3",
+           "freundlich",
+           "Rechnung unklar"
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "an": [
+       "chef"
+      ],
+      "denkt": [
+       "chef"
+      ],
+      "fertig": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Der Chef führt zusammen und zählt.",
+        "symbol": "openbot",
+        "hinweis": "Beispiel"
+       },
+       "inhalt": [
+        {
+         "typ": "dokument",
+         "text": "Lob: pünktlich und sauber (14 von 30)\nKritik: ==Rückruf dauert zu lange== (9 von 30)\nKritik: Rechnung unklar (4 von 30)\nGrundlage: 30 Bewertungen, 3 Helfer",
+         "datei": "Auswertung_Herbst.docx",
+         "titel": "Auswertung Bewertungen Herbst",
+         "symbol": "microsoft_word"
+        }
+       ]
+      }
+     },
+     {
+      "wege": [
+       "w-du"
+      ],
+      "fertig": [
+       "h1",
+       "h2",
+       "h3"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Du prüfst Stichproben und gibst frei."
+       },
+       "inhalt": [
+        {
+         "typ": "dokument",
+         "text": "Lob: pünktlich und sauber (14 von 30)\nKritik: ==Rückruf dauert zu lange== (9 von 30)\nKritik: Rechnung unklar (4 von 30)\nGrundlage: 30 Bewertungen, 3 Helfer",
+         "datei": "Auswertung_Herbst.docx",
+         "knopf": {
+          "gold": true,
+          "text": "Freigeben (nur du)"
+         },
+         "titel": "Auswertung Bewertungen Herbst",
+         "symbol": "microsoft_word"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "nr": 9,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Lindgrün will 45 Reklamationen bis Mittag nach Ursache sortieren. Welches *Muster* passt?",
+    "rolle": "pruefer",
+    "format": "quiz",
+    "richtig": [
+     1
+    ],
+    "optionen": [
+     "Kette: ein Agent nach dem anderen",
+     "Schwarm: drei Helfer je 15, einer führt zusammen",
+     "Gegenprüfung: zwei Agenten diskutieren jede Reklamation"
+    ],
+    "erklaerung": "Viel gleichartige Arbeit und wenig Zeit: Der Schwarm teilt auf und spart Laufzeit."
+   }
+  }
+ },
+ {
+  "nr": 10,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Lindgrün will 45 Reklamationen bis Mittag nach Ursache sortieren. Welches *Muster* passt?",
+    "rolle": "pruefer",
+    "format": "quiz",
+    "richtig": [
+     1
+    ],
+    "optionen": [
+     "Kette: ein Agent nach dem anderen",
+     "Schwarm: drei Helfer je 15, einer führt zusammen",
+     "Gegenprüfung: zwei Agenten diskutieren jede Reklamation"
+    ],
+    "erklaerung": "Viel gleichartige Arbeit und wenig Zeit: Der Schwarm teilt auf und spart Laufzeit."
+   }
+  }
+ },
+ {
+  "nr": 11,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Jede Anfrage wird eingeordnet, beantwortet, geprüft. Immer gleich. Welches Muster *reicht*?",
+    "rolle": "pruefer",
+    "format": "quiz",
+    "richtig": [
+     0
+    ],
+    "optionen": [
+     "Kette",
+     "Schwarm mit fünf Helfern",
+     "Chef mit Helfern und Schwarm"
+    ],
+    "erklaerung": "Gleiche Schritte in gleicher Reihenfolge: Eine Kette ist einfacher, billiger und leichter zu prüfen."
+   }
+  }
+ },
+ {
+  "nr": 12,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Mitgekommen: Kannst du das passende *Muster* wählen?",
+    "rolle": "erklaerer",
+    "format": "ampel",
+    "hinweis": "Oder per Reaktion in Teams: 👍 passt · ✋ zu schnell · 🚀 zu langsam"
+   }
+  }
+ },
+ {
+  "nr": 13,
+  "typ": "kapitel",
+  "daten": {
+   "titel": "Der *Chef-Agent*",
+   "nummer": "02",
+   "visualisierung": {
+    "form": "schwarm",
+    "mitte": "openbot",
+    "muster": "titel",
+    "symbole": [
+     "bot",
+     "bot",
+     "users",
+     "file-text"
+    ],
+    "kernlogo": true
+   }
+  }
+ },
+ {
+  "nr": 14,
+  "typ": "visualisierung",
+  "daten": {
+   "titel": "Der Chef verteilt, *du* gibst frei",
+   "beschreibung": "Ein Chef-Agent verteilt den Wochenbericht an zwei Helfer, führt die JSON-Antworten zusammen, schreibt Protokoll und wartet auf deine Freigabe.",
+   "visualisierung": {
+    "wege": [
+     {
+      "id": "w-du",
+      "von": "du",
+      "nach": "chef",
+      "bogen": -10
+     },
+     {
+      "id": "w-s",
+      "von": "chef",
+      "nach": "hs",
+      "bogen": 12
+     },
+     {
+      "id": "w-v",
+      "von": "chef",
+      "nach": "hv",
+      "bogen": -12
+     },
+     {
+      "id": "w-ts",
+      "von": "hs",
+      "nach": "ts"
+     },
+     {
+      "id": "w-tv",
+      "von": "hv",
+      "nach": "tv"
+     },
+     {
+      "id": "r-s",
+      "von": "hs",
+      "nach": "chef",
+      "bogen": -20,
+      "zurueck": true
+     },
+     {
+      "id": "r-v",
+      "von": "hv",
+      "nach": "chef",
+      "bogen": 20,
+      "zurueck": true
+     }
+    ],
+    "unter": "Wochenbericht KW 51 der Lindgrün Haustechnik (erfunden)",
+    "knoten": [
+     {
+      "x": 14,
+      "y": 18,
+      "id": "du",
+      "name": "Du",
+      "symbol": "mensch",
+      "groesse": "mensch"
+     },
+     {
+      "x": 50,
+      "y": 30,
+      "id": "chef",
+      "name": "Bericht-Chef",
+      "rolle": "Chef",
+      "symbol": "openbot",
+      "groesse": "gross"
+     },
+     {
+      "x": 22,
+      "y": 70,
+      "id": "hs",
+      "name": "Service-Zahlen",
+      "rolle": "Helfer",
+      "symbol": "claude"
+     },
+     {
+      "x": 78,
+      "y": 70,
+      "id": "hv",
+      "name": "Vertriebs-Zahlen",
+      "rolle": "Helfer",
+      "symbol": "chatgpt"
+     },
+     {
+      "x": 8,
+      "y": 92,
+      "id": "ts",
+      "name": "Service KW 51",
+      "symbol": "microsoft_excel",
+      "groesse": "klein"
+     },
+     {
+      "x": 92,
+      "y": 92,
+      "id": "tv",
+      "name": "Vertrieb KW 51",
+      "symbol": "microsoft_excel",
+      "groesse": "klein"
+     }
+    ],
+    "muster": "netz",
+    "schritte": [
+     {
+      "gold": [
+       "du"
+      ],
+      "wege": [
+       "w-du"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Du gibst dem Chef einen Auftrag."
+       },
+       "inhalt": [
+        {
+         "typ": "blase",
+         "von": "du",
+         "text": "„Wochenbericht KW 51 für die Geschäftsführung, höchstens sechs Zeilen. Nichts senden.“",
+         "tippen": true
+        }
+       ]
+      }
+     },
+     {
+      "an": [
+       "chef"
+      ],
+      "denkt": [
+       "chef"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Der Chef verteilt zwei Teilaufgaben.",
+        "symbol": "openbot"
+       },
+       "inhalt": [
+        {
+         "typ": "liste",
+         "zeilen": [
+          {
+           "text": "Servicezahlen zählen, Antwort als JSON",
+           "pille": {
+            "text": "Service-Zahlen"
+           },
+           "symbol": "claude"
+          },
+          {
+           "text": "Vertriebszahlen zählen, Antwort als JSON",
+           "pille": {
+            "text": "Vertriebs-Zahlen"
+           },
+           "symbol": "chatgpt"
+          },
+          {
+           "text": "Höchstens zwei Runden je Helfer",
+           "symbol": "clock"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "an": [
+       "chef",
+       "hs",
+       "ts"
+      ],
+      "wege": [
+       "w-s",
+       "w-ts"
+      ],
+      "denkt": [
+       "hs"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Der Service-Helfer zählt und antwortet.",
+        "symbol": "claude"
+       },
+       "inhalt": [
+        {
+         "typ": "dokument",
+         "text": "{ \"auftraege\": 8, \"erledigt\": 6,\n  \"verschoben\": [\"S-5104\"],\n  \"reklamationen\": 2,\n  \"reklamationen_offen\": [\"S-5105\"] }",
+         "datei": "antwort_service.json",
+         "symbol": "claude"
+        }
+       ]
+      }
+     },
+     {
+      "an": [
+       "chef",
+       "hv",
+       "tv"
+      ],
+      "wege": [
+       "w-v",
+       "w-tv",
+       "r-s"
+      ],
+      "denkt": [
+       "hv"
+      ],
+      "fertig": [
+       "hs"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Der Vertriebs-Helfer liefert seine Zahlen.",
+        "symbol": "chatgpt"
+       },
+       "inhalt": [
+        {
+         "typ": "dokument",
+         "text": "{ \"vorgaenge\": 5, \"angenommen\": 2,\n  \"angebote_gesendet\": 2,\n  \"angaben_fehlen\": [\"A-2203\"] }",
+         "datei": "antwort_vertrieb.json",
+         "symbol": "chatgpt"
+        }
+       ]
+      }
+     },
+     {
+      "an": [
+       "chef"
+      ],
+      "wege": [
+       "r-v"
+      ],
+      "denkt": [
+       "chef"
+      ],
+      "fertig": [
+       "hs",
+       "hv"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Der Chef führt zusammen und schreibt Protokoll.",
+        "symbol": "openbot"
+       },
+       "inhalt": [
+        {
+         "typ": "dokument",
+         "text": "Service: 8 Aufträge, 6 erledigt, 1 verschoben\nReklamationen: 2, davon ==1 offen== (S-5105)\nVertrieb: 5 Vorgänge, 2 angenommen\nZu klären: Wohnfläche bei A-2203",
+         "datei": "Wochenbericht_KW51.docx",
+         "titel": "Wochenbericht KW 51 (Entwurf)",
+         "symbol": "microsoft_word"
+        },
+        {
+         "typ": "liste",
+         "titel": "Protokoll",
+         "zeilen": [
+          {
+           "text": "Chef an Service-Zahlen",
+           "rechts": "Runde 1"
+          },
+          {
+           "text": "Chef an Vertriebs-Zahlen",
+           "rechts": "Runde 1"
+          },
+          {
+           "text": "Beide Antworten da",
+           "rechts": "fertig"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "wege": [
+       "w-du"
+      ],
+      "fertig": [
+       "hs",
+       "hv"
+      ],
+      "ansicht": {
+       "kopf": {
+        "text": "Der Chef hält an, bis du freigibst.",
+        "symbol": "openbot"
+       },
+       "inhalt": [
+        {
+         "typ": "dokument",
+         "text": "Service: 8 Aufträge, 6 erledigt, 1 verschoben\nReklamationen: 2, davon 1 offen (S-5105)\nVertrieb: 5 Vorgänge, 2 angenommen\nZu klären: Wohnfläche bei A-2203",
+         "datei": "Wochenbericht_KW51.docx",
+         "knopf": {
+          "gold": true,
+          "text": "Freigeben (nur du)"
+         },
+         "titel": "Wochenbericht KW 51 (Entwurf)",
+         "symbol": "microsoft_word"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "nr": 15,
+  "typ": "symbole",
+  "daten": {
+   "titel": "Bausteine in *OpenBot*",
+   "karten": [
+    {
+     "text": "Der Chef gibt Arbeit per Nachricht ab, die Antwort kommt zu ihm zurück.",
+     "titel": "Teammates",
+     "symbol": "openbot"
+    },
+    {
+     "text": "Daran erkennt der Chef, welcher Teammate welche Aufgabe kann.",
+     "titel": "Titel und Beschreibung",
+     "symbol": "dokument"
+    },
+    {
+     "text": "Mehrere Agenten in einem Kanal. Es spricht, wer angesprochen ist oder etwas beiträgt.",
+     "titel": "Gruppen-Chat",
+     "symbol": "gespraech"
+    },
+    {
+     "text": "Starten den Chef nach Zeitplan oder bei einem Ereignis.",
+     "titel": "Routinen",
+     "symbol": "kalender"
+    },
+    {
+     "text": "Vor Senden, Löschen oder Zahlen fragt der Agent dich.",
+     "titel": "Freigaben",
+     "symbol": "sicherheit"
+    },
+    {
+     "text": "Gemeinsame Tabellen halten Zwischenstände und Protokoll fest.",
+     "titel": "Tabellen",
+     "symbol": "daten"
+    }
+   ]
+  }
+ },
+ {
+  "nr": 16,
+  "typ": "symbole",
+  "daten": {
+   "titel": "Der *Chef-Auftrag*",
+   "karten": [
+    {
+     "text": "Was am Ende vorliegt, z. B. ein Wochenbericht mit höchstens sechs Zeilen.",
+     "titel": "Ziel",
+     "symbol": "ziel"
+    },
+    {
+     "text": "Je Teilaufgabe ein Teammate, mit Namen genannt.",
+     "titel": "Wer macht was",
+     "symbol": "team"
+    },
+    {
+     "text": "Antworten als JSON nach Feldliste. Was fehlt, ist null.",
+     "titel": "Übergabe",
+     "symbol": "daten"
+    },
+    {
+     "text": "Vor allem, was nach außen geht, hält der Chef an und fragt dich.",
+     "titel": "Freigabepunkt",
+     "symbol": "sicherheit"
+    },
+    {
+     "text": "Höchstens zwei Runden je Helfer, dann anhalten und dir melden.",
+     "titel": "Abbruch",
+     "symbol": "achtung"
+    },
+    {
+     "text": "Wer bekam was, wer lieferte was, in welcher Runde.",
+     "titel": "Protokoll",
+     "symbol": "checkliste"
+    }
+   ]
+  }
+ },
+ {
+  "nr": 17,
+  "typ": "bildschirm",
+  "daten": {
+   "bild": "material:e8377e40-2754-4ec5-afcd-0b520658f344",
+   "titel": "Auftrag *prüfen*",
+   "punkte": [
+    "Gib Claude deinen Chef-Auftrag zum Prüfen.",
+    "Claude nennt fehlende Angaben, z. B. Abbruch oder Freigabe.",
+    "Ergänze sie, bevor das Team startet."
+   ],
+   "quelle": "claude.ai, eigenes Bildschirmfoto, 02.12.2026",
+   "adresse": "claude.ai"
+  }
+ },
+ {
+  "nr": 18,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Ein Helfer antwortet nicht. Was *sollte* der Chef tun?",
+    "rolle": "sokratischer_frager",
+    "format": "vorhersage",
+    "optionen": [
+     "Die fehlenden Zahlen selbst schätzen",
+     "Einmal nachfragen, dann anhalten und dich fragen",
+     "Weiter warten, bis die Antwort kommt"
+    ],
+    "zwischenauftrag": "Begründe deine Wahl zwei Minuten mit deinem Tandem."
+   }
+  }
+ },
+ {
+  "nr": 19,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Mitgekommen: Weißt du, was im *Chef-Auftrag* stehen muss?",
+    "rolle": "erklaerer",
+    "format": "ampel",
+    "hinweis": "Oder per Reaktion in Teams: 👍 passt · ✋ zu schnell · 🚀 zu langsam"
+   }
+  }
+ },
+ {
+  "nr": 20,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Kurze Pause",
+    "format": "bewegung",
+    "sekunden": 600
+   }
+  }
+ },
+ {
+  "nr": 21,
+  "typ": "kapitel",
+  "daten": {
+   "titel": "*Kontrolle*",
+   "nummer": "03",
+   "visualisierung": {
+    "form": "stern",
+    "mitte": "shield-check",
+    "muster": "titel",
+    "symbole": [
+     "gauge",
+     "refresh-cw",
+     "list-checks",
+     "hand"
+    ]
+   }
+  }
+ },
+ {
+  "nr": 22,
+  "typ": "vergleich",
+  "daten": {
+   "titel": "Token *vervielfachen* sich",
+   "zeilen": [
+    [
+     "Ein Agent",
+     "1 × 1",
+     "10.000",
+     "10.000"
+    ],
+    [
+     "Chef und 2 Helfer",
+     "3 × 2",
+     "10.000",
+     "60.000"
+    ],
+    [
+     "Chef und Schwarm aus 4",
+     "5 × 3",
+     "10.000",
+     "150.000"
+    ]
+   ],
+   "spalten": [
+    "Aufbau",
+    "Agenten × Runden",
+    "Kontext je Runde",
+    "Token gesamt"
+   ]
+  }
+ },
+ {
+  "nr": 23,
+  "typ": "symbole",
+  "daten": {
+   "titel": "Typische *Fehler*",
+   "karten": [
+    {
+     "text": "Zwei Agenten schieben sich die Aufgabe immer wieder zu.",
+     "titel": "Endlosschleife",
+     "symbol": "zeit"
+    },
+    {
+     "text": "Ein Helfer liefert nichts oder Unsinn, und keiner merkt es.",
+     "titel": "Stiller Fehler",
+     "symbol": "frage"
+    },
+    {
+     "text": "Bei jeder Übergabe geht eine Angabe verloren oder wird verändert.",
+     "titel": "Stille Post",
+     "symbol": "gespraech"
+    },
+    {
+     "text": "Zwei Helfer erledigen dasselbe, die Kosten verdoppeln sich.",
+     "titel": "Doppelte Arbeit",
+     "symbol": "geld"
+    }
+   ]
+  }
+ },
+ {
+  "nr": 24,
+  "typ": "visualisierung",
+  "daten": {
+   "titel": "Drei *Regeln* halten das Team im Rahmen",
+   "beschreibung": "Drei Fälle laufen durch Rundenzähler, Protokoll und Freigabe: ein sauberer Bericht, eine Endlosschleife und Stille Post.",
+   "visualisierung": {
+    "unter": "Rundenzähler, Protokoll und deine Freigabe am Lindgrün-Beispiel",
+    "faelle": [
+     {
+      "name": "Wochenbericht KW 51",
+      "symbol": "file-text",
+      "ergebnis": {
+       "kopf": {
+        "text": "Der Bericht geht raus."
+       },
+       "inhalt": [
+        {
+         "art": "t",
+         "typ": "ergebnis",
+         "text": "Der Wochenbericht geht an die Geschäftsführung.",
+         "titel": "Freigegeben"
+        }
+       ]
+      },
+      "pruefungen": [
+       {
+        "ansicht": {
+         "kopf": {
+          "text": "Eine Runde je Helfer, alles im Rahmen."
+         },
+         "inhalt": [
+          {
+           "typ": "liste",
+           "zeilen": [
+            {
+             "text": "Chef an Service-Zahlen",
+             "rechts": "Runde 1"
+            },
+            {
+             "text": "Chef an Vertriebs-Zahlen",
+             "rechts": "Runde 1"
+            }
+           ]
+          }
+         ]
+        },
+        "station": "runden",
+        "ergebnis": "ok"
+       },
+       {
+        "ansicht": {
+         "kopf": {
+          "text": "Zahlen im Bericht gleich Zahlen der Helfer."
+         },
+         "inhalt": [
+          {
+           "typ": "tabelle",
+           "kopf": [
+            "Angabe",
+            "Helfer",
+            "Bericht"
+           ],
+           "datei": "Protokoll",
+           "zeilen": [
+            [
+             "Aufträge",
+             "8",
+             "8"
+            ],
+            [
+             "Reklamationen",
+             "2",
+             "2"
+            ]
+           ]
+          }
+         ]
+        },
+        "station": "protokoll",
+        "ergebnis": "ok"
+       },
+       {
+        "ansicht": {
+         "kopf": {
+          "text": "Du liest und gibst frei."
+         },
+         "inhalt": [
+          {
+           "typ": "knopf",
+           "text": "Freigeben (nur du)"
+          }
+         ]
+        },
+        "station": "freigabe",
+        "ergebnis": "ok"
+       }
+      ]
+     },
+     {
+      "name": "Angebot im Kreis",
+      "symbol": "refresh-cw",
+      "ergebnis": {
+       "kopf": {
+        "text": "Nach drei Runden hält der Chef an."
+       },
+       "inhalt": [
+        {
+         "art": "r",
+         "typ": "ergebnis",
+         "text": "Der Chef fragt dich mit Protokoll: Was fehlt wirklich?",
+         "titel": "Angehalten"
+        }
+       ]
+      },
+      "pruefungen": [
+       {
+        "ansicht": {
+         "kopf": {
+          "text": "Macher und Prüfer drehen sich im Kreis."
+         },
+         "inhalt": [
+          {
+           "typ": "chat",
+           "nachrichten": [
+            {
+             "wer": "P",
+             "text": "Förderhinweis fehlt, bitte ergänzen."
+            },
+            {
+             "wer": "M",
+             "text": "Förderhinweis ergänzt.",
+             "rechts": true
+            },
+            {
+             "wer": "P",
+             "text": "Förderhinweis fehlt, bitte ergänzen."
+            }
+           ]
+          }
+         ]
+        },
+        "station": "runden",
+        "ergebnis": "stopp"
+       }
+      ]
+     },
+     {
+      "name": "Stille Post",
+      "symbol": "messages-square",
+      "ergebnis": {
+       "kopf": {
+        "text": "Zurück an den Chef."
+       },
+       "inhalt": [
+        {
+         "art": "g",
+         "typ": "ergebnis",
+         "text": "Zahl im Bericht korrigieren, dann erst zur Freigabe.",
+         "titel": "Erst korrigieren"
+        }
+       ]
+      },
+      "pruefungen": [
+       {
+        "ansicht": {
+         "kopf": {
+          "text": "Eine Runde, im Rahmen."
+         },
+         "inhalt": [
+          {
+           "typ": "liste",
+           "zeilen": [
+            {
+             "text": "Chef an Service-Zahlen",
+             "rechts": "Runde 1"
+            }
+           ]
+          }
+         ]
+        },
+        "station": "runden",
+        "ergebnis": "ok"
+       },
+       {
+        "ansicht": {
+         "kopf": {
+          "text": "Helfer meldet 2, Bericht sagt 0."
+         },
+         "inhalt": [
+          {
+           "typ": "tabelle",
+           "kopf": [
+            "Angabe",
+            "Helfer",
+            "Bericht"
+           ],
+           "datei": "Protokoll",
+           "zeilen": [
+            [
+             "Reklamationen",
+             "2",
+             "0"
+            ]
+           ],
+           "markiert": [
+            1
+           ]
+          }
+         ]
+        },
+        "station": "protokoll",
+        "ergebnis": "auflage"
+       }
+      ]
+     }
+    ],
+    "muster": "stationen",
+    "stationen": [
+     {
+      "id": "runden",
+      "name": "Rundenzähler",
+      "frage": "Mehr als drei Runden?",
+      "symbol": "refresh-cw"
+     },
+     {
+      "id": "protokoll",
+      "name": "Protokoll",
+      "frage": "Stimmt jede Übergabe?",
+      "symbol": "list-checks"
+     },
+     {
+      "id": "freigabe",
+      "name": "Freigabe",
+      "frage": "Gibst du frei?",
+      "symbol": "mensch"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "nr": 25,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Ein Protokoll vom Wochenbericht. Wo steckt die *Stille Post*?",
+    "rolle": "checker",
+    "fehler": [
+     4
+    ],
+    "format": "fehler_finden",
+    "zeilen": [
+     "Chef an Service-Zahlen: Servicedaten KW 51",
+     "Service-Zahlen an Chef: 8 Aufträge, 2 Reklamationen",
+     "Chef an Vertriebs-Zahlen: Vertriebsdaten KW 51",
+     "Vertriebs-Zahlen an Chef: 5 Vorgänge, 2 angenommen",
+     "Chef an dich: 8 Aufträge, 0 Reklamationen, 5 Vorgänge"
+    ],
+    "erklaerung": "Der Helfer meldet 2 Reklamationen, im Bericht steht 0. Ohne Protokoll wäre das nicht aufgefallen."
+   }
+  }
+ },
+ {
+  "nr": 26,
+  "typ": "abfrage",
+  "daten": {
+   "abfrage": {
+    "frage": "Mitgekommen: Kannst du Kosten schätzen und *Abbruchregeln* setzen?",
+    "rolle": "erklaerer",
+    "format": "ampel",
+    "hinweis": "Oder per Reaktion in Teams: 👍 passt · ✋ zu schnell · 🚀 zu langsam"
+   }
+  }
+ },
+ {
+  "nr": 27,
+  "typ": "uebung",
+  "daten": {
+   "dauer": "45 Minuten",
+   "titel": "Basis · *Chef-Agent*",
+   "auftrag": [
+    "Leg zwei Helfer an: Service-Zahlen und Vertriebs-Zahlen, Beschreibungen aus der Aufgabe.",
+    "Gib deinem Agenten vom Montag den Chef-Auftrag und die Daten KW 51.",
+    "Der Chef verteilt, führt zusammen und hält an. Du prüfst und gibst frei.",
+    "Fertig, wenn Bericht, Protokoll und deine Freigabe vorliegen."
+   ]
+  }
+ },
+ {
+  "nr": 28,
+  "typ": "uebung",
+  "daten": {
+   "dauer": "150 Minuten",
+   "titel": "Plus · *Abteilungsteam*",
+   "auftrag": [
+    "Gruppe je Abteilung wie Dienstag und Mittwoch: Vertrieb, Marketing, Personal oder QM.",
+    "Zuerst das Ablaufbild: wer macht was, Übergaben, Freigabepunkte. Dann der Chef-Auftrag.",
+    "Ein Schritt läuft als Schwarm: drei Teilfragen gleichzeitig, einer führt zusammen.",
+    "Fertig, wenn Testlauf und Kosten- und Fehlerprotokoll vorliegen und ihr es zeigen könnt."
+   ]
+  }
+ },
+ {
+  "nr": 29,
+  "typ": "uebung",
+  "daten": {
+   "dauer": "im Plus-Block",
+   "titel": "Profi · *Abbruchregeln*",
+   "auftrag": [
+    "Leg einen Auslöser fest: Routine nach Zeitplan oder bei einem Ereignis.",
+    "Schreib Abbruchregeln in die Anweisungen des Chefs: Runden, Zeit, Stopp bei Widerspruch.",
+    "Teste zwei Fehlerfälle: Helfer schweigt, Macher und Prüfer drehen sich im Kreis.",
+    "Fertig, wenn beide Fehlerfälle sauber anhalten und im Protokoll stehen."
+   ]
+  }
+ },
+ {
+  "nr": 30,
+  "typ": "zusammenfassung",
+  "daten": {
+   "titel": "Zusammenfassung",
+   "punkte": [
+    "Heute habe ich meinem Agenten-Team einen Chef gegeben, der verteilt, zusammenführt und anhält.",
+    "Ich kann jetzt ein Muster wählen, Kosten schätzen und Abbruchregeln mit Protokoll setzen.",
+    "Morgen baue ich mit meiner Gruppe im Projekttag unser Agenten-Team fertig und zeige es."
+   ],
+   "naechstes": "Freitag: Projekttag „Dein Agenten-Team“ mit Präsentation, Portfolio und Freitags-Check."
+  }
+ }
+]

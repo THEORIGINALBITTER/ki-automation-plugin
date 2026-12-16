@@ -1,0 +1,22 @@
+{
+ "nummer": "09",
+ "titel": "Orchestrierung und Swarms · Tag 09",
+ "untertitel": "1.8 Orchestrierung und Swarms · Lindgrün Haustechnik (fiktiv)",
+ "datum": "2026-12-17",
+ "datum_lang": "Donnerstag, 17. Dezember 2026",
+ "einheit_id": "e9001760-4d2a-4b6f-8a0f-d8636a3faa46",
+ "kurs_id": "c02b6c5f-cf64-48ef-8284-66f34cb9727e",
+ "sprechernotizen": false,
+ "gelernt": [
+  "Erst das *Muster* wählen, dann das Team bauen: Kette, Chef mit Helfern, Schwarm, Gegenprüfung.",
+  "So einfach wie möglich: Gleiche Schritte in gleicher Reihenfolge brauchen keinen Chef.",
+  "Der Chef verteilt, sammelt, führt zusammen und protokolliert. Er zählt nicht selbst.",
+  "Im Schwarm arbeiten gleiche Helfer gleichzeitig mit derselben *Feldliste* – nur so kann der Chef zählen.",
+  "Der Chef-Auftrag hat sechs Bausteine: Ziel, Wer macht was, Übergabe, Freigabepunkt, Abbruch, Protokoll.",
+  "Antwortet ein Helfer nicht: einmal nachfragen, dann anhalten. Nie schätzen, nie endlos warten.",
+  "Token vervielfachen sich: Agenten × Runden × Kontext je Runde.",
+  "Rundenzähler, Protokoll und *deine* Freigabe halten das Team im Rahmen.",
+  "In Claude Code ist deine Sitzung der Chef, die Helfer sind Subagents aus .claude/agents/."
+ ],
+ "ausblick": "Freitag: Projekttag „Dein Agenten-Team“ mit Präsentation, Portfolio und Freitags-Check."
+}

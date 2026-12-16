@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "kurs": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/kurs_mcp.py"
+      ],
+      "env": {
+        "KURS_ROLLE": "akademie"
+      }
+    }
+  }
+}

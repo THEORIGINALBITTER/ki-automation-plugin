@@ -1,0 +1,14 @@
+{
+  "name": "ki-projektmanager",
+  "version": "0.1.20261216",
+  "description": "Kurs KI-Projektmanager für Teilnehmende: Tage, Lernpfad, Folien, Begriffe, Startordner, Lösung nach Freigabe.",
+  "author": {
+    "name": "Kurs KI-Projektmanager (Futureway KI Akademie)"
+  },
+  "keywords": [
+    "kurs",
+    "mcp",
+    "ki-projektmanager",
+    "lindgruen"
+  ]
+}

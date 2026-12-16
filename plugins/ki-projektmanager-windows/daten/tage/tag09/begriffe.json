@@ -1,0 +1,87 @@
+{
+ "Orchestrator": {
+  "erklaerung": "Fachwort für den Chef-Agenten: Er verteilt Teilaufgaben, sammelt die Antworten, führt zusammen und hält vor der Freigabe an. In Claude Code ist das deine Sitzung mit dem Skill bericht-chef.",
+  "stellen": [
+   {
+    "rolle": "Ablauf in",
+    "datei": ".claude/skills/bericht-chef/SKILL.md",
+    "suche": "diese Sitzung der Chef"
+   }
+  ]
+ },
+ "Subagent": {
+  "erklaerung": "Ein Helfer in Claude Code: eine Datei in .claude/agents/ mit name, description und tools. Der Chef startet ihn, der Helfer gibt seine Antwort an den Chef zurück.",
+  "stellen": [
+   {
+    "rolle": "Steht in",
+    "datei": ".claude/agents/service-zahlen.md",
+    "suche": "name: service-zahlen"
+   }
+  ]
+ },
+ "description": {
+  "erklaerung": "Die Beschreibung eines Helfers. Daran erkennt der Chef, wer welche Aufgabe kann – wie Titel und Beschreibung eines Teammates in OpenBot (Folie 4).",
+  "stellen": [
+   {
+    "rolle": "Steht in",
+    "datei": ".claude/agents/vertriebs-zahlen.md",
+    "suche": "description:"
+   }
+  ]
+ },
+ "angaben_fehlen": {
+  "erklaerung": "Feld in der Antwort des Vertriebs-Helfers: Vorgänge, bei denen eine Angabe null ist. Der Chef macht daraus „zu klären“ statt zu schätzen.",
+  "stellen": [
+   {
+    "rolle": "Festgelegt in",
+    "datei": "feldliste-helfer.md",
+    "suche": "angaben_fehlen"
+   },
+   {
+    "rolle": "Geliefert in",
+    "datei": "antworten/vertrieb-kw51.json",
+    "suche": "angaben_fehlen"
+   }
+  ]
+ },
+ "reklamationen_offen": {
+  "erklaerung": "Feld in der Antwort des Service-Helfers: Reklamationen, die noch nicht erledigt sind.",
+  "stellen": [
+   {
+    "rolle": "Festgelegt in",
+    "datei": "feldliste-helfer.md",
+    "suche": "reklamationen_offen"
+   },
+   {
+    "rolle": "Geliefert in",
+    "datei": "antworten/service-kw51.json",
+    "suche": "reklamationen_offen"
+   }
+  ]
+ },
+ "von_bis": {
+  "erklaerung": "Feld im Schwarm: welcher Bereich der Bewertungen zu diesem Stapel gehört. So sieht der Chef, dass kein Helfer etwas doppelt liest.",
+  "stellen": [
+   {
+    "rolle": "Geliefert in",
+    "datei": "schwarm/stapel-1.json",
+    "suche": "von_bis"
+   }
+  ]
+ },
+ "Abbruch": {
+  "erklaerung": "Baustein des Chef-Auftrags: höchstens zwei Runden je Helfer, dann anhalten und melden. Schützt vor Endlosschleifen und Kosten.",
+  "stellen": [
+   {
+    "rolle": "Im Auftrag",
+    "datei": "chef-auftrag-kw51.md",
+    "suche": "**Abbruch**"
+   },
+   {
+    "rolle": "Im Ablauf",
+    "datei": ".claude/skills/bericht-chef/SKILL.md",
+    "suche": "Höchstens zwei Runden je Helfer"
+   }
+  ]
+ }
+}

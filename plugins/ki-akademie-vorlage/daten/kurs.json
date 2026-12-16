@@ -1,0 +1,43 @@
+{
+ "kurs": "KI-Projektmanager (Futureway KI Akademie)",
+ "fallfirma": "Lindgrün Haustechnik GmbH (fiktiv, alle Daten erfunden)",
+ "kursseite": "https://theoriginalbitter.github.io/ki-automation-kurs/",
+ "stand": "2026-12-16",
+ "tage": [
+  {
+   "nr": "08",
+   "thema": "1.8 Multi-Agent-Systeme",
+   "datum": "2026-12-16",
+   "datum_lang": "Mittwoch, 16. Dezember 2026",
+   "repo": "https://github.com/THEORIGINALBITTER/ki-automation-tag08-student",
+   "zip": "https://github.com/THEORIGINALBITTER/ki-automation-tag08-student/raw/main/zip/ki-automation-tag08-student.zip",
+   "loesung": "https://github.com/THEORIGINALBITTER/ki-automation-tag08-student/raw/main/zip/ki-automation-tag08-loesung.zip",
+   "stationen": [
+    "Warum mehrere Agenten?",
+    "Rollen festlegen: Aufgabe und Rechte",
+    "Wie kommt der Agent an die Dateien?",
+    "Rechte und Werkzeuge: so wenig wie nötig",
+    "Übergabe als JSON",
+    "Der Prüfer: Macher und Prüfer",
+    "Du gibst frei"
+   ]
+  },
+  {
+   "nr": "09",
+   "thema": "1.8 Orchestrierung und Swarms",
+   "datum": "2026-12-17",
+   "datum_lang": "Donnerstag, 17. Dezember 2026",
+   "repo": "https://github.com/THEORIGINALBITTER/ki-automation-tag09-student",
+   "zip": "https://github.com/THEORIGINALBITTER/ki-automation-tag09-student/raw/main/zip/ki-automation-tag09-student.zip",
+   "loesung": "",
+   "stationen": [
+    "Welches Muster passt?",
+    "Der Chef-Agent",
+    "Der Chef-Auftrag",
+    "Der Schwarm",
+    "Token vervielfachen sich",
+    "Kontrolle: du gibst frei"
+   ]
+  }
+ ]
+}

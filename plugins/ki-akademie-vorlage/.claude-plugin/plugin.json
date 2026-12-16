@@ -1,0 +1,14 @@
+{
+  "name": "ki-akademie-vorlage",
+  "version": "0.1.20261216",
+  "description": "Kurs KI-Projektmanager für die Akademie: Inhalte plus Tag-Vorlage und Team-MCP-Baustein für eigene Kurse.",
+  "author": {
+    "name": "Kurs KI-Projektmanager (Futureway KI Akademie)"
+  },
+  "keywords": [
+    "kurs",
+    "mcp",
+    "ki-projektmanager",
+    "lindgruen"
+  ]
+}

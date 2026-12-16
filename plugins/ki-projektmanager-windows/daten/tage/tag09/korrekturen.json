@@ -1,0 +1,14 @@
+{
+ "4": {
+  "art": "hinweis",
+  "text": "In Claude Code heißt das Gegenstück zu Titel und Beschreibung die Zeile description: in der Agent-Datei. Dein Team von gestern liegt aktiv in .claude/agents/ (eingangs-agent, antwort-agent, pruef-agent) – schau dir dort die description an. Daran erkennt ein Chef, welcher Helfer welche Aufgabe kann."
+ },
+ "10": {
+  "art": "hinweis",
+  "text": "Diese Folie ist eine doppelte Fassung von Folie 9 – gleiche Frage, gleiche Antwort."
+ },
+ "27": {
+  "art": "hinweis",
+  "text": "In Claude Code ist deine Sitzung der Chef: Du startest den Ablauf mit /bericht-chef 51 (Skill .claude/skills/bericht-chef/SKILL.md). Die beiden Helfer legst du als .claude/agents/service-zahlen.md und .claude/agents/vertriebs-zahlen.md an. Den Chef-Auftrag findest du in chef-auftrag-kw51.md, die Daten in daten/."
+ }
+}

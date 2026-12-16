@@ -1,0 +1,66 @@
+{
+ "vortag": "08",
+ "vortag_thema": "Multi-Agent-Systeme: ein Team aus Eingangs-Agent, Macher und Prüfer mit Steckbrief, Übergabe als JSON, Prüfer mit ok und maengel, höchstens drei Runden – und du gibst frei.",
+ "heute": "Das Team bekommt einen Chef: Er verteilt an Helfer, lässt einen Schritt als Schwarm laufen, führt zusammen, schreibt Protokoll und hält vor deiner Freigabe an.",
+ "morgen": "Freitag: Projekttag „Dein Agenten-Team“ mit Präsentation, Portfolio und Freitags-Check.",
+ "kette": [
+  {
+   "tag": "06",
+   "baustein": "Erster eigener Agent, JSON mit Feldliste, was fehlt, ist null"
+  },
+  {
+   "tag": "07",
+   "baustein": "Recherche prüfen, Freigabe-Checkliste"
+  },
+  {
+   "tag": "08",
+   "baustein": "Team: Eingang, Macher, Prüfer – Steckbrief, Übergabe-JSON, du gibst frei"
+  },
+  {
+   "tag": "09",
+   "baustein": "Chef-Agent steuert das Team, Schwarm, Kosten und Abbruchregeln"
+  },
+  {
+   "tag": "10",
+   "baustein": "Projekttag: euer fertiges Agenten-Team zeigen"
+  }
+ ],
+ "bruecken": [
+  {
+   "datei": ".claude/skills/macher-pruefer/SKILL.md",
+   "gestern": "Euer Team: Eingangs-Agent → Antwort-Agent → Prüf-Agent, höchstens drei Runden, du gibst frei.",
+   "heute": "Liegt aktiv im Ordner und läuft weiter mit /macher-pruefer raddatz. Heute bekommt es einen Namen: Das ist das Muster Kette (Folie 7). Daneben baust du Chef mit Helfern (/bericht-chef 51) und Schwarm."
+  },
+  {
+   "datei": ".claude/agents/pruef-agent.md",
+   "gestern": "Prüf-Agent: prüft gegen pruefliste.md, antwortet mit ok und maengel.",
+   "heute": "Macher und Prüfer heißen heute Gegenprüfung (Folie 6). Die Runden-Grenze wird zur Abbruchregel im Chef-Auftrag: höchstens zwei Runden je Helfer."
+  },
+  {
+   "datei": "feldliste-uebergabe.md",
+   "gestern": "Feldliste für die Übergabe Eingang → Antwort, was fehlt, ist null.",
+   "heute": "Jetzt antworten alle Helfer dem Chef nach einer Feldliste: feldliste-helfer.md. Gleiche Felder, damit der Chef zusammenführen kann."
+  },
+  {
+   "datei": "team-steckbrief/vorlage.md",
+   "gestern": "Team-Steckbrief: Titel, Beschreibung, Skills, Werkzeuge und Rechte je Agent.",
+   "heute": "Die Beschreibungen entscheiden, an wen der Chef verteilt (Folie 4). Euer Steckbrief (team-steckbrief/<abteilung>.md) ist der Start der Plus-Übung: zuerst abteilungen/<abteilung>/ablaufbild.md, dann der Chef-Auftrag."
+  },
+  {
+   "datei": "protokoll/testlauf-vorlage.md",
+   "gestern": "Testlauf-Protokoll je Runde: Macher liefert, ok, maengel.",
+   "heute": "Das Protokoll hält jetzt jede Übergabe fest – wer bekam was, wer lieferte was (vorlagen/lauf-protokoll.md). So findest du Stille Post."
+  },
+  {
+   "datei": "teams/LIESMICH.md",
+   "gestern": "Je Abteilung ein Team mit eigenen MCP-Werkzeugen (teams/vertrieb/, marketing/, personal/, qm/).",
+   "heute": "Euer Abteilungsteam von gestern ist das Team, das heute einen Chef bekommt. Ein Schritt läuft als Schwarm – die Übungsdaten in teams/daten/ passen dafür."
+  }
+ ],
+ "folien": [
+  2,
+  4,
+  7,
+  30
+ ]
+}
