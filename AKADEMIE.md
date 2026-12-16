@@ -20,10 +20,13 @@ Das Plugin bringt zweierlei in Claude:
 - Skill **`tagesdoku`** und Agent: Entwurf für das Klassenbuch. Gespeichert wird erst nach deinem Ja, unterschreiben tust du selbst.
 - Vorbild **Tag 08** (fertig) und die Notizen des Original-Dozenten zu jedem Tag.
 
+**Der wichtigste Vorteil für die Teilnehmenden: ein Lernpfad mit echten, aktuellen Ordnern.** Jede Station erklärt einen Schritt mit einem Schaubild aus den Dateien, die wirklich im Tagesordner liegen. Dazu gehören auch die vom Vortag übernommenen Agenten und Dateien. Die Erklärung passt immer zum Ordner, den die Teilnehmenden vor sich haben. Was sie heute selbst bauen, zeigt das Dashboard als „fehlt noch“ mit Anleitung. Nach dem Bauen steht dort „gebaut“.
+
 **Was du vorher brauchst:**
 - Claude Code (Desktop-App, Bereich *Code*), Python 3
 - den Konnektor **AZAV OS** in Claude (*Einstellungen → Konnektoren*)
-- GitHub-Konto und `gh` ([cli.github.com](https://cli.github.com)), einmal `gh auth login`
+- **Git**: Das Programm verbindet deinen Kursordner mit GitHub. Test: `git --version`. Mac: `xcode-select --install`. Windows: [git-scm.com](https://git-scm.com/download/win)
+- **GitHub-Konto** und die **GitHub CLI** `gh` ([cli.github.com](https://cli.github.com)). Einmal im Terminal `gh auth login` ausführen. Damit darf Git auf deinem Konto Repos anlegen und hochladen.
 
 **Einrichten (einmalig):**
 
@@ -34,7 +37,7 @@ claude plugin marketplace add THEORIGINALBITTER/ki-automation-plugin
 claude plugin install ki-projektmanager-dozent@ki-automation-kurs
 ```
 
-Dann in Claude Code eingeben: **`/kurs-einrichten`**. Claude prüft Python, GitHub und AZAV OS, liest deine Kohorte aus AZAV OS, zeigt eine Vorschau und legt nach deinem Ja deinen Kursordner an.
+Dann in Claude Code eingeben: **`/kurs-einrichten`**. Claude prüft Python, Git, GitHub und AZAV OS, liest deine Kohorte aus AZAV OS, zeigt eine Vorschau und legt nach deinem Ja deinen Kursordner an.
 Danach öffnest du den Kursordner als neue Sitzung und sagst zum Beispiel „Tag 1“.
 
 **Cockpit:** `python3 master/status.py --oeffnen` (oder in Claude: „Wo stehen wir?“) zeigt, ob Python, GitHub und deine Kohorte stimmen, und für jeden Tag: Lernpfad, Dashboard, PDF, veröffentlicht, Lösung frei, Tagesdoku. Dazu den **nächsten Schritt** mit dem passenden Befehl.

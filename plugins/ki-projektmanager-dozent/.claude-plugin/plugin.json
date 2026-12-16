@@ -1,6 +1,6 @@
 {
   "name": "ki-projektmanager-dozent",
-  "version": "0.1.202612162035",
+  "version": "0.1.202612162042",
   "description": "Werkstatt für Dozenten des Kurses KI-Projektmanager: derselbe Ablauf wie im Original (tag-anlegen, tag-pdf, link-heute, tagesdoku, Dashboard-Master, Veröffentlichen auf das eigene GitHub). Einrichten mit /kurs-einrichten.",
   "author": {
     "name": "Kurs KI-Projektmanager (Futureway KI Akademie)"

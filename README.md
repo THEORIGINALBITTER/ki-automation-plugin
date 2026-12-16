@@ -5,7 +5,23 @@ Ein MCP-Server `kurs` bringt die Kurstage direkt in dein Claude: Lernpfad, Folie
 
 Fallfirma ist die **Lindgrün Haustechnik GmbH – fiktiv, alle Daten erfunden.**
 
-## Was du brauchst
+## Warum? Die Vorteile
+
+**Für Teilnehmende**
+- **Lernpfad mit echten, aktuellen Ordnern.** Jede Station erklärt einen Schritt des Tages mit einem Schaubild aus den *echten* Dateien im Tagesordner, also den Agenten, Skills, Regeln und Arbeitsdateien mit ihrem Pfad. Alles ist klickbar. Die Erklärung passt immer genau zu dem Ordner, den man vor sich hat.
+- **Roter Faden.** Was gestern gebaut wurde, liegt heute aktiv im neuen Ordner und arbeitet mit. Der Lernpfad beginnt mit „Wo stehen wir?“: gestern, heute, morgen.
+- **Selbst bauen statt abschreiben.** Morgens kommt der Startordner. Das Dashboard zeigt, was heute fehlt, und gibt für jede Datei eine Anleitung. Nach jedem Schritt wird aus „fehlt noch“ ein „gebaut“. Die Lösung kommt erst abends.
+- **Selbsttest, Arbeitsblätter und Begriffe** zu genau dem, was heute gebaut wird.
+- **Ehrliche Folien.** Die Folien bleiben wortgetreu. Wo eine Aussage nicht stimmt, steht die Richtigstellung direkt daneben.
+- **Ein Link für den ganzen Kurs**, und mit diesem Plugin kann man Claude direkt zum Kurs fragen.
+
+**Für Dozentinnen und Dozenten**
+- **Ein Lerntag an einem Abend.** Du nennst die Tagesnummer, Claude holt die Folien aus AZAV OS und baut alles: Lernpfad, Dashboard, Startordner, Lösung, Arbeitsblätter.
+- **Sprechernotizen bleiben bei dir.** Die Student- und Dozenten-Fassung werden automatisch getrennt. Findet die Prüfung eine Notiz im Student-Paket, bricht sie ab.
+- **Du gibst frei.** In AZAV OS wird nur gelesen. Tagesdoku, Lösung und Veröffentlichen laufen erst nach deinem Ja.
+- **Cockpit:** zeigt für jeden Tag, was fertig ist und welcher Schritt als Nächstes kommt.
+
+## Was du brauchst (Teilnehmende)
 
 - **Claude Code** – Desktop-App (Bereich *Code*) oder Terminal. Im normalen Claude-Chat auf claude.ai läuft das Plugin nicht.
 - **Python 3** – Mac: meist schon da. Windows: von [python.org](https://www.python.org/downloads/) installieren.
@@ -55,7 +71,23 @@ Der Server liest nur. Er schreibt nur beim Holen – in einen neuen, leeren Ordn
 
 ## Für Dozentinnen, Dozenten und die Akademie
 
-**Dozentinnen und Dozenten des Kurses:** Plugin `ki-projektmanager-dozent` – derselbe Ablauf wie im Original auf dem eigenen GitHub, einrichten mit `/kurs-einrichten`.
+### Dozentinnen und Dozenten des Kurses: `ki-projektmanager-dozent`
+
+Derselbe Ablauf wie im Original, mit deiner Kohorte und auf deinem GitHub.
+
+**Was du brauchst:**
+- **Claude Code** (Desktop-App, Bereich *Code*) und **Python 3**
+- **Git**: Das Programm verbindet deinen Kursordner mit GitHub. Test: `git --version`. Mac: `xcode-select --install`. Windows: [git-scm.com](https://git-scm.com/download/win)
+- **GitHub-Konto** und die **GitHub CLI** `gh` ([cli.github.com](https://cli.github.com)). Einmal im Terminal ausführen: `gh auth login`. Damit darf Git auf deinem Konto Repos anlegen und hochladen.
+- Den Konnektor **AZAV OS** in Claude (*Einstellungen → Konnektoren*)
+
+```bash
+claude plugin install ki-projektmanager-dozent@ki-automation-kurs
+```
+
+Dann in Claude Code: **`/kurs-einrichten`**. Claude prüft Python, Git, GitHub und AZAV OS, fragt nach Kohorte und Ordner, zeigt eine Vorschau und legt nach deinem Ja alles an.
+
+### Akademie
 
 **Ausführliche Anleitung: [AKADEMIE.md](AKADEMIE.md)**. Dort steht, wie man den Kursinhalt ansieht, eigene Tage aus der Vorlage baut und ein eigenes Kurs-Plugin anlegt.
 
